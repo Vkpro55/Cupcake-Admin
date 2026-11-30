@@ -11,12 +11,17 @@ export default defineConfig([
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
-      tseslint.configs.recommended,
+      // Type-aware rules: catch bugs that need type info (e.g. unhandled promises, unsafe any).
+      tseslint.configs.strictTypeChecked,
+      // Type-aware style rules: consistent idioms (e.g. ?? over ||, Record<> over index types).
+      tseslint.configs.stylisticTypeChecked,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
     languageOptions: {
       globals: globals.browser,
+      // Type-aware rules read types via tsconfig; projectService finds the right one per file.
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
     },
   },
 ])
