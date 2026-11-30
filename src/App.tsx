@@ -1,9 +1,5 @@
 function App() {
-  return (
-    <>
-      Cupcake-Admin
-    </>
-  )
+  return <>Cupcake-Admin</>
 }
 
 export default App
