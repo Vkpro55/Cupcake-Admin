@@ -8,4 +8,6 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react(), tailwindcss()],
+  // @src -> Vite reads that mapping from tsconfig instead of keeping its own copy
+  resolve: { tsconfigPaths: true },
 })

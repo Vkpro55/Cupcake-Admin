@@ -17,6 +17,9 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    // '@/x' means 'src/x', so imports don't need ../../../. Vite reads this too (resolve.tsconfigPaths).
+    "paths": { "@/*": ["./src/*"] },
+
     /* Linting */
     // Turns on null checks and the other strict-* flags. The rules below build on it.
     "strict": true,
