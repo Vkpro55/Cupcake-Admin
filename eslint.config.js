@@ -3,6 +3,7 @@ import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
+import react from 'eslint-plugin-react'
 import boundaries from 'eslint-plugin-boundaries'
 import { importX } from 'eslint-plugin-import-x'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
@@ -36,6 +37,26 @@ export default defineConfig([
       globals: globals.browser,
       // Type-aware rules read types via tsconfig; projectService finds the right one per file.
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+    plugins: { react },
+    rules: {
+      // Early return instead of else after return.
+      'no-else-return': ['error', { allowElseIf: false }],
+      // No deep nesting: extract a function or return early.
+      'max-depth': ['error', 2],
+      // Simple functions: few branches, short bodies.
+      complexity: ['error', 8],
+      'max-lines-per-function': ['warn', 50],
+      // More than 3 params? Pass one object instead.
+      'max-params': ['error', 3],
+      // Nested ternaries are hard to read: use if/else or a lookup.
+      'no-nested-ternary': 'error',
+      // Don't change inputs: copy instead of mutating arguments.
+      'no-param-reassign': 'error',
+      // A switch over a union must handle every case (or have a default).
+      '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      // {count && <X/>} renders "0" when count is 0: use count > 0 && ... or a ternary.
+      'react/jsx-no-leaked-render': 'error',
     },
   },
   {
