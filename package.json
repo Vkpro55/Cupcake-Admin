@@ -8,6 +8,9 @@
     "build": "tsc -b && eslint . && vite build",
     "lint": "eslint .",
     "typecheck": "tsc -b --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check",
     "preview": "vite preview"
   },
   "dependencies": {
