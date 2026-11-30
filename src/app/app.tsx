@@ -1,5 +1,5 @@
 function App() {
-  return <>Cupcake-Admin</>
+  return <>Dashboard</>
 }
 
 export default App

@@ -57,6 +57,10 @@ export default defineConfig([
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
       // {count && <X/>} renders "0" when count is 0: use count > 0 && ... or a ternary.
       'react/jsx-no-leaked-render': 'error',
+      // str.toString(), String(str), !!bool: converting to the type it already has is noise.
+      '@typescript-eslint/no-unnecessary-type-conversion': 'error',
+      // Never reassigned? Use const so readers know it won't change.
+      'prefer-const': 'error',
     },
   },
   {
