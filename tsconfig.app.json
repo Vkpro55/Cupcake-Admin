@@ -11,16 +11,36 @@
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
+    // Imports used only as types must say `import type`, so the bundler drops them.
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
 
     /* Linting */
+    // Turns on null checks and the other strict-* flags. The rules below build on it.
+    "strict": true,
+
+    // arr[0] might be undefined, so you must handle it: arr[0]?.name
+    "noUncheckedIndexedAccess": true,
+
+    // A method that overrides a parent's method must say `override`,
+    // so renaming the parent method breaks the build instead of failing silently.
+    "noImplicitOverride": true,
+
+    // A case that forgot its `break` or `return` is an error.
+    "noFallthroughCasesInSwitch": true,
+
+    // Dead code: unused variables and unused function parameters.
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+
+    // { a?: string } means "a may be missing", not "a may be undefined".
+    // Writing { a: undefined } is an error unless the type says string | undefined.
+    "exactOptionalPropertyTypes": true,
+
+    // Bans TS-only syntax that emits JS (enum, namespace), so plain type-stripping works.
+    "erasableSyntaxOnly": true
   },
   "include": ["src"]
 }
