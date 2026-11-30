@@ -1,1 +1,275 @@
+/* =====================================================================
+   CupCake Admin — design system (Tailwind CSS v4)
+   Source of truth: screen E (Figtree, CupCake burnt orange).
+
+   How it is built:
+   1. :root      → PRIMITIVES. Raw palette. Never used directly in components.
+   2. @theme     → TOKENS. Semantic names that become Tailwind classes
+                   (bg-surface, text-fg-muted, border-line, rounded-md, shadow-popover…).
+   3. @layer base → page defaults (font, background, focus ring).
+
+   Default Tailwind colors, font sizes, radii and shadows are switched off
+   (`--color-*: initial` etc.), so only CupCake tokens exist as classes.
+   ===================================================================== */
+
 @import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+/* ---------------------------------------------------------------------
+   1. PRIMITIVES — the raw palette
+   --------------------------------------------------------------------- */
+:root {
+  /* Neutrals (cool grey) */
+  --cc-white: #ffffff;
+  --cc-gray-25: #fafafa;
+  --cc-gray-50: #f4f4f5;
+  --cc-gray-100: #f0f0f2;
+  --cc-gray-150: #e8e8ea;
+  --cc-gray-200: #e4e4e7;
+  --cc-gray-300: #d4d4d8;
+  --cc-gray-400: #a1a1aa;
+  --cc-gray-500: #737380;
+  --cc-gray-600: #5f5f66;
+  --cc-gray-700: #3a3a40;
+  --cc-gray-900: #141416;
+
+  /* Brand — CupCake burnt orange (matches the mobile app) */
+  --cc-orange-50: #fff8f3;
+  --cc-orange-100: #fff1e8;
+  --cc-orange-200: #f7c9b0;
+  --cc-orange-300: #fdba74;
+  --cc-orange-500: #f97316;
+  --cc-orange-600: #c9471b;
+  --cc-orange-700: #c2410c;
+  --cc-orange-800: #b23e15;
+
+  /* Status hues */
+  --cc-green-50: #e7f6ec;
+  --cc-green-500: #16a34a;
+  --cc-green-700: #15803d;
+  --cc-blue-50: #e0eaff;
+  --cc-blue-500: #3b82f6;
+  --cc-blue-700: #1d4ed8;
+  --cc-red-50: #fee2e2;
+  --cc-red-600: #dc2626;
+  --cc-red-700: #b91c1c;
+  --cc-red-900: #7f1d1d;
+  --cc-violet-300: #c4b5fd;
+  --cc-pink-50: #fce7f3;
+  --cc-pink-700: #be185d;
+
+  /* Layers (use as z-(--z-popover)) */
+  --z-sticky: 10;
+  --z-bar: 20;
+  --z-popover: 22;
+  --z-dropdown: 24;
+  --z-menu: 25;
+  --z-overlay: 26;
+  --z-dialog: 28;
+  --z-toast: 30;
+}
+
+/* ---------------------------------------------------------------------
+   2. TOKENS — what components use
+   --------------------------------------------------------------------- */
+@theme inline {
+  /* Turn off Tailwind's defaults so only these tokens exist */
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+
+  /* ---------- Font ---------- */
+  --font-sans: 'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:
+    ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; /* user IDs like usr_8f2k1q */
+
+  /* ---------- Colors: surfaces ---------- */
+  --color-canvas: var(--cc-gray-50); /* app background behind cards */
+  --color-surface: var(--cc-white); /* cards, sidebar, panels, menus */
+  --color-surface-subtle: var(--cc-gray-25); /* table footers, info strips, hover rows */
+  --color-surface-muted: var(--cc-gray-100); /* segmented-control track, chips */
+  --color-surface-hover: var(--cc-gray-50); /* menu item / nav hover */
+  --color-overlay: rgb(20 20 22 / 0.45); /* backdrop behind sheets & dialogs */
+
+  /* ---------- Colors: text ---------- */
+  --color-fg: var(--cc-gray-900); /* primary text, headings */
+  --color-fg-secondary: var(--cc-gray-700); /* table cells, body copy */
+  --color-fg-muted: var(--cc-gray-600); /* labels, helper text, icons */
+  --color-fg-placeholder: var(--cc-gray-500); /* input placeholders */
+  --color-fg-disabled: var(--cc-gray-400);
+  --color-fg-inverse: var(--cc-white); /* text on primary / dark */
+
+  /* ---------- Colors: lines ---------- */
+  --color-line: var(--cc-gray-150); /* card borders */
+  --color-line-subtle: var(--cc-gray-100); /* dividers inside cards, table rows */
+  --color-line-input: var(--cc-gray-200); /* inputs, secondary buttons */
+  --color-line-strong: var(--cc-gray-300); /* hover / pressed borders */
+
+  /* ---------- Colors: brand ---------- */
+  --color-primary: var(--cc-orange-600); /* primary button, selected accent, links */
+  --color-primary-hover: var(--cc-orange-700);
+  --color-primary-fg: var(--cc-white);
+  --color-accent-subtle: var(--cc-orange-100); /* selected tab / pill / nav background */
+  --color-accent-faint: var(--cc-orange-50); /* expanded row, pending-changes bar */
+  --color-accent-line: var(--cc-orange-200); /* selected pill / applied filter border */
+  --color-accent-fg: var(--cc-orange-800); /* text on accent-subtle */
+  --color-focus: var(--cc-orange-700);
+
+  /* ---------- Colors: feedback ---------- */
+  --color-success: var(--cc-green-500);
+  --color-success-fg: var(--cc-green-700);
+  --color-success-subtle: var(--cc-green-50);
+  --color-info: var(--cc-blue-500);
+  --color-info-fg: var(--cc-blue-700);
+  --color-info-subtle: var(--cc-blue-50);
+  --color-warning: var(--cc-orange-600);
+  --color-warning-fg: var(--cc-orange-700);
+  --color-warning-subtle: var(--cc-orange-100);
+  --color-danger: var(--cc-red-600);
+  --color-danger-fg: var(--cc-red-700); /* Delete action, error text */
+  --color-danger-subtle: var(--cc-red-50);
+
+  /* ---------- Colors: user status (the dot in the first table column) ---------- */
+  --color-status-active: var(--cc-green-500);
+  --color-status-pending: var(--cc-blue-500);
+  --color-status-flagged: var(--cc-orange-600);
+  --color-status-suspended: var(--cc-gray-400);
+  --color-status-banned: var(--cc-red-900);
+
+  /* ---------- Colors: plan pill borders ---------- */
+  --color-plan-free: var(--cc-gray-200);
+  --color-plan-plus: var(--cc-violet-300);
+  --color-plan-gold: var(--cc-orange-300);
+
+  /* ---------- Colors: avatar tints (background / text pairs) ---------- */
+  --color-avatar-pink: var(--cc-pink-50);
+  --color-avatar-pink-fg: var(--cc-pink-700);
+  --color-avatar-blue: var(--cc-blue-50);
+  --color-avatar-blue-fg: var(--cc-blue-700);
+  --color-avatar-orange: var(--cc-orange-100);
+  --color-avatar-orange-fg: var(--cc-orange-700);
+  --color-avatar-green: var(--cc-green-50);
+  --color-avatar-green-fg: var(--cc-green-700);
+
+  /* ---------- Type scale (size / line height) ---------- */
+  --text-2xs: 11px;
+  --text-2xs--line-height: 16px; /* table headers (uppercase), badges, kbd hints */
+  --text-xs: 12px;
+  --text-xs--line-height: 16px; /* labels, status key, helper text, pills */
+  --text-sm: 13px;
+  --text-sm--line-height: 19px; /* DEFAULT body: table cells, buttons, inputs */
+  --text-base: 14px;
+  --text-base--line-height: 20px; /* form fields, menu items, dialog body */
+  --text-md: 15px;
+  --text-md--line-height: 22px; /* card / panel / popover titles */
+  --text-lg: 16px;
+  --text-lg--line-height: 22px; /* brand name, section titles */
+  --text-xl: 18px;
+  --text-xl--line-height: 24px; /* dialog titles */
+  --text-2xl: 22px;
+  --text-2xl--line-height: 28px; /* page titles */
+  --text-3xl: 24px;
+  --text-3xl--line-height: 30px; /* KPI numbers */
+
+  /* Weights used: 400 normal · 500 medium · 600 semibold · 700 bold (brand only) */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --tracking-tight: -0.3px; /* brand name, page titles */
+  --tracking-tighter: -0.5px; /* big numbers */
+  --tracking-caps: 0.05em; /* uppercase table headers & section labels */
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 3px; /* buttons, segmented items, nav items, pagination */
+  --radius-md: 6px; /* cards, inputs, dropdowns, menus, dialogs */
+  --radius-lg: 8px; /* large panels */
+  --radius-xl: 16px; /* bottom-sheet top corners (phone) */
+  --radius-full: 9999px; /* pills, status dots, avatars, chips */
+
+  /* ---------- Spacing ----------
+     Tailwind's 4px multiplier stays (p-1 = 4px). Allowed steps:
+     0.5=2 · 1=4 · 1.5=6 · 2=8 · 2.5=10 · 3=12 · 3.5=14 · 4=16 · 4.5=18 · 5=20 · 6=24 · 8=32 · 9=36 · 12=48
+     Named sizes below for controls and layout. */
+  --spacing: 4px;
+  --spacing-control-xs: 28px; /* applied-filter chips, tiny icon buttons */
+  --spacing-control-sm: 32px; /* table row buttons, pills, menu rows, popover buttons */
+  --spacing-control-md: 36px; /* toolbar buttons, search input, pagination */
+  --spacing-control-lg: 40px; /* form fields, dialog buttons, master search bar */
+  --spacing-touch: 44px; /* minimum tap target on phones */
+  --spacing-sidebar: 240px;
+  --spacing-popover: 300px; /* filter dropdown width */
+  --spacing-panel: 440px; /* edit-user side panel width */
+
+  /* ---------- Shadows ---------- */
+  --shadow-xs:
+    0 0 0 1px var(--cc-gray-150), 0 1px 2px rgb(20 20 22 / 0.06); /* active segmented item */
+  --shadow-dropdown: 0 12px 32px rgb(20 20 22 / 0.16); /* age list, row ⋯ menu */
+  --shadow-popover: 0 16px 40px rgb(20 20 22 / 0.16); /* filter dropdowns */
+  --shadow-panel: -16px 0 40px rgb(20 20 22 / 0.12); /* edit-user side panel */
+  --shadow-dialog: 0 24px 60px rgb(20 20 22 / 0.25); /* confirm dialogs */
+  --shadow-focus: 0 0 0 1px var(--cc-orange-700), 0 0 0 4px rgb(249 115 22 / 0.25);
+  --shadow-selected-row: inset 3px 0 0 var(--cc-orange-600); /* row being edited */
+
+  /* ---------- Breakpoints ----------
+     Mobile first. Below sm (640px): filters become bottom sheets,
+     toolbars stack, controls grow to --spacing-touch. */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --animate-sheet-up: sheet-up 200ms var(--ease-out);
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------
+   3. BASE — page defaults
+   --------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-sm text-fg;
+    margin: 0;
+  }
+
+  /* Numbers in tables, counts and dates line up */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::placeholder {
+    color: var(--color-fg-placeholder);
+  }
+
+  /* One focus style everywhere, keyboard only */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
