@@ -21,6 +21,11 @@ React + TypeScript (strict) + Tailwind v4 + Vite. pnpm.
 
 - Coding standards: @docs/CODING_STANDARDS.md
 - Decisions and why: @docs/decisions.md
+- Contract cards: `contracts/<package>.md` holds one card (Does / Input / Output / Gotcha) per
+  library function we use; `tools/contract-hover` shows them on hover. When you implement code,
+  write the card for every library function that has none (read its code in node_modules; keep
+  the `## name` + `version: x` format), and end your reply with a `Used:` list of the functions
+  you used and whether their card / JSDoc is new or existed.
 - Never disable a lint rule or use `any` / `@ts-ignore` to make an error go away; explain the error instead.
 
 ## Gotchas

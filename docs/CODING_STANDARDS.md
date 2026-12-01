@@ -27,4 +27,6 @@
 ## Simplicity
 
 - No abstraction until the third copy. Duplicate twice, abstract on the third.
-- Comments explain _why_, never _what_.
+- Comments explain _why_, never _what_. One exception: every exported function gets a JSDoc
+  contract, written before its body, so callers see it on hover:
+  what it does, `@param` (including empty / invalid input), `@returns` (null? throws?), and its gotcha.
