@@ -8,7 +8,7 @@ The user writes the code and fixes it. You find what the compiler and linter can
 ## Steps
 
 1. **Collect the change set.** Run `git diff HEAD --name-only` (staged and unstaged edits) and `git ls-files --others --exclude-standard` (new files). Committed code is out of scope, even if not pushed yet. Read every changed or new file in full. Done when every file in both lists has been read.
-2. **Collect the neighbours.** For each changed file, read the files it imports and grep `src` for files that import it. Done when every caller and every import of each changed file has been read once.
+2. **Collect the neighbours.** For each changed file, read the files it imports and grep `src` for files that import it. Done when every caller and every import of each changed file has been read once. For each library function the changed code calls, also read its card in `contracts/<package>.md` (scoped packages: `@scope__name.md`) if one exists.
 3. **Get the red list.** Run `npx eslint src` and `npx tsc -b --noEmit`. Anything these report is already a red squiggle; leave it out of your findings.
 4. **Review.** Apply every lens in the reference below to the change set, using the neighbours for context. Done when each lens has been applied to each changed file.
 5. **Write the findings.** Overwrite `.review/findings.txt` and `.review/alternatives.md` in full (create `.review/` if missing). Empty files mean all clear. Every finding from an earlier check that still applies goes in again with its current line number.
@@ -22,6 +22,7 @@ The user writes the code and fixes it. You find what the compiler and linter can
 - **Dead:** conditions that are always true or always false, branches that can never run.
 - **Side effects:** mutating an argument, work in a component body that runs on every render (remember `<StrictMode>` renders twice in dev).
 - **Dishonest types:** `any`, or literal types that accept only one value by accident.
+- **Contract:** a call that breaks its card's Input or Gotcha (e.g. the card says it throws and nothing catches it). Quote the card in the message so the squiggle and the hover say the same thing.
 - **Project rules:** `docs/CODING_STANDARDS.md`, `docs/decisions.md`, and CLAUDE.md (naming, shared-folder placement, no real-looking personal data).
 - **Reinvented:** a non-trivial function or block (parsing, validation, dates/time, money, security, anything with real edge cases; skip one-liners) whose job is already done by code elsewhere in the repo, an installed dependency, the platform, or a well-known library. Write its job in plain words ("validate email"), then search by behaviour, not just by name: similar regexes, same inputs and outputs, `package.json` deps. Report it as an alternative finding (format below), even when the code is correct.
 
