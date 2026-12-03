@@ -30,3 +30,11 @@
 - Comments explain _why_, never _what_. One exception: every exported function gets a JSDoc
   contract, written before its body, so callers see it on hover:
   what it does, `@param` (including empty / invalid input), `@returns` (null? throws?), and its gotcha.
+
+## Routing
+
+- Pagination → `push`; search typing and live filter edits → `replace`.
+- Parse and validate search params in one place, with defaults (they're untrusted strings).
+- Internal links use `<Link>`/`<NavLink>`, never `<a href>` (a full reload wipes the cache).
+- All paths come from the `paths` config; no hard-coded URL strings.
+- Route guards are UX only; the backend enforces access.
