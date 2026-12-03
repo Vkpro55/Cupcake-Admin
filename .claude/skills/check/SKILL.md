@@ -1,18 +1,36 @@
 ---
 name: check
-description: Review all uncommitted code for problems TypeScript and ESLint miss, and show them as squiggles in VS Code (yellow for problems, blue for custom code that an installed or third-party library could replace). Use when the user says "check" or "check again".
+description: Review uncommitted code changed since the last check for problems TypeScript and ESLint miss, and show them as squiggles in VS Code (yellow for problems, blue for custom code that an installed or third-party library could replace). Use when the user says "check" or "check again".
 ---
 
 The user writes the code and fixes it. You find what the compiler and linter cannot see and report it as squiggles. You never edit their code.
 
+Each check reviews only code changed since the previous check, to save tokens. Findings on code that did not change are carried forward without re-reading it.
+
 ## Steps
 
-1. **Collect the change set.** Run `git diff HEAD --name-only` (staged and unstaged edits) and `git ls-files --others --exclude-standard` (new files). Committed code is out of scope, even if not pushed yet. Read every changed or new file in full. Done when every file in both lists has been read.
-2. **Collect the neighbours.** For each changed file, read the files it imports and grep `src` for files that import it. Done when every caller and every import of each changed file has been read once. For each library function the changed code calls, also read its card in `contracts/<package>.md` (scoped packages: `@scope__name.md`) if one exists.
-3. **Get the red list.** Run `npx eslint src` and `npx tsc -b --noEmit`. Anything these report is already a red squiggle; leave it out of your findings.
-4. **Review.** Apply every lens in the reference below to the change set, using the neighbours for context. Done when each lens has been applied to each changed file.
-5. **Write the findings.** Overwrite `.review/findings.txt` and `.review/alternatives.md` in full (create `.review/` if missing). Empty files mean all clear. Every finding from an earlier check that still applies goes in again with its current line number.
-6. **Reply in one line:** `N findings (M with alternatives) — see the squiggles.` or `All clear.` Explain a finding only when the user asks about it.
+1. **Snapshot.** From the repo root, in Bash:
+   ```sh
+   mkdir -p .review
+   NEW=$(GIT_INDEX_FILE=.review/snapshot.index git add -A && GIT_INDEX_FILE=.review/snapshot.index git write-tree)
+   BASE=$(cat .review/last-snapshot 2>/dev/null)
+   git cat-file -e "$BASE" 2>/dev/null || BASE=$(git rev-parse 'HEAD^{tree}')
+   echo "BASE=$BASE NEW=$NEW"
+   ```
+   Shell variables do not survive between commands: paste the two printed SHAs where later steps say `$BASE` and `$NEW`. The separate index keeps the user's staging area untouched; `-A` includes untracked files and respects `.gitignore`. `BASE` falls back to the last commit on the first check, or when git has pruned the old snapshot.
+2. **Read the diff.** Run `git diff -W --no-color $BASE $NEW`. This output is the change set: read it, not whole files (`-W` shows each changed function in full). Read more of a file only when a hunk cannot be judged without it. Run `git diff --name-only HEAD $NEW` for the in-scope files: committed code is out of scope.
+3. **Collect the neighbours, only when needed.** When a hunk changes an exported name's parameters, return value or what it throws, grep `src` for its importers and read only the lines that use it. For each library function the diff calls, read its card in `contracts/<package>.md` (scoped packages: `@scope__name.md`) if one exists.
+4. **Get the red list.** Run `npx eslint src` and `npx tsc -b --noEmit`. Anything these report is already a red squiggle; leave it out of your findings.
+5. **Review.** Apply every lens in the reference below to each hunk, using the neighbours for context.
+6. **Carry forward old findings.** For each row in the old `.review/findings.txt`:
+   - file no longer in scope, or `grep -nF` no longer finds the snippet in it → drop it (committed, fixed or deleted);
+   - snippet sits inside a hunk of this diff → judge it again with the new code: keep or drop;
+   - otherwise → keep it unchanged, with the line number from `grep`.
+
+   Keep the `.review/alternatives.md` section of every kept `A` finding. New `A` IDs continue after the highest old one.
+
+7. **Write the findings.** Write the kept and new findings to `.review/findings.txt` and `.review/alternatives.md`. Empty files mean all clear. Only after both are written, run `echo $NEW > .review/last-snapshot`: if the check stops early, the next check still diffs from the old snapshot, and edits made during the check fall into the next diff because `NEW` was taken before them.
+8. **Reply in one line:** `N findings (M with alternatives) — see the squiggles.` or `All clear.` Explain a finding only when the user asks about it.
 
 ## Reference
 
