@@ -7,7 +7,7 @@
 
 ## Stack
 
-React + TypeScript (strict) + Tailwind v4 + Vite. pnpm.
+React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, SPA). pnpm.
 
 ## Structure
 
