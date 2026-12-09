@@ -20,7 +20,7 @@ React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, S
 ## Rules
 
 - Coding standards: @docs/CODING_STANDARDS.md
-- Decisions and why: @docs/decisions.md
+- Decisions and why: @docs/memory.md
 - Contract cards: `contracts/<package>.md` holds one card (Does / Input / Output / Gotcha) per
   library function we use; `tools/contract-hover` shows them on hover. When you implement code,
   write the card for every library function that has none (read its code in node_modules; keep
