@@ -64,7 +64,7 @@ export default defineConfig([
     },
   },
   {
-    // Import boundaries: which folder may import which. See docs/decisions.md.
+    // Import boundaries: which folder may import which. See docs/memory.md.
     files: ['src/**/*.{ts,tsx}'],
     plugins: { boundaries, 'import-x': importX },
     settings: {
