@@ -21,7 +21,8 @@ const SHARED = [
 ]
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // .review/snapshot holds the check skill's copies of old code, not code to lint.
+  globalIgnores(['dist', '.review']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

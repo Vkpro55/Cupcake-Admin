@@ -273,3 +273,21 @@
     }
   }
 }
+
+/* ---------------------------------------------------------------------
+   4. UTILITIES — named classes for CSS that has no token
+   --------------------------------------------------------------------- */
+
+/* Native popover placed 8px under its anchor, left edges lined up. Flips above when there's no
+   room below, and lines up right edges near the window's right side. The anchor itself is set
+   per element (anchor-name / position-anchor), because every button needs its own. */
+@utility popover-below {
+  inset: auto;
+  margin: 0;
+  margin-top: calc(var(--spacing) * 2);
+  position-area: bottom span-right;
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline;
+}
