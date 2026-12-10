@@ -1,3 +1,4 @@
+import { FAKE_USERS } from '../fake-users'
 import { Pagination } from './pagination'
 import { StatusKey } from './status-key'
 import { StatusTabs } from './status-tabs'
@@ -18,7 +19,8 @@ export function UserPage() {
       <StatusKey />
 
       <div className="overflow-x-auto">
-        <UsersTable />
+        {/* ponytail: fake rows, ignores filters and tabs; swap for the users data hook once the API exists. */}
+        <UsersTable users={FAKE_USERS} />
       </div>
 
       <Pagination />
