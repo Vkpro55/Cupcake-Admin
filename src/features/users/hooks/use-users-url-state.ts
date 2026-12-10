@@ -57,6 +57,7 @@ function filtersToParams({ plan, city, age, gender }: UserFilters): URLSearchPar
  * The users page's state that lives in the URL. Today that is only the applied filters,
  * e.g. ?plan=Gold&city=Mumbai&city=Pune&ageMin=20&ageMax=30.
  * @returns filters: read from the URL; a missing, unknown or out-of-range value means "Any", never throws.
+ *   query: the raw query string, which changes exactly when the URL does.
  *   setFilters(filters): navigates to a URL holding them, as a new history entry, so Back undoes it.
  * Gotcha: setFilters writes the whole query string and drops any other param. Merge into it once
  * page or search join the URL.
@@ -65,6 +66,7 @@ export function useUsersUrlState() {
   const [searchParams, setSearchParams] = useSearchParams()
   return {
     filters: parseFilters(searchParams),
+    query: searchParams.toString(),
     setFilters: (filters: UserFilters) => {
       setSearchParams(filtersToParams(filters))
     },
