@@ -1,18 +1,37 @@
 # Memory
 
-- **Import boundaries:** features don't import each other; shared (`components/`, `hooks/`, `lib/`, `utils/`, `types/`, `config/`, `stores/`) doesn't import features or `app/`; `app/` reaches a feature only through its `index.ts`. Enforced by: `eslint-plugin-boundaries` in `eslint.config.js`.
-- **Routing: React Router v8, data mode, no loaders:**
-  - Plain client-side SPA (`createBrowserRouter`). No SSR or framework mode: internal tool behind login, no SEO.
-  - Import from `react-router` (`react-router-dom` was removed in v8).
-  - Router decides _which page_ only. No loader / action / useFetcher / middleware for data; components fetch with plain React + the Context cache.
-    Why: loaders re-run on every search-param change (breaks "no refetch for already-fetched pages"), run outside React (can't read Context), and would create a second source of truth.
-  - Page, filters, search type and query live in the URL (`useSearchParams`), not useState.
-- **Routing layers: router maps, features own pages and URL state:**
-  - `app/router.tsx` is the only path → page map (`createBrowserRouter`). No parsing, no data.
-  - `app/routes/` holds app-level wrappers only: `app-layout.tsx` (sidebar + `<Outlet />`, auth guard once auth exists) and `not-found.tsx`.
-  - Feature pages live in `features/<x>/components/<x>-page.tsx`, exported through the feature's `index.ts`.
-  - URL query state lives in one hook per feature: `features/<x>/hooks/use-<x>-url-state.ts` (reads/writes the URL, parses with defaults). Generic `hooks/use-table-url-state.ts` only on the third copy.
-  - Every URL string lives in `config/paths.ts`.
-    Why: each layer has one job. Hooks hold state (CODING_STANDARDS), and the URL is state, so parsing lives in a hook, not in route files.
-- **Dependency checks: manual `pnpm audit`, no automation (for now):** run `pnpm audit --audit-level=high` after adding a package.
-  Why: pnpm 11 doesn't run the root `postinstall` on `pnpm add` (tested on 11.15.1), so there's no install-time hook; a pre-commit check was declined. Revisit if a CVE slips through or the team grows.
+Why we chose what we chose. The code shows _what_ we did; this file keeps the _reason_.
+Keep entries short and in plain words: explain a term the first time, give an example, stay technically correct.
+
+## Where a component goes
+
+Decide by **what the component knows**, not by how many places use it:
+
+- Knows no business and no UI pattern (pills, a search box) → `components/ui/`.
+- Is one UI pattern but knows no business (a filter dropdown, a data table) → `components/<pattern>/`, moved there when a second feature needs it.
+- Knows our business (users, plans, ages) → stays in its feature.
+
+Why: you can check what a component knows by reading its props and imports. How many places will reuse it is only a guess.
+We dropped a `ui/shared/` folder: everything in `components/` is already shared, so the name added nothing.
+
+## The router only picks the page
+
+The router maps a URL to a page and loads no data. We don't use loaders (functions the router runs to fetch data before showing a page).
+
+Why:
+
+- A loader runs again whenever the URL's query changes (`?page=2` → `?page=3`), so data we already have gets fetched again.
+- A loader runs outside React, so it can't read our Context cache. We'd end up with two copies of the same data.
+
+Pages belong to their feature; `app/` only wires them up (the path → page list, the layout, the not-found page).
+Why: each place has one job, so you always know where to look.
+
+## Page number, filters and search live in the URL
+
+Each feature keeps them in the URL through one hook, not in `useState`.
+Why: a reload keeps your filters, the back button works, and a copied link opens the same view. One hook means one place that reads the URL and fills in defaults, since URL values are just text anyone can edit.
+
+## Dependencies
+
+After adding a package, run `pnpm audit --audit-level=high` yourself.
+Why: nothing runs it automatically. pnpm 11 doesn't run our install script (`postinstall`) on `pnpm add`, and a check on every commit was turned down.
