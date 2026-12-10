@@ -17,9 +17,9 @@ export const CITIES = [
   'Pune',
 ] as const
 
-type Plan = (typeof PLANS)[number]
-type Gender = (typeof GENDERS)[number]
-type City = (typeof CITIES)[number]
+export type Plan = (typeof PLANS)[number]
+export type Gender = (typeof GENDERS)[number]
+export type City = (typeof CITIES)[number]
 
 // Spec: Exact offers 19–99; Range starts at 18, the lowest age a user can have.
 export const EXACT_FROM = 19
