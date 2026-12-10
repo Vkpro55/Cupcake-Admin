@@ -13,19 +13,24 @@ import { useUsersUrlState } from './use-users-url-state'
  * draft; apply() writes the draft to the URL.
  * @returns draft, applied, setDraft(key, value), clear(key) (back to "Any"), apply(),
  *   changedCount (filters where draft ≠ applied).
- * Gotcha: edits not yet applied are lost on reload, and they stay on top of the new applied
- * filters after Back.
+ * Gotcha: edits not yet applied are dropped whenever the URL changes (Back, reload, a pasted link).
  */
 export function useUserFilters() {
-  const { filters: applied, setFilters } = useUsersUrlState()
-  // Only the edits are state. The draft is computed from them, so it follows applied when the URL
-  // changes (Back, a pasted link).
-  const [edits, setEdits] = useState<Partial<UserFilters>>({})
-  const draft: UserFilters = { ...applied, ...edits }
+  const { filters: applied, query, setFilters } = useUsersUrlState()
+  // Only the edits are state, tied to the URL they were made on; the draft is computed from them.
+  const [edits, setEdits] = useState<{ query: string; values: Partial<UserFilters> }>({
+    query,
+    values: {},
+  })
+  // The URL moved on, so the edits are stale. apply() can't clear them itself: the router commits
+  // the new URL in a later transition, and clearing early shows the old filters for one render.
+  // Reset during render (not in an effect) so React redoes this render before anything shows.
+  if (edits.query !== query) setEdits({ query, values: {} })
+  const draft: UserFilters = { ...applied, ...edits.values }
 
   // Generic so setDraft('plan', ['Mumbai']) is a type error: the value must match the key.
   function setDraft<K extends FilterKey>(key: K, value: UserFilters[K]) {
-    setEdits((prev) => ({ ...prev, [key]: value }))
+    setEdits((prev) => ({ ...prev, values: { ...prev.values, [key]: value } }))
   }
 
   return {
@@ -37,7 +42,6 @@ export function useUserFilters() {
     },
     apply: () => {
       setFilters(draft)
-      setEdits({})
     },
     changedCount: FILTER_KEYS.filter((key) => !isSameFilter(draft, applied, key)).length,
   }
