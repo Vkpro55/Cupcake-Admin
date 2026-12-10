@@ -14,7 +14,8 @@ React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, S
 - src/app — routes, layout, providers
 - src/features/<name> — one folder per product area (search, users, notifications).
   Other code imports a feature only through its index.ts.
-- src/shared — used by 2+ features (ui, lib, hooks)
+- src/components — shared UI; where a component goes is in docs/memory.md ("Where a component goes").
+- src/hooks, src/lib, src/utils, src/config, src/types, src/stores — shared non-UI code, used by 2+ features.
   Boundaries are enforced by eslint-plugin-boundaries — fix the design, don't disable the rule.
 
 ## Rules
