@@ -5,7 +5,8 @@
 #
 #   snapshot.sh changes  → print what changed since the last check
 #   snapshot.sh save     → update the snapshot (run only after findings are written)
-#   snapshot.sh status   → one line with how many code files changed, no diffs (UserPromptSubmit hook)
+#   snapshot.sh status   → one line with how many code files changed, no diffs (UserPromptSubmit hook),
+#                          plus one line suggesting `pnpm audit` when package.json or the lockfile changed
 #
 # Why ctime, not modified time: the OS sets ctime on every write and tools cannot set it back,
 # so an edit whose tool restores the old modified time is still caught.
@@ -16,6 +17,8 @@ set -euo pipefail
 SNAP=.review/snapshot
 LIST=.review/snapshot.ctimes
 CODE=('*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs')
+# Tracked only so `status` can suggest an audit when dependencies change; not reviewed as code.
+DEPS=('package.json' 'pnpm-lock.yaml')
 
 # core.safecrlf=false silences "LF will be replaced by CRLF" warnings: they carry no information
 # and would be sent to Claude as tokens. Real errors still print.
@@ -23,16 +26,16 @@ gdiff() {
   git -c core.safecrlf=false diff "$@"
 }
 
-# Code files that exist now: tracked + untracked, .gitignore respected.
-code_files() {
-  git -c core.quotePath=false ls-files -co --exclude-standard -- "${CODE[@]}" | while IFS= read -r f; do
+# Code and deps files that exist now: tracked + untracked, .gitignore respected.
+tracked_files() {
+  git -c core.quotePath=false ls-files -co --exclude-standard -- "${CODE[@]}" "${DEPS[@]}" | while IFS= read -r f; do
     [ -f "$f" ] && printf '%s\n' "$f"
   done
 }
 
-# "<ctime> <path>" for every code file. One stat call for all files: reads labels, not contents.
+# "<ctime> <path>" for every tracked file. One stat call for all files: reads labels, not contents.
 current_ctimes() {
-  code_files | tr '\n' '\0' | xargs -0 -r stat -c '%.9Z %n'
+  tracked_files | tr '\n' '\0' | xargs -0 -r stat -c '%.9Z %n'
 }
 
 # Compares current ctimes with the list. Prints "NEW|MAYBE|DELETED <path>"; equal ctime prints nothing.
@@ -63,6 +66,13 @@ changes() {
     status=${line%% *}
     f=${line#* }
     [ "$status" = MAYBE ] && [ ! -f "$SNAP/$f" ] && status=NEW
+    # ~5k lines (~45k tokens): the name is enough, package.json's diff shows which package changed.
+    if [ "$f" = pnpm-lock.yaml ] && [ "$status" != DELETED ]; then
+      if [ "$status" = NEW ] || ! gdiff --no-index --quiet --ignore-cr-at-eol "$SNAP/$f" "$f"; then
+        echo "changed: $f (diff skipped: too large)"
+      fi
+      continue
+    fi
     case $status in
       NEW) gdiff --no-index --no-color /dev/null "$f" || true ;;
       MAYBE) gdiff --no-index -W --no-color --ignore-cr-at-eol "$SNAP/$f" "$f" || true ;;
@@ -79,26 +89,35 @@ status() {
     return
   fi
 
-  local changed=0 new=0 deleted=0
+  local changed=0 new=0 deleted=0 deps=''
   while IFS= read -r line; do
     status=${line%% *}
     f=${line#* }
+    [ "$status" = MAYBE ] && [ ! -f "$SNAP/$f" ] && status=NEW
+    # ctime moved but content is the same (e.g. `pnpm install` rewrote an unchanged lockfile): not a change.
+    if [ "$status" = MAYBE ] && gdiff --no-index --quiet --ignore-cr-at-eol "$SNAP/$f" "$f"; then
+      continue
+    fi
+    case $f in
+      package.json | pnpm-lock.yaml)
+        deps="${deps:+$deps, }$f"
+        continue
+        ;;
+    esac
     case $status in
       NEW) new=$((new + 1)) ;;
+      MAYBE) changed=$((changed + 1)) ;;
       DELETED) deleted=$((deleted + 1)) ;;
-      MAYBE)
-        if [ ! -f "$SNAP/$f" ]; then
-          new=$((new + 1))
-        elif ! gdiff --no-index --quiet --ignore-cr-at-eol "$SNAP/$f" "$f"; then
-          changed=$((changed + 1))
-        fi
-        ;;
     esac
   done < <(classify)
 
   local total=$((changed + new + deleted))
-  [ "$total" -eq 0 ] && return
-  echo "/check: $total code file(s) changed since the last check ($changed changed, $new new, $deleted deleted), not reviewed yet. Suggest running /check."
+  if [ "$total" -gt 0 ]; then
+    echo "/check: $total code file(s) changed since the last check ($changed changed, $new new, $deleted deleted), not reviewed yet. Suggest running /check."
+  fi
+  if [ -n "$deps" ]; then
+    echo "Dependencies changed since the last check ($deps). Suggest: pnpm audit --audit-level=high"
+  fi
 }
 
 save() {
