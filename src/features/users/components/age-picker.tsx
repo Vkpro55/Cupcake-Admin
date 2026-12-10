@@ -1,15 +1,10 @@
 import { useId } from 'react'
-import type { AgeFilter } from '../filters'
+import { AGE_TO, EXACT_FROM, RANGE_FROM, type AgeFilter } from '../filters'
 
 const MODES = [
   { mode: 'exact', label: 'Exact' },
   { mode: 'range', label: 'Range' },
 ] as const
-
-// Spec: Exact offers 19–99; Range starts at 18, the lowest age a user can have.
-const EXACT_FROM = 19
-const RANGE_FROM = 18
-const AGE_TO = 99
 
 function agesBetween(from: number, to: number): number[] {
   return Array.from({ length: to - from + 1 }, (_, i) => from + i)

@@ -21,6 +21,11 @@ type Plan = (typeof PLANS)[number]
 type Gender = (typeof GENDERS)[number]
 type City = (typeof CITIES)[number]
 
+// Spec: Exact offers 19–99; Range starts at 18, the lowest age a user can have.
+export const EXACT_FROM = 19
+export const RANGE_FROM = 18
+export const AGE_TO = 99
+
 export interface AgeFilter {
   // Which picker is shown. Not part of the filter itself: Clear resets it to 'exact'.
   mode: 'exact' | 'range'
