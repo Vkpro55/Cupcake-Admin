@@ -1,4 +1,4 @@
-import { STATUSES } from '../statuses'
+import { STATUS_TABS } from '../statuses'
 
 export function StatusTabs() {
   return (
@@ -7,7 +7,7 @@ export function StatusTabs() {
       aria-label="Status"
       className="flex gap-0.5 self-start rounded-md bg-surface-muted p-0.75"
     >
-      {STATUSES.map((s) => (
+      {STATUS_TABS.map((s) => (
         <button
           key={s.id}
           type="button"

@@ -45,5 +45,7 @@
     // Bans TS-only syntax that emits JS (enum, namespace), so plain type-stripping works.
     "erasableSyntaxOnly": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  // Tests run in Node (`pnpm test`), so tsconfig.node.json checks them, with Node's types.
+  "exclude": ["src/**/*.test.ts"]
 }

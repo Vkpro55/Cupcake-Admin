@@ -1,7 +1,7 @@
 import type { User } from './user'
 
-// Stand-in rows until the users API exists. Names are obviously fake: no real user data here.
-export const FAKE_USERS: User[] = [
+// The 7 row shapes the fake list repeats.
+const SAMPLES: User[] = [
   {
     id: 'usr_demo01',
     name: 'Demo User 01',
@@ -94,3 +94,23 @@ export const FAKE_USERS: User[] = [
     joinedOn: '2024-12-30',
   },
 ]
+
+// 12 pages of 10.
+const COUNT = 120
+
+/**
+ * Stand-in rows until the users API exists: 120 users, so the list has 12 pages of 10 and every
+ * pagination case (both gaps, near start, near end) can be clicked through. Names and ids are
+ * obviously fake (Demo User 001, usr_demo001): no real user data here.
+ * Gotcha: every 7th row repeats the same sample; only the name and id tell them apart.
+ */
+export const FAKE_USERS: User[] = Array.from(
+  { length: Math.ceil(COUNT / SAMPLES.length) },
+  () => SAMPLES,
+)
+  .flat()
+  .slice(0, COUNT)
+  .map((sample, i) => {
+    const number = String(i + 1).padStart(3, '0')
+    return { ...sample, id: `usr_demo${number}`, name: `Demo User ${number}` }
+  })
