@@ -43,6 +43,11 @@ function parseFilters(params: URLSearchParams): UserFilters {
   }
 }
 
+function parsePage(raw: string | null): number {
+  const page = Number(raw)
+  return Number.isInteger(page) && page >= 1 ? page : 1
+}
+
 function filtersToParams({ plan, city, age, gender }: UserFilters): URLSearchParams {
   const params = new URLSearchParams()
   if (plan !== null) params.set('plan', plan)
@@ -54,21 +59,32 @@ function filtersToParams({ plan, city, age, gender }: UserFilters): URLSearchPar
 }
 
 /**
- * The users page's state that lives in the URL. Today that is only the applied filters,
- * e.g. ?plan=Gold&city=Mumbai&city=Pune&ageMin=20&ageMax=30.
+ * The users page's state that lives in the URL: the applied filters and the page,
+ * e.g. ?plan=Gold&city=Mumbai&city=Pune&ageMin=20&ageMax=30&page=2.
  * @returns filters: read from the URL; a missing, unknown or out-of-range value means "Any", never throws.
- *   query: the raw query string, which changes exactly when the URL does.
+ *   page: 1 or more; missing or not a whole number means 1. Not capped at the last page.
+ *   filtersQuery: the filters alone as a query string; changes when the filters do, not the page.
  *   setFilters(filters): navigates to a URL holding them, as a new history entry, so Back undoes it.
- * Gotcha: setFilters writes the whole query string and drops any other param. Merge into it once
- * page or search join the URL.
+ *   setPage(page): same, keeping the filters; page 1 leaves `page` out of the URL.
+ * Gotcha: setFilters writes the whole query string, so it drops `page`: new filters start on
+ * page 1 in the same navigation. Merge into it once search joins the URL.
  */
 export function useUsersUrlState() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const filters = parseFilters(searchParams)
   return {
-    filters: parseFilters(searchParams),
-    query: searchParams.toString(),
-    setFilters: (filters: UserFilters) => {
-      setSearchParams(filtersToParams(filters))
+    filters,
+    page: parsePage(searchParams.get('page')),
+    filtersQuery: filtersToParams(filters).toString(),
+    setFilters: (next: UserFilters) => {
+      setSearchParams(filtersToParams(next))
+    },
+    setPage: (page: number) => {
+      setSearchParams((params) => {
+        if (page === 1) params.delete('page')
+        else params.set('page', String(page))
+        return params
+      })
     },
   }
 }

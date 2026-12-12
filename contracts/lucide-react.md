@@ -72,6 +72,30 @@ version: 1.87.0
 
 **Gotcha:** same aria-hidden rule as Ellipsis: decorative unless you pass `aria-*`, `role` or `title`.
 
+## ChevronLeft
+
+version: 1.87.0
+
+**Does:** renders a left-pointing chevron (`m15 18-6-6 6-6`) as an inline `<svg>` (24×24 viewBox, `stroke="currentColor"`).
+
+**Input:** same as every lucide icon (see Ellipsis).
+
+**Output:** an `<svg class="lucide lucide-chevron-left …">` element.
+
+**Gotcha:** same aria-hidden rule as Ellipsis. In an icon-only Prev button, put `aria-label` on the button, not the icon.
+
+## ChevronRight
+
+version: 1.87.0
+
+**Does:** renders a right-pointing chevron as an inline `<svg>` (24×24 viewBox, `stroke="currentColor"`).
+
+**Input:** same as every lucide icon (see Ellipsis).
+
+**Output:** an `<svg class="lucide lucide-chevron-right …">` element.
+
+**Gotcha:** same as ChevronLeft: label the button, not the icon.
+
 ## Check
 
 version: 1.87.0

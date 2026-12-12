@@ -1,11 +1,21 @@
+import { Pagination } from '@/components/pagination/pagination'
 import { FAKE_USERS } from '../fake-users'
-import { Pagination } from './pagination'
+import { useUsersUrlState } from '../hooks/use-users-url-state'
 import { StatusKey } from './status-key'
 import { StatusTabs } from './status-tabs'
 import { UserTools } from './user-tools'
 import { UsersTable } from './users-table'
 
+const PAGE_SIZE = 10
+
 export function UserPage() {
+  const { page, setPage } = useUsersUrlState()
+  // ponytail: fake rows sliced here, ignoring filters and tabs. The users data hook replaces this:
+  // the backend returns one page plus the total count, and the hook clamps a stale page, keeps
+  // the old rows while loading and drops responses for a page that's no longer current.
+  const totalPages = Math.ceil(FAKE_USERS.length / PAGE_SIZE)
+  const current = Math.min(page, Math.max(totalPages, 1))
+
   return (
     <section
       aria-label="Users list"
@@ -19,11 +29,12 @@ export function UserPage() {
       <StatusKey />
 
       <div className="overflow-x-auto">
-        {/* ponytail: fake rows, ignores filters and tabs; swap for the users data hook once the API exists. */}
-        <UsersTable users={FAKE_USERS} />
+        <UsersTable users={FAKE_USERS.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)} />
       </div>
 
-      <Pagination />
+      <div className="px-4.5 py-3">
+        <Pagination total={totalPages} current={current} onPageChange={setPage} />
+      </div>
     </section>
   )
 }

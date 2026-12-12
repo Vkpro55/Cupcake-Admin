@@ -10,6 +10,7 @@
     "typecheck": "tsc -b --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test": "node --test \"src/**/*.test.ts\"",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check",
     "preview": "vite preview",
     "prepare": "husky"

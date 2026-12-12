@@ -102,7 +102,7 @@ export function FilterButton({ label, state, title, onClear, children }: FilterB
       >
         {state === 'pending' && <span className="size-1.5 rounded-full bg-primary" aria-hidden />}
         {label}
-        <ChevronDown className="size-3 shrink-0 group-aria-expanded:rotate-180" aria-hidden />
+        <ChevronDown className="size-3 shrink-0 group-aria-expanded:rotate-180" />
       </button>
 
       <FilterPanel id={id} anchor={anchor} title={title} onClear={onClear} onOpenChange={setIsOpen}>

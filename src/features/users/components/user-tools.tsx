@@ -22,7 +22,7 @@ import { FilterButton } from './filter-button'
  * would lose it.
  */
 export function UserTools() {
-  const { draft, applied, setDraft, clear, apply, changedCount } = useUserFilters()
+  const { draft, applied, setDraft, clear, apply, hasChanges } = useUserFilters()
 
   // What every filter button shares; only the body inside differs.
   const buttonProps = (key: FilterKey) => ({
@@ -66,7 +66,7 @@ export function UserTools() {
           />
         </FilterButton>
       </div>
-      <ApplyBar changedCount={changedCount} onApply={apply} />
+      <ApplyBar hasChanges={hasChanges} onApply={apply} />
     </div>
   )
 }
