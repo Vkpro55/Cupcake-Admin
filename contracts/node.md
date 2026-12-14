@@ -23,3 +23,27 @@ version: 24.18.0
 **Output:** nothing when equal; throws otherwise, with a diff in the message.
 
 **Gotcha:** `1` and `'1'` are different here (the loose `assert.deepEqual` would pass them).
+
+## relative
+
+version: 24.18.0
+
+**Does:** from `node:path`: the path that leads from `from` to `to`, e.g. `relative('d:\\app', 'd:\\app\\src\\a.ts')` → `src\\a.ts`.
+
+**Input:** two paths; both are resolved against the current directory first.
+
+**Output:** a relative path; `''` when both are the same; a path starting with `..` when `to` is outside `from`.
+
+**Gotcha:** on Windows, a `to` on another drive can't be reached relatively, so it comes back absolute (`C:\\...`). Drive letter and case are compared case-insensitively there.
+
+## isAbsolute
+
+version: 24.18.0
+
+**Does:** from `node:path`: whether a path is absolute (`C:\\x`, `\\x`, `/x` on Windows; `/x` on POSIX).
+
+**Input:** a path string.
+
+**Output:** `true` or `false`; `''` gives `false`.
+
+**Gotcha:** on Windows, `C:x` (drive without a slash) is relative, so it gives `false`.

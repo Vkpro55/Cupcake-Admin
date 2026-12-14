@@ -28,6 +28,8 @@ React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, S
   the `## name` + `version: x` format), and end your reply with a `Used:` list of the functions
   you used and whether their card / JSDoc is new or existed.
 - Never disable a lint rule or use `any` / `@ts-ignore` to make an error go away; explain the error instead.
+- Changing project files: propose first, following `.claude/skills/propose/SKILL.md`. The user reads every
+  changed file side by side and ticks what to apply.
 
 ## Gotchas
 
