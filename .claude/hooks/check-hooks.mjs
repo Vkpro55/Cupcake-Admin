@@ -3,17 +3,22 @@
 //   stop: Stop. If Claude edited code this turn, tells Claude to run /check before finishing.
 // The marker is deleted before blocking, so the Stop after /check lets Claude finish: no loop.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 
 const root = process.env.CLAUDE_PROJECT_DIR ?? process.cwd()
 const marker = join(root, '.review', 'claude-edited')
 const isCode = (path) => /\.(ts|tsx|js|jsx|mjs|cjs)$/.test(path)
+// Proposals (.claude/skills/propose) are written outside the project; only edits inside it need /check.
+const isInProject = (path) => {
+  const rel = relative(root, path)
+  return rel !== '' && !isAbsolute(rel) && rel !== '..' && !rel.startsWith(`..${sep}`)
+}
 
 const input = JSON.parse(readFileSync(0, 'utf8') || '{}')
 
 if (process.argv[2] === 'mark') {
   const path = input.tool_input?.file_path ?? ''
-  if (isCode(path)) {
+  if (isCode(path) && isInProject(path)) {
     mkdirSync(dirname(marker), { recursive: true })
     writeFileSync(marker, `${path}\n`, { flag: 'a' })
   }
