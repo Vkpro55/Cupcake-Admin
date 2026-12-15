@@ -1,26 +1,17 @@
 ---
 name: propose
-description: Propose code changes as side-by-side diffs in VS Code; the user accepts, rejects or updates each file.
+description: Propose code changes as side-by-side diffs in VS Code; the user copies the blocks they want into the project with the diff's arrows.
 disable-model-invocation: true
 ---
 
-Every project file you change goes through a **proposal**: you write the new versions outside the project, the user reads all of them together, and only the files they accept reach the project. One file's change often depends on another's, so the user decides with every change in view. The project stays untouched until step 5.
-
-Don't end the turn while any file is unanswered. When the turn ends, the Stop hook runs `/check` on what changed, so accepted files must already be applied by then. If the AskUserQuestion call is rejected, fix the call and ask again. Don't fall back to asking in text.
+Every project file you change goes through a **proposal**: you write the new versions outside the project and open each one beside its project file. The user copies the blocks they want into the project file and can edit it before or after. You never write the project file and never ask which blocks to apply: the user's copies reach the project on their own, and the "suggest /check" line on their next prompt picks them up.
 
 ## Steps
 
 1. **Write every proposal.** For each file you would change or create, write its full new content to `<scratchpad>/propose/<repo-relative path>` (`<scratchpad>` is this session's scratchpad directory). Finish all of them before step 2. A file to delete gets no proposal; note it for step 3. Done when every file of the change has its proposal.
 2. **Open every diff at once.** For each proposal run
-   `"$LOCALAPPDATA/Programs/Microsoft VS Code/bin/code" -r --diff <project file> <proposal>`
-   (the `code` on PATH opens Cursor). For a new file, the left side is an empty file in the scratchpad. Done when one diff tab per proposal is open.
-3. **Ask one question per file.** Call AskUserQuestion with a single-select question for each file, deletions included. Header: the file name, cut to 12 characters. Question: the repo-relative path, what changed, and how it depends on other files, since the user may see only the dialog ("A calls the new `formatAge(user, locale)` in B: rejecting B breaks A."). Options:
-   - **Accept**: apply it as it is, including any edits the user saved.
-   - **Reject**: leave the project file untouched.
-   - **Update**: the user says what to change in the notes or the "Other" text.
+   `"$LOCALAPPDATA/Programs/Microsoft VS Code/bin/code" -r --diff <proposal> <project file>`
+   (the `code` on PATH opens Cursor). The proposal goes on the left and the project file on the right: the arrow VS Code shows on each changed block copies it left → right only, so this order makes the arrow apply the block to the project file. For a new file, first create it empty with Bash (`: > <project file>`), so the right side is the real file; the Write tool would make the Stop hook run `/check` on an empty file. Done when one diff tab per proposal is open.
+3. **End the turn with one line per file**: the repo-relative path, what changed, and how it depends on other files ("A calls the new `formatAge(user, locale)` in B: skipping B's blocks breaks A."). List files to delete, and new files created empty ("delete it if you take nothing"). Then one line on how: click a block's arrow to take it, Ctrl+S to save.
 
-   A call holds at most 4 questions; for more files, make more calls. Tell the user to save any proposal they edit before answering.
-
-4. **Read the answers.** Accept: re-read the proposal, because the user may have edited it. Reject: drop it. Update: change the proposal as the user asked, reopen its diff, and ask again about that file only. Repeat until every file is accepted or rejected.
-5. **Apply.** Write each accepted proposal's current content to its project file with the Write tool, so the `/check` hook sees the change; delete accepted deletions. Leave the rest untouched.
-6. **Report** in one line per file: applied or rejected, and any dependency the user broke by rejecting (e.g. "applied A, rejected B: A's call to `formatAge` will not compile").
+If the user then asks to change a proposal, rewrite it against the project file as it is now (they may have taken some blocks already) and reopen its diff.
