@@ -6,7 +6,7 @@
   "version": "0.0.1",
   "private": true,
   "engines": {
-    "vscode": "*"
+    "vscode": "^1.150.0"
   },
   "main": "./extension.js",
   "activationEvents": [
