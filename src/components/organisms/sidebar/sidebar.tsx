@@ -1,14 +1,14 @@
 import logoUrl from '@/assets/logo.svg'
 import { NAV_ITEMS } from '@/config/nav'
 import { NavItem } from '../../molecules/nav-item'
+import { styles } from './sidebar.styles'
 
 export function Sidebar() {
   return (
-    // shrink-0: keeps sidebar width when space is tight
-    <aside className="flex w-sidebar shrink-0 flex-col gap-6 border-r border-line bg-surface px-3 py-4.5">
-      <div className="flex items-center gap-2.5">
-        <img src={logoUrl} alt="Cupcake Logo" className="size-7" />
-        <h1 className="text-lg leading-tight font-bold tracking-tight text-fg">Cupcake Admin</h1>
+    <aside className={styles.root}>
+      <div className={styles.brand}>
+        <img src={logoUrl} alt="Cupcake Logo" className={styles.logo} />
+        <h1 className={styles.title}>Cupcake Admin</h1>
       </div>
 
       <nav>

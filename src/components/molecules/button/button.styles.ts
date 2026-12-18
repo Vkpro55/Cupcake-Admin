@@ -1,6 +1,7 @@
+import { tw } from '@/utils/class-names'
 import type { ButtonSize, ButtonVariant } from './button.types'
 
-export const styles = {
+export const styles = tw({
   root: 'rounded-sm text-sm whitespace-nowrap disabled:cursor-default disabled:opacity-50',
   // min-w equal to the height, so an icon button with no padding comes out square.
   size: {
@@ -13,4 +14,4 @@ export const styles = {
     ghost: 'px-2 font-medium text-fg-muted hover:bg-surface-hover',
     icon: 'inline-flex items-center justify-center border border-transparent text-fg-muted hover:border-fg',
   } satisfies Record<ButtonVariant, string>,
-}
+})

@@ -21,12 +21,11 @@ export function SegmentedControl<T extends string>({
   layout = 'fit',
   canWrap = false,
 }: SegmentedControlProps<T>) {
-  const isFill = layout === 'fill'
   return (
     <div
       role="group"
       aria-label={ariaLabel}
-      className={cx(styles.root, !isFill && styles.rootFit, canWrap && styles.rootWrap)}
+      className={cx(styles.root, styles.rootLayout[layout], canWrap && styles.rootWrap)}
     >
       {options.map((option) => (
         <button
@@ -36,7 +35,7 @@ export function SegmentedControl<T extends string>({
           onClick={() => {
             onChange(option.value)
           }}
-          className={cx(styles.item, isFill ? styles.itemFill : styles.itemFit)}
+          className={cx(styles.item, styles.itemLayout[layout])}
         >
           {option.label}
         </button>

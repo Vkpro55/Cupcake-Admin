@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router'
-import type { NavItemConfig } from '@/config/nav'
 import { styles } from './nav-item.styles'
+import type { NavItemProps } from './nav-item.types'
 
 /**
  * One sidebar link: icon + label. It highlights itself while its page is open.
@@ -12,7 +12,7 @@ import { styles } from './nav-item.styles'
  * Gotcha: "active" is a prefix match on the path. `/users` stays highlighted on `/users/42`
  *   but not on `/users-old`, and the query string is ignored.
  */
-export function NavItem({ to, label, icon: Icon }: NavItemConfig) {
+export function NavItem({ to, label, icon: Icon }: NavItemProps) {
   return (
     <NavLink
       to={to}
