@@ -14,6 +14,11 @@ Decide by **what the component knows**, not by how many places use it:
 Why: you can check what a component knows by reading its props and imports. How many places will reuse it is only a guess.
 We dropped a `ui/shared/` folder: everything in `components/` is already shared, so the name added nothing.
 
+## Molecules take a variant or tone prop, never a className
+
+A look a molecule doesn't cover is a new variant. Business values (plan, status) are mapped to a tone inside the part.
+Why: the molecule stays free of business knowledge, and every look lives in one place.
+
 ## The router only picks the page
 
 The router maps a URL to a page and loads no data. We don't use loaders (functions the router runs to fetch data before showing a page).

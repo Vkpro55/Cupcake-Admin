@@ -1,3 +1,5 @@
+import { styles } from './choice-pills.styles'
+
 interface ChoicePillsProps<T extends string> {
   options: readonly T[]
   value: T | null
@@ -26,7 +28,7 @@ export function ChoicePills<T extends string>({
   ]
 
   return (
-    <div role="group" aria-label={ariaLabel} className="flex flex-wrap gap-1.5">
+    <div role="group" aria-label={ariaLabel} className={styles.root}>
       {choices.map((choice) => (
         <button
           key={choice.label}
@@ -35,7 +37,7 @@ export function ChoicePills<T extends string>({
           onClick={() => {
             onChange(choice.value)
           }}
-          className="h-control-sm rounded-full border border-line-input bg-surface px-3 text-sm font-medium text-fg-secondary not-aria-pressed:hover:border-fg aria-pressed:border-accent-line aria-pressed:bg-accent-subtle aria-pressed:text-accent-fg"
+          className={styles.pill}
         >
           {choice.label}
         </button>

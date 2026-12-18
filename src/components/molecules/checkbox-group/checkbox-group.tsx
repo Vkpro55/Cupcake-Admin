@@ -1,3 +1,5 @@
+import { styles } from './checkbox-group.styles'
+
 interface CheckboxGroupProps<T extends string> {
   options: readonly T[]
   value: readonly T[]
@@ -26,19 +28,16 @@ export function CheckboxGroup<T extends string>({
   }
 
   return (
-    <div className="grid grid-cols-2 gap-x-3">
+    <div className={styles.root}>
       {options.map((option) => (
-        <label
-          key={option}
-          className="flex min-h-control-sm cursor-pointer items-center gap-2 text-sm text-fg"
-        >
+        <label key={option} className={styles.option}>
           <input
             type="checkbox"
             checked={value.includes(option)}
             onChange={(event) => {
               toggle(option, event.target.checked)
             }}
-            className="size-4 accent-primary"
+            className={styles.checkbox}
           />
           {option}
         </label>

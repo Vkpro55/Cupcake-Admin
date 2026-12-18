@@ -1,14 +1,13 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { cx } from '@/utils/class-names'
 import { getPageItems } from './page-items'
+import { styles } from './pagination.styles'
 
 interface PaginationProps {
   total: number
   current: number
   onPageChange: (page: number) => void
 }
-
-const BUTTON =
-  'inline-flex h-control-md min-w-control-md items-center justify-center rounded-sm border border-line-input bg-surface px-2 text-sm font-medium text-fg enabled:hover:border-line-strong disabled:opacity-50'
 
 function PageButton({
   page,
@@ -28,7 +27,7 @@ function PageButton({
       onClick={() => {
         if (!isCurrent) onPageChange(page)
       }}
-      className={`${BUTTON} aria-[current=page]:border-accent-line aria-[current=page]:bg-accent-subtle aria-[current=page]:text-accent-fg`}
+      className={cx(styles.button, styles.pageButton)}
     >
       {page}
     </button>
@@ -48,7 +47,7 @@ export function Pagination({ total, current, onPageChange }: PaginationProps) {
   if (items.length === 0) return null
 
   return (
-    <nav aria-label="Pagination" className="tabular flex items-center justify-end gap-1">
+    <nav aria-label="Pagination" className={styles.root}>
       <button
         type="button"
         aria-label="Previous page"
@@ -56,17 +55,13 @@ export function Pagination({ total, current, onPageChange }: PaginationProps) {
         onClick={() => {
           onPageChange(current - 1)
         }}
-        className={BUTTON}
+        className={styles.button}
       >
-        <ChevronLeft className="size-4" />
+        <ChevronLeft className={styles.icon} />
       </button>
       {items.map((item) =>
         item.type === 'gap' ? (
-          <span
-            key={item.key}
-            aria-hidden="true"
-            className="w-control-xs text-center text-fg-muted"
-          >
+          <span key={item.key} aria-hidden="true" className={styles.gap}>
             …
           </span>
         ) : (
@@ -85,9 +80,9 @@ export function Pagination({ total, current, onPageChange }: PaginationProps) {
         onClick={() => {
           onPageChange(current + 1)
         }}
-        className={BUTTON}
+        className={styles.button}
       >
-        <ChevronRight className="size-4" />
+        <ChevronRight className={styles.icon} />
       </button>
     </nav>
   )
