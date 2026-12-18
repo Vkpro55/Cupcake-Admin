@@ -138,10 +138,9 @@
   --color-status-suspended: var(--cc-gray-400);
   --color-status-banned: var(--cc-red-900);
 
-  /* ---------- Colors: plan pill borders ---------- */
-  --color-plan-free: var(--cc-gray-200);
-  --color-plan-plus: var(--cc-violet-300);
-  --color-plan-gold: var(--cc-orange-300);
+  /* ---------- Colors: tag outlines (Badge tones; no meaning of their own) ---------- */
+  --color-tag-violet: var(--cc-violet-300);
+  --color-tag-orange: var(--cc-orange-300);
 
   /* ---------- Colors: avatar tints (background / text pairs) ---------- */
   --color-avatar-pink: var(--cc-pink-50);

@@ -1,5 +1,6 @@
 import { Fragment, useId } from 'react'
 import { Ban, Check, Ellipsis, Pause, Play, Trash, type LucideIcon } from 'lucide-react'
+import { Button, Popover } from '@/components/molecules'
 import { STATUS_ACTIONS, USER_STATUSES, type UserAction } from '../../statuses'
 import type { User } from '../../user'
 
@@ -32,22 +33,18 @@ export function RowActions({ user }: { user: User }) {
       }}
     >
       {/* ponytail: UI only. Edit and the menu items do nothing yet; wire them to the edit panel and actions API. */}
-      <button
-        type="button"
-        aria-label={`Edit ${user.name}`}
-        className="h-control-sm rounded-md border border-line-input bg-surface px-3.5 text-sm font-medium text-fg hover:border-fg"
-      >
+      <Button variant="secondary" size="sm" aria-label={`Edit ${user.name}`}>
         Edit
-      </button>
-      <button
-        type="button"
+      </Button>
+      <Button
+        variant="icon"
+        size="sm"
         popoverTarget={id}
         aria-label={`More actions for ${user.name}`}
         style={{ anchorName: anchor }}
-        className="inline-flex size-control-sm items-center justify-center rounded-sm border border-transparent text-fg-muted hover:border-fg"
       >
         <Ellipsis className="size-4" />
-      </button>
+      </Button>
       <ActionsMenu id={id} anchor={anchor} user={user} />
     </div>
   )
@@ -56,14 +53,12 @@ export function RowActions({ user }: { user: User }) {
 // The ⋯ menu itself: a native popover under its button, closed by Esc, an outside click or a pick.
 function ActionsMenu({ id, anchor, user }: { id: string; anchor: string; user: User }) {
   return (
-    <div
+    <Popover
       id={id}
-      popover="auto"
+      anchor={anchor}
+      variant="menu"
       role="group"
       aria-label={`Actions for ${user.name}`}
-      style={{ positionAnchor: anchor }}
-      // open:flex, not flex: a plain display class would override the browser's hidden state.
-      className="popover-below w-52.5 flex-col gap-0.5 rounded-lg border border-line bg-surface p-1.5 text-left shadow-dropdown open:flex"
     >
       {STATUS_ACTIONS[user.status].map((action) => {
         const { label, Icon } = ACTION_UI[action]
@@ -88,6 +83,6 @@ function ActionsMenu({ id, anchor, user }: { id: string; anchor: string; user: U
       <div className="mt-1 border-t border-line-subtle px-2.5 pt-1.5 pb-0.5 text-2xs text-fg-muted">
         Status: {USER_STATUSES[user.status].label}
       </div>
-    </div>
+    </Popover>
   )
 }

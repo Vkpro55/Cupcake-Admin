@@ -1,4 +1,5 @@
-import type { FilterButtonState } from './parts/filter-button'
+/** How a filter button looks: untouched, picked but not applied, or applied. */
+export type FilterButtonState = 'idle' | 'pending' | 'applied'
 
 export const PLANS = ['Free', 'Plus', 'Gold'] as const
 export const GENDERS = ['Female', 'Male', 'Non-binary'] as const

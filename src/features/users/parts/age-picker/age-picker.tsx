@@ -1,9 +1,10 @@
 import { useId } from 'react'
+import { SegmentedControl, Select } from '@/components/molecules'
 import { AGE_TO, EXACT_FROM, RANGE_FROM, type AgeFilter } from '../../filters'
 
 const MODES = [
-  { mode: 'exact', label: 'Exact' },
-  { mode: 'range', label: 'Range' },
+  { value: 'exact', label: 'Exact' },
+  { value: 'range', label: 'Range' },
 ] as const
 
 function agesBetween(from: number, to: number): number[] {
@@ -24,13 +25,13 @@ function AgeSelect({ label, ages, value, onChange }: AgeSelectProps) {
       <label htmlFor={id} className="text-xs text-fg-muted">
         {label}
       </label>
-      <select
+      <Select
         id={id}
+        size="md"
         value={value ?? ''}
         onChange={(event) => {
           onChange(event.target.value === '' ? null : Number(event.target.value))
         }}
-        className="h-control-md w-full rounded-md border border-line-input bg-surface pr-2.5 pl-3 text-sm text-fg"
       >
         <option value="">Any</option>
         {ages.map((age) => (
@@ -38,7 +39,7 @@ function AgeSelect({ label, ages, value, onChange }: AgeSelectProps) {
             {age}
           </option>
         ))}
-      </select>
+      </Select>
     </div>
   )
 }
@@ -82,25 +83,15 @@ interface AgePickerProps {
 export function AgePicker({ value, onChange }: AgePickerProps) {
   return (
     <div className="flex flex-col gap-3">
-      <div
-        role="group"
+      <SegmentedControl
+        options={MODES}
+        value={value.mode}
+        onChange={(mode) => {
+          if (mode !== value.mode) onChange({ mode, min: null, max: null })
+        }}
         aria-label="Age filter type"
-        className="flex gap-0.5 rounded-md bg-surface-muted p-0.75"
-      >
-        {MODES.map(({ mode, label }) => (
-          <button
-            key={mode}
-            type="button"
-            aria-pressed={value.mode === mode}
-            onClick={() => {
-              if (mode !== value.mode) onChange({ mode, min: null, max: null })
-            }}
-            className="flex-1 rounded-sm py-1.5 text-sm font-medium text-fg-secondary not-aria-pressed:hover:text-fg aria-pressed:bg-surface aria-pressed:text-accent-fg aria-pressed:shadow-xs"
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+        layout="fill"
+      />
 
       {value.mode === 'exact' ? (
         <AgeSelect
