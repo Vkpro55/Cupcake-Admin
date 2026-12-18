@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router'
-import Sidebar from '@/components/layout/sidebar'
+import { Sidebar } from '@/components/organisms'
 
 export function RootLayout() {
   return (

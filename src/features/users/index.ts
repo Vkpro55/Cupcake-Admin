@@ -1,2 +1,2 @@
-export { UserPage } from './components/user-page'
-export { UserSearchPage } from './components/user-search-page'
+export { UserPage } from './user-page'
+export { UserSearchPage } from './user-search-page'

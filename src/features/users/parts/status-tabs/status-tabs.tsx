@@ -1,4 +1,4 @@
-import { STATUS_TABS } from '../statuses'
+import { STATUS_TABS } from '../../statuses'
 
 export function StatusTabs() {
   return (

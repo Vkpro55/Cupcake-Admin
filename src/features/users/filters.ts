@@ -1,4 +1,4 @@
-import type { FilterButtonState } from './components/filter-button'
+import type { FilterButtonState } from './parts/filter-button'
 
 export const PLANS = ['Free', 'Plus', 'Gold'] as const
 export const GENDERS = ['Female', 'Male', 'Non-binary'] as const

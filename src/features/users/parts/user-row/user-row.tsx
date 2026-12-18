@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import type { Gender, Plan } from '../filters'
-import { USER_STATUSES } from '../statuses'
-import type { User } from '../user'
-import { RowActions } from './row-actions'
+import type { Gender, Plan } from '../../filters'
+import { USER_STATUSES } from '../../statuses'
+import type { User } from '../../user'
+import { RowActions } from '../row-actions'
 
 const GENDER_SHORT: Record<Gender, string> = { Female: 'F', Male: 'M', 'Non-binary': 'NB' }
 

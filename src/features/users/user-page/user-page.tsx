@@ -1,10 +1,10 @@
-import { Pagination } from '@/components/pagination/pagination'
+import { Pagination } from '@/components/molecules'
 import { FAKE_USERS } from '../fake-users'
 import { useUsersUrlState } from '../hooks/use-users-url-state'
-import { StatusKey } from './status-key'
-import { StatusTabs } from './status-tabs'
-import { UserTools } from './user-tools'
-import { UsersTable } from './users-table'
+import { StatusKey } from '../parts/status-key'
+import { StatusTabs } from '../parts/status-tabs'
+import { UserTools } from '../parts/user-tools'
+import { UsersTable } from '../parts/users-table'
 
 const PAGE_SIZE = 10
 

@@ -1,4 +1,4 @@
-import { USER_STATUSES } from '../statuses'
+import { USER_STATUSES } from '../../statuses'
 
 /**
  * Legend under the toolbar: which dot colour means which user status.
