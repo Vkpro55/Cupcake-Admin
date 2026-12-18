@@ -1,4 +1,5 @@
 import { Pagination } from '@/components/molecules'
+import { Panel } from '@/components/templates'
 import { FAKE_USERS } from '../fake-users'
 import { useUsersUrlState } from '../hooks/use-users-url-state'
 import { StatusKey } from '../parts/status-key'
@@ -17,24 +18,18 @@ export function UserPage() {
   const current = Math.min(page, Math.max(totalPages, 1))
 
   return (
-    <section
+    <Panel
       aria-label="Users list"
-      className="flex flex-col rounded-md border border-line bg-surface"
+      header={
+        <>
+          <StatusTabs />
+          <UserTools />
+        </>
+      }
+      footer={<Pagination total={totalPages} current={current} onPageChange={setPage} />}
     >
-      <div className="flex flex-col gap-3 border-b border-line-subtle px-4.5 py-3.5">
-        <StatusTabs />
-        <UserTools />
-      </div>
-
       <StatusKey />
-
-      <div className="overflow-x-auto">
-        <UsersTable users={FAKE_USERS.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)} />
-      </div>
-
-      <div className="px-4.5 py-3">
-        <Pagination total={totalPages} current={current} onPageChange={setPage} />
-      </div>
-    </section>
+      <UsersTable users={FAKE_USERS.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)} />
+    </Panel>
   )
 }

@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
-
-export type FilterButtonState = 'idle' | 'pending' | 'applied'
+import { Button, Popover } from '@/components/molecules'
+import type { FilterButtonState } from '../../filters'
 
 const STATE_CLASSES: Record<FilterButtonState, string> = {
   idle: 'border-line-input bg-surface text-fg hover:border-fg aria-expanded:border-fg',
@@ -22,44 +22,33 @@ interface FilterPanelProps {
 function FilterPanel({ id, anchor, title, onClear, onOpenChange, children }: FilterPanelProps) {
   const titleId = useId()
   return (
-    <div
+    <Popover
       id={id}
-      popover="auto"
+      anchor={anchor}
+      variant="panel"
       role="dialog"
       aria-labelledby={titleId}
       tabIndex={-1}
-      style={{ positionAnchor: anchor }}
       onToggle={(event) => {
         const isOpen = event.newState === 'open'
         onOpenChange(isOpen)
         // The browser doesn't move focus into a popover; closing returns it to the button.
         if (isOpen) event.currentTarget.focus()
       }}
-      // open:flex, not flex: a plain display class would override the browser's hidden state.
-      className="popover-below w-popover flex-col gap-3 rounded-md border border-line bg-surface px-4 py-3.5 text-fg shadow-popover open:flex focus-visible:shadow-popover"
     >
       <h2 id={titleId} className="text-md font-semibold">
         {title}
       </h2>
       {children}
       <div className="flex items-center justify-between border-t border-line-subtle pt-3">
-        <button
-          type="button"
-          onClick={onClear}
-          className="h-control-sm rounded-sm px-2 text-sm font-medium text-fg-muted hover:bg-surface-hover"
-        >
+        <Button variant="ghost" size="sm" onClick={onClear}>
           Clear
-        </button>
-        <button
-          type="button"
-          popoverTarget={id}
-          popoverTargetAction="hide"
-          className="h-control-sm rounded-sm border border-line-input bg-surface px-3.5 text-sm font-medium hover:border-fg"
-        >
+        </Button>
+        <Button variant="secondary" size="sm" popoverTarget={id} popoverTargetAction="hide">
           Done
-        </button>
+        </Button>
       </div>
-    </div>
+    </Popover>
   )
 }
 
