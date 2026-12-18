@@ -103,7 +103,7 @@ Every component, page or part is a folder. Names stay kebab-case; a dot marks a 
 ```
 components/molecules/button/
 ├── button.tsx              the JSX and its logic. No class strings
-├── button.styles.ts        the Tailwind class strings: export const styles = { root: '...' }. Token classes only, no arbitrary values
+├── button.styles.ts        the Tailwind class strings: export const styles = tw({ root: '...' }). Token classes only, no arbitrary values
 ├── button.types.ts         props. Required in components/ (it is the shared contract); optional in parts/ and pages
 ├── button.test.ts          only when the folder has a pure function with a rule
 └── index.ts                export { Button } from './button'; export type { ButtonProps } from './button.types'
@@ -208,16 +208,24 @@ After 3.2, pages hold no layout of their own (`design.system.md`, section 7). `u
 
 Order: molecules → organisms → templates → parts → pages. One component per step.
 
+| Layer                                  | Status                                                               |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| molecules (10)                         | done (batch 3); wrapped in `tw()` and props in `.types.ts` (batch 4) |
+| organisms: `sidebar`                   | done (batch 4)                                                       |
+| templates: `dashboard-layout`, `panel` | done (batch 4)                                                       |
+| parts and pages                        | to do: the files the "Done when" grep still lists                    |
+
 Per component:
 
-1. Create `<name>.styles.ts` next to the `.tsx`: `export const styles = { root: '...', label: '...' }`. One key per element; the outer element is `root`. Keys are camelCase, so the JSX reads `className={styles.label}`.
-2. Prop-driven maps (`VARIANT_CLASSES`, `SIZE_CLASSES`, `TONE_CLASSES`) move in as keys of `styles`, typed with the existing types: `variant: { ... } satisfies Record<ButtonVariant, string>`. The component reads `styles.variant[variant]`.
-3. `cx()` stays in the `.tsx` and composes keys: `cx(styles.root, styles.size[size])`. Only string literals move.
-4. State goes in an attribute plus a Tailwind variant, never a JS class switch: `aria-pressed:`, `aria-[current=page]:`, `aria-expanded:`, `disabled:`, `data-[state=pending]:`.
-5. Keep the exact classes; no restyling in a move step. Keep the inline `style={{ anchorName }}` / `positionAnchor`: it is a runtime value.
-6. A `.tsx` with no classes gets no styles file.
-7. Delete the class string constants. Left after the molecules: `CELL`, `HEAD`, `SECTION_TITLE`, `STATE_CLASSES`, `HEADER_CLASSES`, `FOOTER_CLASSES`, and the template literal in `status-dot`.
-8. Compare before and after: default, hover, focus-visible, pressed, disabled, open popover, expanded row.
+1. Create `<name>.styles.ts` next to the `.tsx`: `export const styles = tw({ root: '...', label: '...' })`. One key per element; the outer element is `root`. Keys are camelCase, so the JSX reads `className={styles.label}`.
+2. `tw()` (in `utils/class-names.ts`) returns its argument unchanged. It is listed in `tailwindFunctions` in `.prettierrc`, so Prettier sorts every class string inside it, nested maps included. A plain object is not sorted.
+3. Prop-driven maps (`VARIANT_CLASSES`, `SIZE_CLASSES`, `TONE_CLASSES`, a `layout` prop) move in as keys of `styles`, typed with the existing types: `variant: { ... } satisfies Record<ButtonVariant, string>`. The component reads `styles.variant[variant]`. An entry may be `''` when that value adds no class. A boolean prop stays a `cx` condition: `canWrap && styles.rootWrap`.
+4. `cx()` stays in the `.tsx` and composes keys: `cx(styles.root, styles.size[size])`. Only string literals move.
+5. State goes in an attribute plus a Tailwind variant, never a JS class switch: `aria-pressed:`, `aria-[current=page]:`, `aria-expanded:`, `disabled:`, `data-[state=pending]:`.
+6. Keep the exact classes; no restyling in a move step. Keep the inline `style={{ anchorName }}` / `positionAnchor`: it is a runtime value.
+7. A `.tsx` with no classes gets no styles file.
+8. Delete the class string constants. Left after batch 4: `CELL`, `HEAD`, `SECTION_TITLE`, `STATE_CLASSES`, and the template literal in `status-dot`.
+9. Compare before and after: default, hover, focus-visible, pressed, disabled, open popover, expanded row.
 
 Example, `choice-pills`:
 
@@ -231,24 +239,26 @@ className={styles.pill}
 
 ```ts
 // choice-pills.styles.ts
-export const styles = {
+import { tw } from '@/utils/class-names'
+
+export const styles = tw({
   root: 'flex flex-wrap gap-1.5',
   pill: 'h-control-sm rounded-full border border-line-input bg-surface px-3 text-sm font-medium text-fg-secondary not-aria-pressed:hover:border-fg aria-pressed:border-accent-line aria-pressed:bg-accent-subtle aria-pressed:text-accent-fg',
-}
+})
 ```
 
 A prop-driven map, `button`:
 
 ```ts
 // button.styles.ts
-export const styles = {
+export const styles = tw({
   root: 'rounded-sm text-sm whitespace-nowrap disabled:cursor-default disabled:opacity-50',
   size: {
     sm: 'h-control-sm min-w-control-sm',
     md: 'h-control-md min-w-control-md',
   } satisfies Record<ButtonSize, string>,
   variant: { ... } satisfies Record<ButtonVariant, string>,
-}
+})
 ```
 
 ```tsx
@@ -284,7 +294,7 @@ State through a data attribute, `filter-button` (today `STATE_CLASSES[state]`, a
 
   It finds `className="..."` and `className={'...'}`, a string inside `cx(...)`, every multi-line `cx(` call (read those by eye), a template literal that starts with a class (`` `size-2 ${x}` ``), and `const NAME = '...'` / `const NAME_CLASSES` constants.
 
-- Every component is a folder with `index.ts`; every component that renders classes has `<name>.styles.ts`; every shared component has `.types.ts`.
+- Every component is a folder with `index.ts`; every component that renders classes has `<name>.styles.ts`; every shared component with props has `<name>.types.ts`, exported from its `index.ts` (true for all 10 molecules since batch 4).
 - `components/` has only `molecules/`, `organisms/`, `templates/`.
 - `features/*/components/` folders are gone; pages sit at the feature root, domain organisms in `parts/`.
 - `pnpm check` and `pnpm test` pass; screens look the same as before phase 0.

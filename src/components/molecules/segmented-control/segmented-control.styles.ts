@@ -1,8 +1,16 @@
-export const styles = {
+import { tw } from '@/utils/class-names'
+import type { SegmentedLayout } from './segmented-control.types'
+
+export const styles = tw({
   root: 'flex gap-0.5 rounded-md bg-surface-muted p-0.75',
-  rootFit: 'self-start',
+  rootLayout: {
+    fit: 'self-start',
+    fill: '',
+  } satisfies Record<SegmentedLayout, string>,
   rootWrap: 'flex-wrap',
   item: 'inline-flex items-center justify-center gap-1.5 rounded-sm py-1.5 text-sm font-medium text-fg-secondary not-aria-pressed:hover:text-fg aria-pressed:bg-surface aria-pressed:text-accent-fg aria-pressed:shadow-xs',
-  itemFit: 'px-3',
-  itemFill: 'flex-1',
-}
+  itemLayout: {
+    fit: 'px-3',
+    fill: 'flex-1',
+  } satisfies Record<SegmentedLayout, string>,
+})

@@ -2,12 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cx } from '@/utils/class-names'
 import { getPageItems } from './page-items'
 import { styles } from './pagination.styles'
-
-interface PaginationProps {
-  total: number
-  current: number
-  onPageChange: (page: number) => void
-}
+import type { PaginationProps } from './pagination.types'
 
 function PageButton({
   page,

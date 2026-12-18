@@ -1,10 +1,5 @@
 import { styles } from './checkbox-group.styles'
-
-interface CheckboxGroupProps<T extends string> {
-  options: readonly T[]
-  value: readonly T[]
-  onChange: (value: T[]) => void
-}
+import type { CheckboxGroupProps } from './checkbox-group.types'
 
 /**
  * Checkboxes in two columns, pick many. Controlled: stores nothing.

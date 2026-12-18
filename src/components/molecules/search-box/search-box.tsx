@@ -1,9 +1,6 @@
 import { Search } from 'lucide-react'
 import { styles } from './search-box.styles'
-
-interface SearchBoxProps {
-  placeholder: string
-}
+import type { SearchBoxProps } from './search-box.types'
 
 export function SearchBox({ placeholder }: SearchBoxProps) {
   return (

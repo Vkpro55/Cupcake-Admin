@@ -1,15 +1,6 @@
 import { cx } from '@/utils/class-names'
+import { styles } from './panel.styles'
 import type { PanelProps } from './panel.types'
-
-const HEADER_CLASSES: Record<NonNullable<PanelProps['headerLayout']>, string> = {
-  stack: 'flex flex-col gap-3 py-3.5',
-  bar: 'flex flex-wrap items-center justify-between gap-2.5 py-3',
-}
-
-const FOOTER_CLASSES: Record<NonNullable<PanelProps['footerTone']>, string> = {
-  plain: '',
-  note: 'border-t border-line-subtle bg-surface-subtle text-sm text-fg-muted',
-}
 
 /**
  * A white card with a header strip, a body and an optional footer strip.
@@ -29,16 +20,11 @@ export function Panel({
   footerTone = 'plain',
 }: PanelProps) {
   return (
-    <section
-      aria-label={ariaLabel}
-      className="flex min-w-0 flex-col rounded-md border border-line bg-surface"
-    >
-      <div className={cx('border-b border-line-subtle px-4.5', HEADER_CLASSES[headerLayout])}>
-        {header}
-      </div>
+    <section aria-label={ariaLabel} className={styles.root}>
+      <div className={cx(styles.header, styles.headerLayout[headerLayout])}>{header}</div>
       {children}
       {footer === undefined ? null : (
-        <div className={cx('px-4.5 py-3', FOOTER_CLASSES[footerTone])}>{footer}</div>
+        <div className={cx(styles.footer, styles.footerTone[footerTone])}>{footer}</div>
       )}
     </section>
   )

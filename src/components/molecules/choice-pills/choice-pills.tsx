@@ -1,11 +1,5 @@
 import { styles } from './choice-pills.styles'
-
-interface ChoicePillsProps<T extends string> {
-  options: readonly T[]
-  value: T | null
-  onChange: (value: T | null) => void
-  'aria-label': string
-}
+import type { ChoicePillsProps } from './choice-pills.types'
 
 /**
  * Row of round pills, pick one. "Any" comes first and means null. Controlled: stores nothing.

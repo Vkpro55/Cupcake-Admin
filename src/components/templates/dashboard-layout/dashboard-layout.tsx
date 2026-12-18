@@ -1,3 +1,4 @@
+import { styles } from './dashboard-layout.styles'
 import type { DashboardLayoutProps } from './dashboard-layout.types'
 
 /**
@@ -9,11 +10,9 @@ import type { DashboardLayoutProps } from './dashboard-layout.types'
  */
 export function DashboardLayout({ sidebar, children }: DashboardLayoutProps) {
   return (
-    // dvh: avoids content hiding under mobile browser bars
-    <div className="flex min-h-dvh">
+    <div className={styles.root}>
       {sidebar}
-      {/* min-w-0: lets main shrink so wide content doesn't overflow the page */}
-      <main className="min-w-0 flex-1 bg-canvas px-9 pt-8 pb-12">{children}</main>
+      <main className={styles.main}>{children}</main>
     </div>
   )
 }
