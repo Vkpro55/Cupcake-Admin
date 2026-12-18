@@ -12,6 +12,7 @@ import {
 import { useUserFilters } from '../../hooks/use-user-filters'
 import { AgePicker } from '../age-picker'
 import { FilterButton } from '../filter-button'
+import { styles } from './user-tools.styles'
 
 /**
  * Search, the four filter dropdowns and Show results for the users list.
@@ -22,7 +23,7 @@ import { FilterButton } from '../filter-button'
 export function UserTools() {
   const { draft, applied, setDraft, clear, apply, hasChanges } = useUserFilters()
   return (
-    <div className="flex items-center gap-2">
+    <div className={styles.root}>
       <SearchBox placeholder="Name, email or ID" />
       <FilterGroup draft={draft} applied={applied} setDraft={setDraft} clear={clear} />
       <Button variant="primary" size="md" disabled={!hasChanges} onClick={apply}>
@@ -56,7 +57,7 @@ function FilterGroup({ draft, applied, setDraft, clear }: FilterGroupProps) {
     }
 
   return (
-    <div role="group" aria-label="Filters" className="flex items-center gap-2">
+    <div role="group" aria-label="Filters" className={styles.filters}>
       <FilterButton {...buttonProps('plan')}>
         <ChoicePills
           options={PLANS}

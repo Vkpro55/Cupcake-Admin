@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { SearchBox } from '@/components/molecules'
 import { SEARCH_TYPES, SearchTypeSwitch, type SearchType } from '../parts/search-type-switch'
 import { UserResults } from '../parts/user-results'
+import { styles } from './user-search-page.styles'
 
 /**
  * Master search: pick what to search (only Users works yet), type a query, see matching users.
@@ -15,8 +16,8 @@ export function UserSearchPage() {
   // hook when a second type is ready.
   const [searchType, setSearchType] = useState<SearchType>(SEARCH_TYPES[0])
   return (
-    <div className="flex flex-col gap-3.5">
-      <div className="flex flex-col gap-2.5">
+    <div className={styles.root}>
+      <div className={styles.search}>
         <SearchTypeSwitch value={searchType} onChange={setSearchType} />
         <SearchBox
           placeholder={
@@ -29,7 +30,7 @@ export function UserSearchPage() {
       {searchType.isReady ? (
         <UserResults />
       ) : (
-        <p className="rounded-md border border-line bg-surface px-4.5 py-8 text-center text-fg-muted">
+        <p className={styles.unavailable}>
           {searchType.label} search isn’t available yet. We’ll add it once we decide how its results
           should look. For now, search in Users.
         </p>

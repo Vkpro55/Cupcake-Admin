@@ -2,12 +2,7 @@ import { useId, useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Button, Popover } from '@/components/molecules'
 import type { FilterButtonState } from '../../filters'
-
-const STATE_CLASSES: Record<FilterButtonState, string> = {
-  idle: 'border-line-input bg-surface text-fg hover:border-fg aria-expanded:border-fg',
-  pending: 'border-dashed border-primary bg-surface text-accent-fg',
-  applied: 'border-accent-line bg-accent-subtle text-accent-fg',
-}
+import { styles } from './filter-button.styles'
 
 interface FilterPanelProps {
   id: string
@@ -36,11 +31,11 @@ function FilterPanel({ id, anchor, title, onClear, onOpenChange, children }: Fil
         if (isOpen) event.currentTarget.focus()
       }}
     >
-      <h2 id={titleId} className="text-md font-semibold">
+      <h2 id={titleId} className={styles.panelTitle}>
         {title}
       </h2>
       {children}
-      <div className="flex items-center justify-between border-t border-line-subtle pt-3">
+      <div className={styles.panelFooter}>
         <Button variant="ghost" size="sm" onClick={onClear}>
           Clear
         </Button>
@@ -87,11 +82,12 @@ export function FilterButton({ label, state, title, onClear, children }: FilterB
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         style={{ anchorName: anchor }}
-        className={`group flex h-control-md items-center gap-1.5 rounded-sm border pr-2.5 pl-3 text-sm font-medium whitespace-nowrap ${STATE_CLASSES[state]}`}
+        data-state={state}
+        className={styles.trigger}
       >
-        {state === 'pending' && <span className="size-1.5 rounded-full bg-primary" aria-hidden />}
+        {state === 'pending' && <span className={styles.pendingDot} aria-hidden />}
         {label}
-        <ChevronDown className="size-3 shrink-0 group-aria-expanded:rotate-180" />
+        <ChevronDown className={styles.chevron} />
       </button>
 
       <FilterPanel id={id} anchor={anchor} title={title} onClear={onClear} onOpenChange={setIsOpen}>

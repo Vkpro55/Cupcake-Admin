@@ -1,13 +1,7 @@
 import { Search, Users } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import type { NavItemProps } from '@/components/molecules'
 
-export interface NavItemConfig {
-  to: string
-  label: string
-  icon: LucideIcon
-}
-
-export const NAV_ITEMS: readonly NavItemConfig[] = [
+export const NAV_ITEMS: readonly NavItemProps[] = [
   { to: '/search', label: 'Search', icon: Search },
   { to: '/users', label: 'Users', icon: Users },
 ]

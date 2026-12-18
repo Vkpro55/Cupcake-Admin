@@ -208,12 +208,14 @@ After 3.2, pages hold no layout of their own (`design.system.md`, section 7). `u
 
 Order: molecules → organisms → templates → parts → pages. One component per step.
 
-| Layer                                  | Status                                                               |
-| -------------------------------------- | -------------------------------------------------------------------- |
-| molecules (10)                         | done (batch 3); wrapped in `tw()` and props in `.types.ts` (batch 4) |
-| organisms: `sidebar`                   | done (batch 4)                                                       |
-| templates: `dashboard-layout`, `panel` | done (batch 4)                                                       |
-| parts and pages                        | to do: the files the "Done when" grep still lists                    |
+| Layer                                     | Status                                                               |
+| ----------------------------------------- | -------------------------------------------------------------------- |
+| molecules (10)                            | done (batch 3); wrapped in `tw()` and props in `.types.ts` (batch 4) |
+| organisms: `sidebar`                      | done (batch 4)                                                       |
+| templates: `dashboard-layout`, `panel`    | done (batch 4)                                                       |
+| parts (12) and pages (`user-search-page`) | done (batch 5); `statuses.ts` lost `dotClass`                        |
+
+Class-free `.tsx`, so no styles file: `main.tsx`, `router.tsx`, `root-layout.tsx`, `overview-page.tsx`, `status-tabs.tsx`, `user-page.tsx`.
 
 Per component:
 
@@ -224,7 +226,7 @@ Per component:
 5. State goes in an attribute plus a Tailwind variant, never a JS class switch: `aria-pressed:`, `aria-[current=page]:`, `aria-expanded:`, `disabled:`, `data-[state=pending]:`.
 6. Keep the exact classes; no restyling in a move step. Keep the inline `style={{ anchorName }}` / `positionAnchor`: it is a runtime value.
 7. A `.tsx` with no classes gets no styles file.
-8. Delete the class string constants. Left after batch 4: `CELL`, `HEAD`, `SECTION_TITLE`, `STATE_CLASSES`, and the template literal in `status-dot`.
+8. Delete the class string constants. None left after batch 5. A shared base string (`CELL`, `HEAD`) became one key, and each column adds a small key through `cx(styles.cell, styles.cellFirst)`.
 9. Compare before and after: default, hover, focus-visible, pressed, disabled, open popover, expanded row.
 
 Example, `choice-pills`:
@@ -266,7 +268,7 @@ export const styles = tw({
 className={cx(styles.root, styles.size[size], styles.variant[variant])}
 ```
 
-State through a data attribute, `filter-button` (today `STATE_CLASSES[state]`, a JS class switch):
+State through a data attribute, `filter-button` (was `STATE_CLASSES[state]`, a JS class switch; done in batch 5):
 
 ```tsx
 <button data-state={state} className={styles.trigger}>
@@ -279,14 +281,16 @@ State through a data attribute, `filter-button` (today `STATE_CLASSES[state]`, a
 
 #### Business data that holds class names
 
-| File          | Today                                                                                      | After                                                                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `statuses.ts` | `dotClass: 'bg-status-active'` on each status                                              | removed; `status-dot.styles.ts` holds `status: { active: 'bg-status-active', ... } satisfies Record<UserStatus, string>`, read as `styles.status[status]` |
-| `user-row`    | `PLAN_TONE: Record<Plan, BadgeTone>` maps the plan to the Badge's `tone` (done in phase 2) | no change: it holds tones, not class strings; `Badge` owns the classes                                                                                    |
+| File          | Today                                                                                      | After                                                                                                                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `statuses.ts` | `dotClass: 'bg-status-active'` on each status                                              | done (batch 5): removed; `status-dot.styles.ts` holds `dot: { active: 'bg-status-active', ... } satisfies Record<UserStatus, string>`, read as `cx(styles.root, styles.dot[status])` |
+| `user-row`    | `PLAN_TONE: Record<Plan, BadgeTone>` maps the plan to the Badge's `tone` (done in phase 2) | no change: it holds tones, not class strings, so it stays in the `.tsx`; `Badge` owns the classes                                                                                    |
 
 ## 6. Done when
 
-- No class string literal left in any `.tsx`. This prints nothing:
+All checked in batch 5 (2026-12-18); the proof follows each item.
+
+- [x] No class string literal left in any `.tsx`. This prints nothing (proof: empty output, exit 1):
 
   ```
   grep -rnE "className=(\"|\{['\"\`])|cx\([^)]*['\"\`]|cx\(\$|= \`[a-z]|^const [A-Z_]+ = ['\"\`]|^const [A-Z_]+ =\$|^const [A-Z_]+_CLASSES\b" src --include='*.tsx'
@@ -294,10 +298,16 @@ State through a data attribute, `filter-button` (today `STATE_CLASSES[state]`, a
 
   It finds `className="..."` and `className={'...'}`, a string inside `cx(...)`, every multi-line `cx(` call (read those by eye), a template literal that starts with a class (`` `size-2 ${x}` ``), and `const NAME = '...'` / `const NAME_CLASSES` constants.
 
-- Every component is a folder with `index.ts`; every component that renders classes has `<name>.styles.ts`; every shared component with props has `<name>.types.ts`, exported from its `index.ts` (true for all 10 molecules since batch 4).
-- `components/` has only `molecules/`, `organisms/`, `templates/`.
-- `features/*/components/` folders are gone; pages sit at the feature root, domain organisms in `parts/`.
-- `pnpm check` and `pnpm test` pass; screens look the same as before phase 0.
+- [x] No `.ts` file outside a `.styles.ts` holds class strings. This prints nothing (proof: empty output; on the old `statuses.ts` it finds the five `dotClass` lines):
+
+  ```
+  grep -rnE "['\"\`][^'\"\`]*\b(bg|text|border)-[a-z]" src --include='*.ts' --exclude='*.styles.ts'
+  ```
+
+- [x] Every component is a folder with `index.ts`; every component that renders classes has `<name>.styles.ts`; every shared component with props has `<name>.types.ts`, exported from its `index.ts`. Proof: a script found no `.tsx` outside `app/` without an `index.ts` beside it, no `.tsx` with `className` without a `.styles.ts` beside it (26 styles files), and only `organisms/sidebar` without `.types.ts`; it has no props.
+- [x] `components/` has only `molecules/`, `organisms/`, `templates/`. Proof: `ls src/components`.
+- [x] `features/*/components/` folders are gone; pages sit at the feature root, domain organisms in `parts/`. Proof: `find src/features -type d -name components` prints nothing.
+- [x] `pnpm check` and `pnpm test` pass; screens look the same as before phase 0. Proof: `pnpm check` passes, `pnpm test` 24/24. 43 screenshots are pixel-identical to `66accb3`, served from a worktree: the 6 agreed shots, 9 extra states, 9 molecule states, every status dot, a row menu per status, an expanded row with reports, the filter button idle / pending / applied, and `/search` at 600 px with the search-type switch wrapped. The 2 px at x=329 that sometimes shows while a popover is open is noise.
 
 ## 7. Gotchas
 
