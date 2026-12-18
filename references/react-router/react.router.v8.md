@@ -1,6 +1,6 @@
 # React Router v8 — feature map
 
-> Reference map only. We don't use loaders/actions/middleware for data — see docs/memory.md.
+> Reference map only. We don't use loaders/actions/middleware for data — see `claude-instructions/knowledge/knowledge.md`.
 
 ## Route definition
 
@@ -30,7 +30,7 @@
 - `useMatch()`: check whether a pattern matches the current URL
 - `useMatches()`: all matched routes, with their `handle` (for breadcrumbs)
 
-## Data (data and framework modes) — not used by us, see memory.md
+## Data (data and framework modes) — not used by us, see knowledge.md
 
 - `loader`: fetch data before a route renders
 - `useLoaderData()`: read the loader's result

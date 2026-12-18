@@ -1,4 +1,4 @@
-# Memory
+# Knowledge
 
 Why we chose what we chose. The code shows _what_ we did; this file keeps the _reason_.
 Keep entries short and in plain words: explain a term the first time, give an example, stay technically correct.

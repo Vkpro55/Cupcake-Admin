@@ -1,36 +1,71 @@
-# cupcake-admin — internal admin dashboard for the CupCake dating app
+# cupcake-admin
+
+Internal admin dashboard for the CupCake dating app. Admins search users and act on them (edit, ban, suspend, delete). The backend is `cupcakeserver`, a separate repo: it owns the API contract and enforces every permission.
 
 ## Commands
 
-- `pnpm dev` — dev server
-- `pnpm check` — typecheck + lint + format check (also runs on pre-commit). Must pass before a step is done.
+- `pnpm dev`: dev server
+- `pnpm check`: typecheck + lint + format check. Runs on pre-commit. A step is done only when it passes.
 
 ## Stack
 
-React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, SPA). pnpm.
+React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, SPA) + zod. pnpm.
 
 ## Structure
 
-- src/app — routes, layout, providers
-- src/features/<name> — one folder per product area (search, users, notifications).
-  Other code imports a feature only through its index.ts.
-- src/components — shared UI; where a component goes is in docs/memory.md ("Where a component goes").
-- src/hooks, src/lib, src/utils, src/config, src/types, src/stores — shared non-UI code, used by 2+ features.
-  Boundaries are enforced by eslint-plugin-boundaries — fix the design, don't disable the rule.
+```
+src/
+  app/                   routes, layouts, providers
+  features/<name>/       one folder per product area (users, search, notifications)
+    <Name>Page.tsx       one per route: reads the URL, fetches through hooks, fills a template
+    parts/               organisms that know this feature's rules
+    hooks/  api/  types.ts
+    index.ts             the only way other code imports this feature
+  components/            shared UI, Sushi model of Atomic Design
+    molecules/           smallest components, built only from tokens
+    organisms/           generic sections (DataTable, ConfirmDialog)
+    templates/           shapes with no content (DashboardLayout, Modal, SidePanel, TableShimmer)
+  hooks/ lib/ utils/ config/ types/ stores/
+                         shared non-UI code, used by 2+ features
+  index.css              design tokens in @theme: the atoms
+```
 
-## Rules
+- `lib/` wraps third-party libraries (the HTTP client). `utils/` holds our own pure helpers.
+- Code starts inside its feature. It moves to a shared folder when a second feature needs it.
+- Boundaries are enforced by eslint-plugin-boundaries. Fix the design; never disable the rule.
+- Names: folders are lowercase kebab-case (`known-issues/`). Markdown docs use lowercase words joined by dots, topic first (`knowledge.bugs.md`). Code files stay kebab-case (`user-search-page.tsx`): in code, a dot marks a role (`.test.ts`, `.d.ts`). `CLAUDE.md` and `SKILL.md` keep their case because Claude Code looks for those exact names.
 
-- Coding standards: @docs/CODING_STANDARDS.md
-- Decisions and why: @docs/memory.md
-- Contract cards: `contracts/<package>.md` holds one card (Does / Input / Output / Gotcha) per
-  library function we use; `tools/contract-hover` shows them on hover. When you implement code,
-  write the card for every library function that has none (read its code in node_modules; keep
-  the `## name` + `version: x` format), and end your reply with a `Used:` list of the functions
-  you used and whether their card / JSDoc is new or existed.
-- Never disable a lint rule or use `any` / `@ts-ignore` to make an error go away; explain the error instead.
-- Changing project files: propose first, following `.claude/skills/propose/SKILL.md`. The user reads every
-  changed file side by side and copies the blocks they want into the project.
+### Where a component goes
+
+1. Knows a business rule (user statuses, the 19 to 99 age range)? → `features/<name>/parts/`
+2. A shape with no content of its own (slots, or a loading placeholder)? → `components/templates/`
+3. A section made of several molecules plus layout? → `components/organisms/`
+4. Otherwise, one job built from tokens → `components/molecules/`
+
+## Data and the API
+
+- Every API read sits behind a hook in its feature (`useUsers(filters)`). Components never call fetch.
+- API responses are parsed with zod where they arrive. If a response doesn't match its schema, report the mismatch; never loosen the schema to make it pass. The backend contract decides, not the observed response.
+- Never point the app at the production API.
+- Destructive actions (ban, delete, refund, verify) get double-submit protection and no automatic retry.
+
+## How we work
+
+- Coding standards: @claude-instructions/coding-standards/coding.standards.md. On a code-style conflict, it wins over this file.
+- Decisions and why: `claude-instructions/knowledge/knowledge.md`. Before proposing a change to architecture, data flow, routing or the design system, read its relevant section. Don't load the whole file for other tasks. Entries the user turned down are in `knowledge.rejected.md` next to it; check it before offering a new entry.
+- Runtime errors: when running the app shows an error, add it to `references/known-issues/runtime.issues.open.md`. When it's fixed, move it to `runtime.issues.closed.md` with its root cause, and offer its lesson for `claude-instructions/knowledge/knowledge.bugs.md`.
+- Changing project files: propose first, following `.claude/skills/propose/SKILL.md`. The user writes most of the code and copies the blocks they want, so keep each step small.
+- Contract cards: `contracts/<package>.md` holds one card (Does / Input / Output / Gotcha) per library function we use; `tools/contract-hover` shows them on hover. When you implement code, write the card for every library function that has none (read its code in node_modules; keep the `## name` + `version: x` format). End that reply with a `Used:` list of the functions you used and whether their card or JSDoc is new or existed.
+- Never disable a lint rule or use `any` / `@ts-ignore` to make an error go away. Explain the error instead.
+
+## Verify before you claim
+
+- Don't say `pnpm check`, a test or the app ran unless it did. Name what you didn't verify.
+- After changing an exported function, type, prop, route path or zod schema, grep its uses across the project and check each one in the same turn. TypeScript misses string paths, query keys and class names.
+- When a bug gets past us, name the layer that should have caught it (type, lint, test, standard) and propose that guardrail.
 
 ## Gotchas
 
 - Internal tool: no real user data in fixtures, screenshots or commits.
+- `.env*` files with real values are never committed.
+- Route guards are UX only. The backend enforces access.
