@@ -1,16 +1,6 @@
 import { cx } from '@/utils/class-names'
-import type { BadgeProps, BadgeTone } from './badge.types'
-
-const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: 'border-line-input',
-  violet: 'border-tag-violet',
-  orange: 'border-tag-orange',
-}
-
-const SIZE_CLASSES: Record<BadgeProps['size'], string> = {
-  sm: 'px-1.75 text-2xs',
-  md: 'px-2.5 py-px text-xs',
-}
+import { styles } from './badge.styles'
+import type { BadgeProps } from './badge.types'
 
 /**
  * A small outlined pill with a short label.
@@ -22,15 +12,5 @@ const SIZE_CLASSES: Record<BadgeProps['size'], string> = {
  * different places. To change it, colour the children.
  */
 export function Badge({ tone, size, children }: BadgeProps) {
-  return (
-    <span
-      className={cx(
-        'inline-block rounded-full border font-medium',
-        TONE_CLASSES[tone],
-        SIZE_CLASSES[size],
-      )}
-    >
-      {children}
-    </span>
-  )
+  return <span className={cx(styles.root, styles.tone[tone], styles.size[size])}>{children}</span>
 }

@@ -1,8 +1,6 @@
 import { cx } from '@/utils/class-names'
+import { styles } from './segmented-control.styles'
 import type { SegmentedControlProps } from './segmented-control.types'
-
-const ITEM =
-  'inline-flex items-center justify-center gap-1.5 rounded-sm py-1.5 text-sm font-medium text-fg-secondary not-aria-pressed:hover:text-fg aria-pressed:bg-surface aria-pressed:text-accent-fg aria-pressed:shadow-xs'
 
 /**
  * A row of toggle buttons on a grey track; exactly one is pressed. Controlled: stores nothing.
@@ -28,11 +26,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className={cx(
-        'flex gap-0.5 rounded-md bg-surface-muted p-0.75',
-        !isFill && 'self-start',
-        canWrap && 'flex-wrap',
-      )}
+      className={cx(styles.root, !isFill && styles.rootFit, canWrap && styles.rootWrap)}
     >
       {options.map((option) => (
         <button
@@ -42,7 +36,7 @@ export function SegmentedControl<T extends string>({
           onClick={() => {
             onChange(option.value)
           }}
-          className={cx(ITEM, isFill ? 'flex-1' : 'px-3')}
+          className={cx(styles.item, isFill ? styles.itemFill : styles.itemFit)}
         >
           {option.label}
         </button>
