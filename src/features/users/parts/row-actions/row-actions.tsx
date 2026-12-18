@@ -1,7 +1,7 @@
 import { Fragment, useId } from 'react'
 import { Ban, Check, Ellipsis, Pause, Play, Trash, type LucideIcon } from 'lucide-react'
-import { STATUS_ACTIONS, USER_STATUSES, type UserAction } from '../statuses'
-import type { User } from '../user'
+import { STATUS_ACTIONS, USER_STATUSES, type UserAction } from '../../statuses'
+import type { User } from '../../user'
 
 const ACTION_UI: Record<UserAction, { label: string; Icon: LucideIcon }> = {
   clearFlag: { label: 'Clear flag', Icon: Check },

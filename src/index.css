@@ -72,7 +72,7 @@
 /* ---------------------------------------------------------------------
    2. TOKENS — what components use
    --------------------------------------------------------------------- */
-@theme inline {
+@theme inline static {
   /* Turn off Tailwind's defaults so only these tokens exist */
   --color-*: initial;
   --text-*: initial;

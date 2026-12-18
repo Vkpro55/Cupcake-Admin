@@ -1,6 +1,4 @@
-import { CheckboxGroup } from '@/components/ui/checkbox-group'
-import { ChoicePills } from '@/components/ui/choice-pills'
-import { SearchBox } from '@/components/ui/search-box'
+import { CheckboxGroup, ChoicePills, SearchBox } from '@/components/molecules'
 import {
   CITIES,
   FILTER_TITLES,
@@ -10,11 +8,11 @@ import {
   filterLabel,
   type FilterKey,
   type UserFilters,
-} from '../filters'
-import { useUserFilters } from '../hooks/use-user-filters'
-import { AgePicker } from './age-picker'
-import { ApplyBar } from './apply-bar'
-import { FilterButton } from './filter-button'
+} from '../../filters'
+import { useUserFilters } from '../../hooks/use-user-filters'
+import { AgePicker } from '../age-picker'
+import { ApplyBar } from '../apply-bar'
+import { FilterButton } from '../filter-button'
 
 /**
  * Search, the four filter dropdowns and Show results for the users list.

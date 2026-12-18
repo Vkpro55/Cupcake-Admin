@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import type { User } from '../user'
-import { UserRow } from './user-row'
+import type { User } from '../../user'
+import { UserRow } from '../user-row'
 
 const HEAD = 'border-b border-line-subtle px-3 py-2.5 font-medium'
 

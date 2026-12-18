@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { SearchBox } from '@/components/ui/search-box'
+import { SearchBox } from '@/components/molecules'
 import { FAKE_USERS } from '../fake-users'
 import { GENDERS, PLANS } from '../filters'
 import { USER_STATUSES } from '../statuses'
-import { StatusKey } from './status-key'
-import { UsersTable } from './users-table'
+import { StatusKey } from '../parts/status-key'
+import { UsersTable } from '../parts/users-table'
 
 // Master search shows at most this many rows, with no pagination.
 const RESULT_CAP = 100

@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { AGE_TO, EXACT_FROM, RANGE_FROM, type AgeFilter } from '../filters'
+import { AGE_TO, EXACT_FROM, RANGE_FROM, type AgeFilter } from '../../filters'
 
 const MODES = [
   { mode: 'exact', label: 'Exact' },
