@@ -1,4 +1,6 @@
+import { cx } from '@/utils/class-names'
 import { USER_STATUSES, type UserStatus } from '../../statuses'
+import { styles } from './status-dot.styles'
 
 interface StatusDotProps {
   status: UserStatus
@@ -14,8 +16,8 @@ interface StatusDotProps {
  * Gotcha: colour alone is not enough; a non-decorative dot must not sit where its label is hidden.
  */
 export function StatusDot({ status, isDecorative }: StatusDotProps) {
-  const { label, dotClass } = USER_STATUSES[status]
-  const className = `size-2 shrink-0 rounded-full ${dotClass}`
+  const { label } = USER_STATUSES[status]
+  const className = cx(styles.root, styles.dot[status])
   if (isDecorative) return <span aria-hidden className={className} />
   return <span role="img" aria-label={label} title={label} className={className} />
 }

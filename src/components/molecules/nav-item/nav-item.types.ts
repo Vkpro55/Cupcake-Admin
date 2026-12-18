@@ -1,4 +1,7 @@
-import type { NavItemConfig } from '@/config/nav'
+import type { LucideIcon } from 'lucide-react'
 
-// The nav config already describes one link, so the props are that type, not a copy of it.
-export type NavItemProps = NavItemConfig
+export interface NavItemProps {
+  to: string
+  label: string
+  icon: LucideIcon
+}

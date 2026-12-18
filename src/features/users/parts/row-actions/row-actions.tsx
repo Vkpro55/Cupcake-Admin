@@ -1,8 +1,10 @@
 import { Fragment, useId } from 'react'
 import { Ban, Check, Ellipsis, Pause, Play, Trash, type LucideIcon } from 'lucide-react'
 import { Button, Popover } from '@/components/molecules'
+import { cx } from '@/utils/class-names'
 import { STATUS_ACTIONS, USER_STATUSES, type UserAction } from '../../statuses'
 import type { User } from '../../user'
+import { styles } from './row-actions.styles'
 
 const ACTION_UI: Record<UserAction, { label: string; Icon: LucideIcon }> = {
   clearFlag: { label: 'Clear flag', Icon: Check },
@@ -27,7 +29,7 @@ export function RowActions({ user }: { user: User }) {
   return (
     // Not interactive itself: it only keeps clicks on the buttons and menu from reaching the row.
     <div
-      className="inline-flex items-center gap-1"
+      className={styles.root}
       onClick={(event) => {
         event.stopPropagation()
       }}
@@ -43,7 +45,7 @@ export function RowActions({ user }: { user: User }) {
         aria-label={`More actions for ${user.name}`}
         style={{ anchorName: anchor }}
       >
-        <Ellipsis className="size-4" />
+        <Ellipsis className={styles.moreIcon} />
       </Button>
       <ActionsMenu id={id} anchor={anchor} user={user} />
     </div>
@@ -63,26 +65,25 @@ function ActionsMenu({ id, anchor, user }: { id: string; anchor: string; user: U
       {STATUS_ACTIONS[user.status].map((action) => {
         const { label, Icon } = ACTION_UI[action]
         const isDelete = action === 'delete'
+        const isDangerIcon = isDelete || action === 'ban'
         return (
           <Fragment key={action}>
-            {isDelete ? <hr className="mx-0.5 my-1 border-line-subtle" /> : null}
+            {isDelete ? <hr className={styles.divider} /> : null}
             <button
               type="button"
               popoverTarget={id}
               popoverTargetAction="hide"
-              className={`flex h-9.5 items-center gap-2.5 rounded-md px-2.5 text-base font-medium hover:bg-surface-muted focus-visible:bg-surface-muted ${isDelete ? 'text-danger-fg' : 'text-fg'}`}
+              className={cx(styles.item, isDelete ? styles.itemDanger : styles.itemNormal)}
             >
               <Icon
-                className={`size-4 ${isDelete || action === 'ban' ? 'text-danger-fg' : 'text-fg-muted'}`}
+                className={cx(styles.icon, isDangerIcon ? styles.iconDanger : styles.iconNormal)}
               />
               {label}
             </button>
           </Fragment>
         )
       })}
-      <div className="mt-1 border-t border-line-subtle px-2.5 pt-1.5 pb-0.5 text-2xs text-fg-muted">
-        Status: {USER_STATUSES[user.status].label}
-      </div>
+      <div className={styles.status}>Status: {USER_STATUSES[user.status].label}</div>
     </Popover>
   )
 }

@@ -1,8 +1,8 @@
 import { useState } from 'react'
+import { cx } from '@/utils/class-names'
 import type { User } from '../../user'
 import { UserRow } from '../user-row'
-
-const HEAD = 'border-b border-line-subtle px-3 py-2.5 font-medium'
+import { styles } from './users-table.styles'
 
 /**
  * The users list as a table, one UserRow per user. The caller fetches and filters; the table
@@ -15,33 +15,33 @@ const HEAD = 'border-b border-line-subtle px-3 py-2.5 font-medium'
 export function UsersTable({ users }: { users: User[] }) {
   const [openId, setOpenId] = useState<string | null>(null)
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-205 border-collapse text-sm">
+    <div className={styles.root}>
+      <table className={styles.table}>
         <thead>
-          <tr className="text-left text-2xs tracking-wider text-fg-muted uppercase">
-            <th scope="col" className={`${HEAD} pl-4.5`}>
+          <tr className={styles.headRow}>
+            <th scope="col" className={cx(styles.head, styles.headFirst)}>
               User
             </th>
-            <th scope="col" className={HEAD}>
+            <th scope="col" className={styles.head}>
               Age · Gender
             </th>
-            <th scope="col" className={HEAD}>
+            <th scope="col" className={styles.head}>
               City
             </th>
-            <th scope="col" className={HEAD}>
+            <th scope="col" className={styles.head}>
               Plan
             </th>
-            <th scope="col" className={`${HEAD} text-right`}>
+            <th scope="col" className={cx(styles.head, styles.headNumber)}>
               Matches
             </th>
-            <th scope="col" className={`${HEAD} text-right`}>
+            <th scope="col" className={cx(styles.head, styles.headNumber)}>
               Reports
             </th>
-            <th scope="col" className={HEAD}>
+            <th scope="col" className={styles.head}>
               Joined
             </th>
-            <th scope="col" className={`${HEAD} pr-4.5`}>
-              <span className="sr-only">Actions</span>
+            <th scope="col" className={cx(styles.head, styles.headLast)}>
+              <span className={styles.srOnly}>Actions</span>
             </th>
           </tr>
         </thead>

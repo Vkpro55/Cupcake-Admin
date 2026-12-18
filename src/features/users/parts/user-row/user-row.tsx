@@ -1,10 +1,12 @@
 import { Badge, type BadgeTone } from '@/components/molecules'
+import { cx } from '@/utils/class-names'
 import type { Gender, Plan } from '../../filters'
 import type { User } from '../../user'
 import { countFormat, dateFormat } from '../../user-format'
 import { RowActions } from '../row-actions'
 import { StatusDot } from '../status-dot'
 import { UserDetails } from '../user-details'
+import { styles } from './user-row.styles'
 
 const GENDER_SHORT: Record<Gender, string> = { Female: 'F', Male: 'M', 'Non-binary': 'NB' }
 
@@ -14,21 +16,20 @@ const PLAN_TONE: Record<Plan, BadgeTone> = {
   Gold: 'orange',
 }
 
-const CELL = 'border-b border-line-subtle px-3 py-2.5 whitespace-nowrap'
 // The details row spans every column of the data row: 7 data cells + actions.
 const COLUMN_COUNT = 8
 
 function VerifiedIcon() {
   return (
-    <svg viewBox="0 0 14 14" role="img" aria-label="Verified" className="size-3.5 shrink-0">
-      <circle cx="7" cy="7" r="7" className="fill-primary" />
+    <svg viewBox="0 0 14 14" role="img" aria-label="Verified" className={styles.verifiedIcon}>
+      <circle cx="7" cy="7" r="7" className={styles.verifiedCircle} />
       <path
         d="M4.3 7.2l1.8 1.8 3.6-3.7"
         fill="none"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="stroke-primary-fg"
+        className={styles.verifiedCheck}
       />
     </svg>
   )
@@ -63,13 +64,13 @@ export function UserRow({ user, isOpen, onToggle }: UserRowProps) {
           event.preventDefault()
           onToggle()
         }}
-        className="cursor-pointer text-fg-secondary hover:bg-surface-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+        className={styles.row}
       >
         <DataCells user={user} />
       </tr>
       {isOpen ? (
-        <tr className="bg-accent-faint">
-          <td colSpan={COLUMN_COUNT} className="border-b border-line-subtle px-4.5 pb-4">
+        <tr className={styles.detailsRow}>
+          <td colSpan={COLUMN_COUNT} className={styles.detailsCell}>
             <UserDetails user={user} />
           </td>
         </tr>
@@ -83,32 +84,36 @@ function DataCells({ user }: { user: User }) {
   const hasReports = user.reports > 0
   return (
     <>
-      <td className={`${CELL} pl-4.5`}>
-        <div className="flex items-center gap-2.5">
+      <td className={cx(styles.cell, styles.cellFirst)}>
+        <div className={styles.user}>
           <StatusDot status={user.status} isDecorative={false} />
-          <span className="flex items-center gap-1.25 font-medium text-fg">
+          <span className={styles.name}>
             {user.name}
             {user.isVerified ? <VerifiedIcon /> : null}
           </span>
         </div>
       </td>
-      <td className={`${CELL} tabular`}>
+      <td className={cx(styles.cell, styles.tabular)}>
         {user.age} · {GENDER_SHORT[user.gender]}
       </td>
-      <td className={CELL}>{user.city}</td>
-      <td className={CELL}>
+      <td className={styles.cell}>{user.city}</td>
+      <td className={styles.cell}>
         <Badge tone={PLAN_TONE[user.plan]} size="md">
           {user.plan}
         </Badge>
       </td>
-      <td className={`${CELL} tabular text-right text-fg`}>{countFormat.format(user.matches)}</td>
+      <td className={cx(styles.cell, styles.number, styles.matches)}>
+        {countFormat.format(user.matches)}
+      </td>
       <td
-        className={`${CELL} tabular text-right ${hasReports ? 'font-semibold text-warning-fg' : 'text-fg-muted'}`}
+        className={cx(styles.cell, styles.number, hasReports ? styles.reports : styles.noReports)}
       >
         {hasReports ? countFormat.format(user.reports) : '—'}
       </td>
-      <td className={`${CELL} tabular`}>{dateFormat.format(new Date(user.joinedOn))}</td>
-      <td className="border-b border-line-subtle pr-4.5 text-right whitespace-nowrap">
+      <td className={cx(styles.cell, styles.tabular)}>
+        {dateFormat.format(new Date(user.joinedOn))}
+      </td>
+      <td className={styles.actionsCell}>
         <RowActions user={user} />
       </td>
     </>

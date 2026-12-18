@@ -1,4 +1,5 @@
 import { Badge, SegmentedControl } from '@/components/molecules'
+import { styles } from './search-type-switch.styles'
 import { SEARCH_TYPES, type SearchType } from './search-types'
 
 const OPTIONS = SEARCH_TYPES.map((type) => ({
@@ -9,7 +10,7 @@ const OPTIONS = SEARCH_TYPES.map((type) => ({
     <>
       {type.label}
       <Badge tone="neutral" size="sm">
-        <span className="text-fg-muted">Not yet</span>
+        <span className={styles.notYet}>Not yet</span>
       </Badge>
     </>
   ),

@@ -1,11 +1,10 @@
 // Keyed by status so a row can look one up; the key's order is the legend's order.
-// Full class names, not `bg-status-${id}`: Tailwind only generates classes it finds written out.
 export const USER_STATUSES = {
-  active: { label: 'Active', dotClass: 'bg-status-active' },
-  pending: { label: 'Pending verification', dotClass: 'bg-status-pending' },
-  flagged: { label: 'Flagged', dotClass: 'bg-status-flagged' },
-  suspended: { label: 'Suspended', dotClass: 'bg-status-suspended' },
-  banned: { label: 'Banned', dotClass: 'bg-status-banned' },
+  active: { label: 'Active' },
+  pending: { label: 'Pending verification' },
+  flagged: { label: 'Flagged' },
+  suspended: { label: 'Suspended' },
+  banned: { label: 'Banned' },
 } as const
 
 export type UserStatus = keyof typeof USER_STATUSES

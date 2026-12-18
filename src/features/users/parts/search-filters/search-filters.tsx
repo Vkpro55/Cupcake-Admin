@@ -1,6 +1,7 @@
 import { Select } from '@/components/molecules'
 import { GENDERS, PLANS } from '../../filters'
 import { USER_STATUSES } from '../../statuses'
+import { styles } from './search-filters.styles'
 
 const FILTERS: readonly { label: string; options: readonly string[] }[] = [
   { label: 'Gender', options: GENDERS },
@@ -16,7 +17,7 @@ const FILTERS: readonly { label: string; options: readonly string[] }[] = [
  */
 export function SearchFilters() {
   return (
-    <div role="group" aria-label="Filters" className="flex flex-wrap items-center gap-1.5">
+    <div role="group" aria-label="Filters" className={styles.root}>
       {FILTERS.map(({ label, options }) => (
         <Select key={label} size="sm" aria-label={label} defaultValue="">
           <option value="">{label}: Any</option>

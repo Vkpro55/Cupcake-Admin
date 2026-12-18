@@ -3,6 +3,7 @@ import { FAKE_USERS } from '../../fake-users'
 import { SearchFilters } from '../search-filters'
 import { StatusKey } from '../status-key'
 import { UsersTable } from '../users-table'
+import { styles } from './user-results.styles'
 
 // Master search shows at most this many rows, with no pagination.
 const RESULT_CAP = 100
@@ -21,8 +22,8 @@ export function UserResults() {
       headerLayout="bar"
       header={
         <>
-          <span className="tabular text-sm text-fg-secondary">
-            <strong className="font-semibold text-fg">{FAKE_USERS.length} users</strong>
+          <span className={styles.count}>
+            <strong className={styles.countTotal}>{FAKE_USERS.length} users</strong>
             {isCapped ? ` found · showing the first ${String(RESULT_CAP)}` : ' found'}
           </span>
           <SearchFilters />

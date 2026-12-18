@@ -1,15 +1,15 @@
 import type { ReactNode } from 'react'
+import { cx } from '@/utils/class-names'
 import { USER_STATUSES } from '../../statuses'
 import type { User } from '../../user'
 import { countFormat, dateFormat } from '../../user-format'
-
-const SECTION_TITLE = 'mb-1 text-2xs font-semibold tracking-wider text-fg-muted uppercase'
+import { styles } from './user-details.styles'
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[140px_minmax(0,1fr)] gap-3 border-b border-line-subtle py-2.25 text-sm">
-      <span className="text-fg-muted">{label}</span>
-      <span className="text-fg">{children}</span>
+    <div className={styles.field}>
+      <span className={styles.fieldLabel}>{label}</span>
+      <span className={styles.fieldValue}>{children}</span>
     </div>
   )
 }
@@ -26,17 +26,17 @@ function Tile({
   isWarning: boolean
 }) {
   return (
-    <div className="flex flex-col gap-1 border-r border-line-subtle px-5 py-4">
-      <span className="flex items-center gap-1.5 text-sm text-fg-secondary">
-        {isWarning ? <span className="size-1.5 rounded-full bg-warning-fg" /> : null}
+    <div className={styles.tile}>
+      <span className={styles.tileLabel}>
+        {isWarning ? <span className={styles.warningDot} /> : null}
         {label}
       </span>
-      <span
-        className={`tabular text-3xl font-semibold tracking-tight ${isWarning ? 'text-warning-fg' : 'text-fg'}`}
-      >
+      <span className={cx(styles.value, isWarning ? styles.valueWarning : styles.valueNormal)}>
         {value}
       </span>
-      <span className={`text-xs ${isWarning ? 'text-warning-fg' : 'text-fg-muted'}`}>{note}</span>
+      <span className={cx(styles.note, isWarning ? styles.noteWarning : styles.noteNormal)}>
+        {note}
+      </span>
     </div>
   )
 }
@@ -56,9 +56,9 @@ export function UserDetails({ user }: { user: User }) {
       aria-label={`Details for ${user.name}`}
       // Focusable so keyboard users can scroll the box.
       tabIndex={0}
-      className="h-75 overflow-x-hidden overflow-y-auto rounded-md border border-line bg-surface whitespace-normal"
+      className={styles.root}
     >
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] border-b border-line-subtle">
+      <div className={styles.tiles}>
         <Tile
           label="Total matches"
           value={countFormat.format(user.matches)}
@@ -72,17 +72,17 @@ export function UserDetails({ user }: { user: User }) {
           isWarning={hasReports}
         />
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))]">
-        <div className="border-r border-line-subtle px-5 py-4">
-          <div className={SECTION_TITLE}>Profile</div>
+      <div className={styles.sections}>
+        <div className={styles.profile}>
+          <div className={styles.sectionTitle}>Profile</div>
           <Field label="User ID">{user.id}</Field>
           <Field label="Age · gender">
             {user.age} · {user.gender}
           </Field>
           <Field label="City">{user.city}</Field>
         </div>
-        <div className="px-5 py-4">
-          <div className={SECTION_TITLE}>Account</div>
+        <div className={styles.account}>
+          <div className={styles.sectionTitle}>Account</div>
           <Field label="Status">{USER_STATUSES[user.status].label}</Field>
           <Field label="Joined">{dateFormat.format(new Date(user.joinedOn))}</Field>
           <Field label="Plan">{user.plan}</Field>

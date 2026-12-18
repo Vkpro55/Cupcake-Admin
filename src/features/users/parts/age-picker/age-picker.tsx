@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { SegmentedControl, Select } from '@/components/molecules'
 import { AGE_TO, EXACT_FROM, RANGE_FROM, type AgeFilter } from '../../filters'
+import { styles } from './age-picker.styles'
 
 const MODES = [
   { value: 'exact', label: 'Exact' },
@@ -21,8 +22,8 @@ interface AgeSelectProps {
 function AgeSelect({ label, ages, value, onChange }: AgeSelectProps) {
   const id = useId()
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-xs text-fg-muted">
+    <div className={styles.field}>
+      <label htmlFor={id} className={styles.fieldLabel}>
         {label}
       </label>
       <Select
@@ -46,7 +47,7 @@ function AgeSelect({ label, ages, value, onChange }: AgeSelectProps) {
 
 function AgeRangeSelects({ value, onChange }: AgePickerProps) {
   return (
-    <div className="grid grid-cols-2 gap-2">
+    <div className={styles.range}>
       <AgeSelect
         label="Min age"
         ages={agesBetween(RANGE_FROM, value.max ?? AGE_TO)}
@@ -82,7 +83,7 @@ interface AgePickerProps {
  */
 export function AgePicker({ value, onChange }: AgePickerProps) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className={styles.root}>
       <SegmentedControl
         options={MODES}
         value={value.mode}
