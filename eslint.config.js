@@ -65,7 +65,7 @@ export default defineConfig([
     },
   },
   {
-    // Import boundaries: which folder may import which. See docs/memory.md.
+    // Import boundaries: which folder may import which. See CLAUDE.md ("Structure").
     files: ['src/**/*.{ts,tsx}'],
     plugins: { boundaries, 'import-x': importX },
     settings: {

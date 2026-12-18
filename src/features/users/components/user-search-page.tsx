@@ -31,6 +31,9 @@ const FILTERS: readonly { label: string; options: readonly string[] }[] = [
  * users, capped at RESULT_CAP.
  */
 export function UserSearchPage() {
+  // ponytail: search type sits in useState, not the URL (claude-instructions/knowledge/knowledge.md),
+  // since only Users works yet: a reload or a copied link always opens Users. Move it into a URL
+  // hook when a second type is ready.
   const [searchType, setSearchType] = useState<SearchType>(SEARCH_TYPES[0])
   return (
     <div className="flex flex-col gap-3.5">
