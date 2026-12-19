@@ -9,7 +9,7 @@ import {
   type FilterKey,
   type UserFilters,
 } from '@/utils/UserFilters'
-import { useUserFilters } from '../../hooks/use-user-filters'
+import { useUserFilters } from '@/hooks'
 import { AgePicker } from '../age-picker'
 import { FilterButton } from '../filter-button'
 import { styles } from './user-tools.styles'
