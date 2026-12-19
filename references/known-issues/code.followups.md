@@ -4,8 +4,6 @@ Open items in the code that are not runtime errors (those go in `runtime.issues.
 
 - `src/components/organisms/UserDetails/UserDetails.Styles.ts:6,7,11`: three arbitrary values, the two `grid-cols-[repeat(auto-fit,...)]` and `grid-cols-[140px_minmax(0,1fr)]`. Make tokens, or ask the user.
 - `src/components/organisms/Sidebar/Sidebar.Component.tsx:9`: imports `NAV_ITEMS` itself instead of taking the items as a prop.
-- `src/components/organisms/UserRow/UserRow.Component.tsx:31`: draws its own verified-badge SVG; `coding.standards.md` says icons come from one import point, never pasted SVGs.
-- `src/`: icons are imported from `lucide-react` in each file (`Pagination`, `SearchBox`, `NavItem.Types`, `config/nav.config`, `FilterButton`, `RowActions`); the standard asks for one icon import point.
 - `src/components/molecules/Pagination/Pagination.Styles.ts:7`: the hover border (`line-strong`) differs from Button's secondary variant (`fg`). Ask the user before changing either.
 - `src/components/organisms/RowActions/RowActions.Component.tsx:45`: Edit and the menu items do nothing yet. Wire them to the edit panel and the actions API.
 - `src/components/pages/admin/Search/Search.Layout.tsx`: the search query and the `SearchFilters` picks filter nothing yet.

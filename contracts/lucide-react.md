@@ -107,3 +107,27 @@ version: 1.87.0
 **Output:** an `<svg class="lucide lucide-check …">` element.
 
 **Gotcha:** same aria-hidden rule as Ellipsis: decorative unless you pass `aria-*`, `role` or `title`.
+
+## Search
+
+version: 1.87.0
+
+**Does:** renders the "search" (magnifying glass) icon as an inline `<svg>` (24×24 viewBox, `stroke="currentColor"`).
+
+**Input:** any SVG prop plus `size`, `color`, `strokeWidth`, `absoluteStrokeWidth`. Size it with classes (`size-4`); it inherits the text colour.
+
+**Output:** an `<svg class="lucide lucide-search …">` element.
+
+**Gotcha:** it adds `aria-hidden="true"` by itself only when you pass no `aria-*`, `role` or `title` prop. `strokeWidth={undefined}` falls back to 2.
+
+## Users
+
+version: 1.87.0
+
+**Does:** renders the "users" (two people) icon as an inline `<svg>` (24×24 viewBox, `stroke="currentColor"`).
+
+**Input:** any SVG prop plus `size`, `color`, `strokeWidth`, `absoluteStrokeWidth`. Size it with classes (`size-4`); it inherits the text colour.
+
+**Output:** an `<svg class="lucide lucide-users …">` element.
+
+**Gotcha:** it adds `aria-hidden="true"` by itself only when you pass no `aria-*`, `role` or `title` prop. `strokeWidth={undefined}` falls back to 2.

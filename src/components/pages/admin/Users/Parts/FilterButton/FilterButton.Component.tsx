@@ -2,12 +2,11 @@
  * Layer: pages > admin/Users > Parts/FilterButton
  * Purpose: toolbar button for one filter plus its dropdown panel
  * Used by: UserTools
- * TODO: imports its icon from lucide-react directly (code.followups.md)
+ * TODO: none
  */
 
 import { useId, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
-import { Button } from '@/components/atoms'
+import { Button, Icon } from '@/components/atoms'
 import { Popover } from '@/components/molecules'
 import { styles } from './FilterButton.Styles'
 import type { FilterButtonProps, FilterPanelProps } from './FilterButton.Types'
@@ -78,7 +77,9 @@ export function FilterButton({ label, state, title, onClear, children }: FilterB
       >
         {state === 'pending' && <span className={styles.pendingDot} aria-hidden />}
         {label}
-        <ChevronDown className={styles.chevron} />
+        <span className={styles.chevron}>
+          <Icon name="chevronDown" size="sm" />
+        </span>
       </button>
 
       <FilterPanel id={id} anchor={anchor} title={title} onClear={onClear} onOpenChange={setIsOpen}>

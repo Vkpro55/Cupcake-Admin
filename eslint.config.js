@@ -202,4 +202,19 @@ export default defineConfig([
       'import-x/no-cycle': 'error',
     },
   },
+  {
+    // One icon import point: lucide-react only inside atoms/Icon, so IconName lists every icon.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/components/atoms/Icon/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'lucide-react', message: 'Use <Icon name="…" /> from @/components/atoms.' },
+          ],
+        },
+      ],
+    },
+  },
 ])
