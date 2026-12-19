@@ -1,8 +1,15 @@
+/**
+ * Layer: organisms > UsersTable
+ * Purpose: the users table, one expanded row at a time
+ * Used by: Users, UserResults
+ * TODO: none
+ */
+
 import { useState } from 'react'
 import { cx } from '@/utils/ClassNames'
-import type { User } from '@/types'
-import { UserRow } from '../user-row'
-import { styles } from './users-table.styles'
+import { UserRow } from '../UserRow/UserRow.Component'
+import { styles } from './UsersTable.Styles'
+import type { UsersTableProps } from './UsersTable.Types'
 
 /**
  * The users list as a table, one UserRow per user. The caller fetches and filters; the table
@@ -12,7 +19,7 @@ import { styles } from './users-table.styles'
  * Gotcha: one row open at a time; opening another closes it. If the open user leaves the list,
  * nothing shows open. No empty, loading or error state yet; they come with the real data hook.
  */
-export function UsersTable({ users }: { users: User[] }) {
+export function UsersTable({ users }: UsersTableProps) {
   const [openId, setOpenId] = useState<string | null>(null)
   return (
     <div className={styles.root}>

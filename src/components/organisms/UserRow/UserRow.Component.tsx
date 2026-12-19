@@ -1,12 +1,19 @@
+/**
+ * Layer: organisms > UserRow
+ * Purpose: one user's data row, plus its details row while open
+ * Used by: UsersTable
+ * TODO: verified badge is a pasted SVG (code.followups.md)
+ */
+
 import { Badge, type BadgeTone } from '@/components/atoms'
 import { cx } from '@/utils/ClassNames'
 import type { Gender, Plan } from '@/utils/UserFilters'
-import type { User } from '@/types'
 import { countFormat, dateFormat } from '@/utils/Format'
-import { RowActions } from '../row-actions'
-import { StatusDot } from '../status-dot'
-import { UserDetails } from '../user-details'
-import { styles } from './user-row.styles'
+import { RowActions } from '../RowActions/RowActions.Component'
+import { StatusDot } from '../StatusDot/StatusDot.Component'
+import { UserDetails } from '../UserDetails/UserDetails.Component'
+import { styles } from './UserRow.Styles'
+import type { DataCellsProps, UserRowProps } from './UserRow.Types'
 
 const GENDER_SHORT: Record<Gender, string> = { Female: 'F', Male: 'M', 'Non-binary': 'NB' }
 
@@ -33,12 +40,6 @@ function VerifiedIcon() {
       />
     </svg>
   )
-}
-
-interface UserRowProps {
-  user: User
-  isOpen: boolean
-  onToggle: () => void
 }
 
 /**
@@ -80,7 +81,7 @@ export function UserRow({ user, isOpen, onToggle }: UserRowProps) {
 }
 
 // The data row's 8 cells, split out of UserRow only to keep each function short.
-function DataCells({ user }: { user: User }) {
+function DataCells({ user }: DataCellsProps) {
   const hasReports = user.reports > 0
   return (
     <>

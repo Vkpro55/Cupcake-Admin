@@ -1,12 +1,14 @@
-import { cx } from '@/utils/ClassNames'
-import { USER_STATUSES, type UserStatus } from '@/utils/UserStatus'
-import { styles } from './status-dot.styles'
+/**
+ * Layer: organisms > StatusDot
+ * Purpose: the coloured dot for a user status
+ * Used by: StatusKey, UserRow
+ * TODO: none
+ */
 
-interface StatusDotProps {
-  status: UserStatus
-  /** true when the status label already sits next to the dot, so screen readers skip the dot. */
-  isDecorative: boolean
-}
+import { cx } from '@/utils/ClassNames'
+import { USER_STATUSES } from '@/utils/UserStatus'
+import { styles } from './StatusDot.Styles'
+import type { StatusDotProps } from './StatusDot.Types'
 
 /**
  * The coloured dot for a user status.

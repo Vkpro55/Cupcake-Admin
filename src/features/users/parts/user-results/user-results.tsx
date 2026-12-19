@@ -1,8 +1,7 @@
 import { Panel } from '@/components/templates'
 import { FAKE_USERS } from '@/mocks'
 import { SearchFilters } from '../search-filters'
-import { StatusKey } from '../status-key'
-import { UsersTable } from '../users-table'
+import { StatusKey, UsersTable } from '@/components/organisms'
 import { styles } from './user-results.styles'
 
 // Master search shows at most this many rows, with no pagination.

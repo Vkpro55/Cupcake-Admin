@@ -1,6 +1,13 @@
+/**
+ * Layer: organisms > StatusKey
+ * Purpose: legend of the user status colours
+ * Used by: Users, UserResults
+ * TODO: none
+ */
+
 import { USER_STATUSES, type UserStatus } from '@/utils/UserStatus'
-import { StatusDot } from '../status-dot'
-import { styles } from './status-key.styles'
+import { StatusDot } from '../StatusDot/StatusDot.Component'
+import { styles } from './StatusKey.Styles'
 
 const STATUSES = Object.keys(USER_STATUSES) as UserStatus[]
 

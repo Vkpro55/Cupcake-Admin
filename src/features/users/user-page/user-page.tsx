@@ -2,10 +2,9 @@ import { Pagination } from '@/components/molecules'
 import { Panel } from '@/components/templates'
 import { FAKE_USERS } from '@/mocks'
 import { useUsersUrlState } from '@/hooks'
-import { StatusKey } from '../parts/status-key'
 import { StatusTabs } from '../parts/status-tabs'
 import { UserTools } from '../parts/user-tools'
-import { UsersTable } from '../parts/users-table'
+import { StatusKey, UsersTable } from '@/components/organisms'
 
 const PAGE_SIZE = 10
 
