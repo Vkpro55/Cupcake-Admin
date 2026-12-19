@@ -5,24 +5,27 @@ Keep entries short and in plain words: explain a term the first time, give an ex
 
 ## Where a component goes
 
-Decide by **what the component knows**, not by how many places use it. Ask in this order; the first yes wins:
+Copied from the boilerplate (its decisions 0001 and 0002). Ask in this order; the first yes wins:
 
-- Knows our business (users, plans, the 19 to 99 age range) → `features/<name>/parts/`, a domain organism.
-- Is a shape with no content of its own (slots, a loading placeholder) → `components/templates/`.
-- Is a section made of several molecules plus its own layout (a sidebar, a data table) → `components/organisms/`.
-- Does one job, built from tokens (a button, pills, a search box) → `components/molecules/`.
+- One visual unit built from tokens (a button, a badge) → `components/atoms/`.
+- A few atoms working as one unit (a search box, pagination) → `components/molecules/`.
+- A layout with slots and no content of its own → `components/templates/`.
+- A section used by one page → that page's `Parts/` (`pages/admin/Users/Parts/UserTools`).
+- A section used by two or more pages → `components/organisms/`. The change that adds the second page moves it.
 
-These are the layers of the Sushi model of Atomic Design. Atoms are the tokens in `src/index.css`, so there is no atoms folder.
+The tokens (colors, type, spacing) are the foundations under all of these, in `src/styles/tokens/`.
 
-Why: you can check what a component knows by reading its props and imports. How many places will reuse it is only a guess.
+Why: Cupcake copies the boilerplate's structure so the two read the same. Counting pages is a check anyone can run with a search; a part that changes with its one page can't break another.
+This replaced an earlier rule that decided by what a component knows (business rules → a feature's `parts/`), with `features/` folders and no atoms folder.
 We dropped a `ui/shared/` folder: everything in `components/` is already shared, so the name added nothing.
 
 ## Molecules take a variant or tone prop, never a className
 
-A look a molecule doesn't cover is a new variant. Business values (plan, status) are mapped to a tone inside the part.
+A look a molecule doesn't cover is a new variant. Business values (plan, status) are mapped to a tone inside the part or organism.
+The boilerplate gives every component a `className` prop; Cupcake keeps this rule instead (migration plan, OK-15).
 Why: the molecule stays free of business knowledge, and every look lives in one place.
 
-## Class strings live in `<name>.styles.ts`, not in JSX
+## Class strings live in `X.Styles.ts`, not in JSX
 
 Each component's Tailwind classes sit in a sibling file, `export const styles = tw({ root: '...' })`, and the JSX reads `className={styles.root}`.
 Why:
@@ -40,12 +43,12 @@ Why:
 - A loader runs again whenever the URL's query changes (`?page=2` → `?page=3`), so data we already have gets fetched again.
 - A loader runs outside React, so it can't read our Context cache. We'd end up with two copies of the same data.
 
-Pages belong to their feature; `app/` only wires them up (the path → page list, the layout, the not-found page).
+Pages live in `components/pages/admin/<Name>/`; `routes/` only wires them up (the path → page list in `AppRouter.tsx`, the shell in `RootLayout.tsx`, the paths in `routes.config.ts`).
 Why: each place has one job, so you always know where to look.
 
 ## Page number, filters and search live in the URL
 
-Each feature keeps them in the URL through one hook, not in `useState`.
+Each page keeps them in the URL through its hook in `hooks/` (`useUsersUrlState`), not in `useState`. The boilerplate keeps filters in a Redux slice; Cupcake has no Redux, so the URL stays.
 Why: a reload keeps your filters, the back button works, and a copied link opens the same view. One hook means one place that reads the URL and fills in defaults, since URL values are just text anyone can edit.
 
 ## Dependencies

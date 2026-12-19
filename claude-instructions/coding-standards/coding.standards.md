@@ -18,7 +18,7 @@ Rules a reviewer can check by pointing at one line or one function. Lint already
 
 ## React
 
-- Components render; hooks fetch and hold state; plain functions decide.
+- Components render; pages get data through their `X.Services.ts`; hooks hold state; plain functions decide.
 - Derive values instead of syncing state: if it can be computed from props or state, compute it.
 - `useEffect` only to sync with something outside React (DOM, subscriptions), never to compute data.
 
@@ -29,7 +29,7 @@ Rules a reviewer can check by pointing at one line or one function. Lint already
 
 ## Styling and the design system
 
-- Colors, spacing, type, radius and shadows come from the tokens in `index.css`. No hex values and no arbitrary Tailwind values (`p-[13px]`, `text-[#E8590C]`).
+- Colors, spacing, type, radius and shadows come from the tokens in `src/styles/tokens/`. No hex values and no arbitrary Tailwind values (`p-[13px]`, `text-[#E8590C]`).
 - Components use semantic tokens (`bg-primary`, `text-muted`), never raw shades (`bg-orange-500`).
 - Icons come from the one icon import point, never pasted SVGs.
 - Clickable things are `<button>` or `<Link>`, never a `<div onClick>`. Every input has a label.
@@ -45,15 +45,17 @@ Rules a reviewer can check by pointing at one line or one function. Lint already
 - Map a value to a value with a lookup object (`statusLabel[status]`), not an if/else chain.
 - Build new values with `map` / `filter` / `find`. Use `for…of` only when you need `break` or side effects.
 - No abstraction until the third copy. This applies to logic and helpers; design-system components come from the design, not from repetition.
-- Comments explain why, never what. One exception: every exported function and hook gets a JSDoc contract, written before its body, so callers see it on hover: what it does, `@param` (including empty or invalid input), `@returns` (null? throws?) and its gotcha. Components document themselves through their props type.
+- Comments explain why, never what. Two exceptions. The header block (`Layer` / `Purpose` / `Used by` / `TODO`) opens every `.Component`, `.Layout`, `.Services` and `.Tests` file; its `TODO` names `code.followups.md` when the item is listed there, or says `none`. And every exported function and hook gets a JSDoc contract, written before its body, so callers see it on hover: what it does, `@param` (including empty or invalid input), `@returns` (null? throws?) and its gotcha. Components document themselves through their props type.
 
 ## Routing
 
 - Pagination → `push`; search typing and live filter edits → `replace`.
 - Parse and validate search params in one place, with defaults. They're untrusted strings.
 - Internal links use `<Link>` / `<NavLink>`, never `<a href>`. A full reload wipes the cache.
-- All paths come from the `paths` config. No hard-coded URL strings.
+- All paths come from `paths` in `routes/routes.config.ts`. No hard-coded URL strings.
 
 ## Testing
 
+- Tests live in `X.Tests.ts` next to the code they test.
 - Every pure function with a business rule gets a unit test, including the empty and invalid inputs its JSDoc names.
+- Every component and page folder has an `X.Tests.ts`; it stays a marker until a DOM test runner is chosen.

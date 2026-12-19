@@ -1,6 +1,6 @@
 # Migration plan: copy the boilerplate structure
 
-Status: approved 2026-12-19. Every NEEDS USER OK item is decided: OK-2 and OK-7 changed as written below, the others approved as proposed (OK-10: the full token split; OK-17: registry table in `design.system.md`). Batches run in order, one commit each.
+Status: done 2026-12-19, batches 1 to 13 on `refactor/src-structure`; section 7 lists where the run differs from this plan. Approved 2026-12-19. Every NEEDS USER OK item is decided: OK-2 and OK-7 changed as written below, the others approved as proposed (OK-10: the full token split; OK-17: registry table in `design.system.md`). Batches run in order, one commit each.
 Source: `system-design-journey/season-1/7.Frontend/1.The-Boilerplate` (read-only), called "the boilerplate" below.
 Decision (user, 2026-12-19): Cupcake copies the boilerplate's folders, file names (`Name.Role.ext`, PascalCase) and content conventions. Where it can't be copied literally, the boilerplate's `docs/architecture-verdict.md` decides:
 
@@ -390,3 +390,13 @@ Each batch is one commit on `refactor/src-structure`, and is done when:
 | n   | `src/App.css` holds the Vite starter's `.counter` styles and nothing imports it                                                                                                                   | not copied                                         |
 
 Not read: the PNG diagrams and `architecture.drawio` in its `docs/`, and docs 06–08, 11, 12, 14 (not on the reading list).
+
+## 7. Where the run differs from this plan
+
+1. **Boundaries file rules** (3a): `entry` and `page-services` are `boundaries/files` categories, not file-mode elements (`mode` is deprecated in 7.4.5). `utils/index.ts` is its own element, `utils-barrel`.
+2. **JSDoc on components** (gotcha 6): existing component JSDoc stays under the header block instead of moving into `Purpose:`.
+3. **Structure script** (3c): `pages: []` added to `FORBIDDEN`; without the key the boilerplate's page checks (page-to-page, mocks) never run. Registry rows are matched by a regex, so Prettier's table padding doesn't break them.
+4. **Registry** (OK-17): a pages table sits under the component table.
+5. **Screenshots**: the 43-shot list was rebuilt, since the last migration's list wasn't saved. Batch 9 had one focus-ring timing flake (`11-popover-age-range`, 20 px); two re-shoots were identical.
+6. **Tests**: `pnpm test` counts each Tests marker as one passing file.
+7. **Follow-ups**: the `eslint.config.js` line (one `shared` element) was deleted in batch 13; batch 10's per-layer elements fixed it.
