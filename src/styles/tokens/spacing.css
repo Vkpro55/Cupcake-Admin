@@ -14,4 +14,10 @@
   --spacing-sidebar: 240px;
   --spacing-popover: 300px; /* filter dropdown width */
   --spacing-panel: 440px; /* edit-user side panel width */
+
+  /* ---------- Grid templates ----------
+     grid-cols-<name>. The user details panel: stat tiles, the two sections, label + value rows. */
+  --grid-template-columns-tiles: repeat(auto-fit, minmax(200px, 1fr));
+  --grid-template-columns-sections: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  --grid-template-columns-field: 140px minmax(0, 1fr);
 }
