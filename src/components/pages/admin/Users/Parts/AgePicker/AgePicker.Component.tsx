@@ -1,7 +1,15 @@
+/**
+ * Layer: pages > admin/Users > Parts/AgePicker
+ * Purpose: Exact / Range switch plus the age dropdowns
+ * Used by: UserTools
+ * TODO: none
+ */
+
 import { useId } from 'react'
 import { SegmentedControl, Select } from '@/components/molecules'
-import { AGE_TO, EXACT_FROM, RANGE_FROM, type AgeFilter } from '@/utils/UserFilters'
-import { styles } from './age-picker.styles'
+import { AGE_TO, EXACT_FROM, RANGE_FROM } from '@/utils/UserFilters'
+import { styles } from './AgePicker.Styles'
+import type { AgePickerProps, AgeSelectProps } from './AgePicker.Types'
 
 const MODES = [
   { value: 'exact', label: 'Exact' },
@@ -10,13 +18,6 @@ const MODES = [
 
 function agesBetween(from: number, to: number): number[] {
   return Array.from({ length: to - from + 1 }, (_, i) => from + i)
-}
-
-interface AgeSelectProps {
-  label: string
-  ages: number[]
-  value: number | null
-  onChange: (age: number | null) => void
 }
 
 function AgeSelect({ label, ages, value, onChange }: AgeSelectProps) {
@@ -66,11 +67,6 @@ function AgeRangeSelects({ value, onChange }: AgePickerProps) {
       />
     </div>
   )
-}
-
-interface AgePickerProps {
-  value: AgeFilter
-  onChange: (value: AgeFilter) => void
 }
 
 /**

@@ -1,18 +1,16 @@
-import { useId, useState, type ReactNode } from 'react'
+/**
+ * Layer: pages > admin/Users > Parts/FilterButton
+ * Purpose: toolbar button for one filter plus its dropdown panel
+ * Used by: UserTools
+ * TODO: none
+ */
+
+import { useId, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/atoms'
 import { Popover } from '@/components/molecules'
-import type { FilterButtonState } from '@/utils/UserFilters'
-import { styles } from './filter-button.styles'
-
-interface FilterPanelProps {
-  id: string
-  anchor: string
-  title: string
-  onClear: () => void
-  onOpenChange: (isOpen: boolean) => void
-  children: ReactNode
-}
+import { styles } from './FilterButton.Styles'
+import type { FilterButtonProps, FilterPanelProps } from './FilterButton.Types'
 
 // The frame every filter shares. Never looks inside children.
 function FilterPanel({ id, anchor, title, onClear, onOpenChange, children }: FilterPanelProps) {
@@ -46,14 +44,6 @@ function FilterPanel({ id, anchor, title, onClear, onOpenChange, children }: Fil
       </div>
     </Popover>
   )
-}
-
-interface FilterButtonProps {
-  label: string
-  state: FilterButtonState
-  title: string
-  onClear: () => void
-  children: ReactNode
 }
 
 /**

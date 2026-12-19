@@ -9,16 +9,11 @@ import { importX } from 'eslint-plugin-import-x'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
-// Folders that any layer may import: domain-agnostic UI, hooks, lib singletons, utils...
-const SHARED = [
-  'src/components',
-  'src/hooks',
-  'src/lib',
-  'src/utils',
-  'src/types',
-  'src/config',
-  'src/stores',
-]
+// Short builders for the policies below.
+const to = (...types) => types.map((type) => ({ to: { element: { type } } }))
+const typeOnly = (...types) =>
+  types.map((type) => ({ to: { element: { type } }, dependency: { kind: 'type' } }))
+const UTILS = ['utils', 'utils-barrel']
 
 export default defineConfig([
   // .review/snapshot holds the check skill's copies of old code, not code to lint.
@@ -82,20 +77,29 @@ export default defineConfig([
         // A page's data door: the only page file that may read mocks (and services, later).
         { category: 'page-services', pattern: 'src/components/pages/*/*/*.Services.ts' },
       ],
+      // The layers of migration.boilerplate.md section 3a. More specific patterns come first.
       'boundaries/elements': [
         { type: 'routes', pattern: 'src/routes' },
         // One element per page (pages/<area>/<Page>, Parts included), then the area barrel.
         { type: 'page', pattern: 'src/components/pages/*/*', capture: ['area', 'page'] },
         { type: 'page-area', pattern: 'src/components/pages/*', capture: ['area'] },
-        // Each folder under features/ is its own element; its name is captured as `feature`.
-        { type: 'feature', pattern: 'src/features/*', capture: ['feature'] },
-        { type: 'shared', pattern: SHARED },
-        // Typed fake data. Only page data doors may read it once pages exist (migration batch 10).
+        { type: 'templates', pattern: 'src/components/templates' },
+        { type: 'organisms', pattern: 'src/components/organisms' },
+        { type: 'molecules', pattern: 'src/components/molecules' },
+        { type: 'atoms', pattern: 'src/components/atoms' },
+        { type: 'hooks', pattern: 'src/hooks' },
+        // Each util folder is its own element; src/utils/index.ts is the barrel.
+        { type: 'utils', pattern: 'src/utils/*', capture: ['util'] },
+        { type: 'utils-barrel', pattern: 'src/utils' },
+        { type: 'types', pattern: 'src/types' },
+        { type: 'config', pattern: 'src/config' },
         { type: 'mocks', pattern: 'src/mocks' },
+        { type: 'assets', pattern: 'src/assets' },
       ],
     },
     rules: {
       // Default-deny: a new folder is blocked until you decide where it belongs.
+      // A layer imports only layers below it: atoms -> molecules -> organisms -> templates -> pages.
       'boundaries/dependencies': [
         'error',
         {
@@ -104,25 +108,13 @@ export default defineConfig([
             // The entry renders the router.
             {
               from: { file: { categories: 'entry' } },
-              allow: [
-                { to: { file: { categories: 'entry' } } },
-                { to: { element: { type: 'routes' } } },
-              ],
-            },
-            // routes compose everything, but reach a feature only through its index.ts.
-            {
-              from: { element: { type: 'routes' } },
-              allow: { to: { element: { types: ['routes', 'shared'] } } },
-            },
-            {
-              from: { element: { type: 'routes' } },
-              allow: { to: { element: { type: 'feature', fileInternalPath: 'index.ts' } } },
+              allow: [{ to: { file: { categories: 'entry' } } }, ...to('routes')],
             },
             // routes reach pages only through the area barrel or a page's index.ts.
             {
               from: { element: { type: 'routes' } },
               allow: [
-                { to: { element: { type: 'page-area' } } },
+                ...to('routes', 'page-area', 'templates', 'organisms'),
                 { to: { element: { type: 'page', fileInternalPath: 'index.ts' } } },
               ],
             },
@@ -131,7 +123,7 @@ export default defineConfig([
               from: { element: { type: 'page-area' } },
               allow: { to: { element: { type: 'page', fileInternalPath: 'index.ts' } } },
             },
-            // A page uses its own files (Parts included) and shared, never another page.
+            // A page uses its own files (Parts included) and the layers below, never another page.
             {
               from: { element: { type: 'page' } },
               allow: [
@@ -146,45 +138,56 @@ export default defineConfig([
                     },
                   },
                 },
-                { to: { element: { type: 'shared' } } },
+                ...to('templates', 'organisms', 'molecules', 'atoms', 'hooks', 'types', 'config'),
+                ...to(...UTILS),
+                { to: { element: { type: 'routes', fileInternalPath: 'routes.config.ts' } } },
               ],
             },
             // Data enters a page only through its X.Services.ts.
+            { from: { file: { categories: 'page-services' } }, allow: to('mocks') },
             {
-              from: { file: { categories: 'page-services' } },
-              allow: { to: { element: { type: 'mocks' } } },
+              from: { element: { type: 'templates' } },
+              allow: to('templates', 'organisms', 'molecules', 'atoms', 'types', ...UTILS),
             },
-            // A feature may use its own files and shared, never another feature.
             {
-              from: { element: { type: 'feature' } },
+              from: { element: { type: 'organisms' } },
+              allow: to('organisms', 'molecules', 'atoms', 'types', 'config', 'assets', ...UTILS),
+            },
+            {
+              from: { element: { type: 'molecules' } },
+              allow: to('molecules', 'atoms', 'types', ...UTILS),
+            },
+            { from: { element: { type: 'atoms' } }, allow: to('atoms', 'types', ...UTILS) },
+            {
+              from: { element: { type: 'hooks' } },
+              allow: to('hooks', 'types', 'config', ...UTILS),
+            },
+            // A util uses only its own folder; the barrel re-exports them.
+            {
+              from: { element: { type: 'utils' } },
               allow: {
                 to: {
                   element: {
-                    type: 'feature',
-                    captured: { feature: '{{ from.element.captured.feature }}' },
+                    type: 'utils',
+                    captured: { util: '{{ from.element.captured.util }}' },
                   },
                 },
               },
             },
+            { from: { element: { type: 'utils-barrel' } }, allow: to('utils') },
             {
-              from: { element: { type: 'feature' } },
-              allow: { to: { element: { type: 'shared' } } },
+              from: { element: { type: 'types' } },
+              allow: [...to('types'), ...typeOnly(...UTILS, 'config')],
             },
-            // Migration: features read mocks until pages read them through X.Services.ts.
             {
-              from: { element: { type: 'feature' } },
-              allow: { to: { element: { type: 'mocks' } } },
+              from: { element: { type: 'config' } },
+              allow: [
+                ...to('config', 'types'),
+                ...typeOnly('molecules'),
+                { to: { element: { type: 'routes', fileInternalPath: 'routes.config.ts' } } },
+              ],
             },
-            // mocks are typed with shared types.
-            {
-              from: { element: { type: 'mocks' } },
-              allow: { to: { element: { type: 'shared' } } },
-            },
-            // shared never imports features or routes.
-            {
-              from: { element: { type: 'shared' } },
-              allow: { to: { element: { type: 'shared' } } },
-            },
+            { from: { element: { type: 'mocks' } }, allow: to('mocks', 'types') },
           ],
         },
       ],
