@@ -1,7 +1,14 @@
+/**
+ * Layer: organisms > Sidebar
+ * Purpose: brand and the section links of the admin shell
+ * Used by: RootLayout
+ * TODO: take the items as a prop (code.followups.md)
+ */
+
 import logoUrl from '@/assets/logo.svg'
 import { NAV_ITEMS } from '@/config'
 import { NavItem } from '@/components/molecules'
-import { styles } from './sidebar.styles'
+import { styles } from './Sidebar.Styles'
 
 export function Sidebar() {
   return (

@@ -1,2 +1,2 @@
-export { DashboardLayout } from './dashboard-layout'
-export { Panel } from './panel'
+export * from './AdminLayout'
+export * from './Panel'
