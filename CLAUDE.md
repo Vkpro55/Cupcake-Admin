@@ -5,57 +5,68 @@ Internal admin dashboard for the CupCake dating app. Admins search users and act
 ## Commands
 
 - `pnpm dev`: dev server
-- `pnpm check`: typecheck + lint + format check. Runs on pre-commit. A step is done only when it passes.
+- `pnpm check`: typecheck + lint + format check + structure check. A step is done only when it passes.
+- `pnpm check:structure`: folder, file-name and import-direction rules (`scripts/check-structure.mjs`)
+- `pnpm test`: unit tests (`src/**/*.Tests.ts`)
+- Pre-commit runs lint-staged (eslint + prettier on staged files) and `pnpm typecheck`, not the full `pnpm check`.
 
 ## Stack
 
-React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, SPA) + zod. pnpm.
+React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, SPA). pnpm. zod (planned, when the API lands).
 
 ## Structure
 
-Migration in progress: `src/` is moving to the boilerplate layout in `claude-instructions/architecture/migration.boilerplate.md`. Until its batch 13 lands, that plan wins where it and this section disagree.
+The layout copies the boilerplate (`system-design-journey/season-1/7.Frontend/1.The-Boilerplate`); `claude-instructions/architecture/migration.boilerplate.md` records how and why.
 
 ```
 src/
-  app/                   router (path → page), root layout, entry
-  features/<name>/       one folder per product area (users, overview)
-    <name>-page/         one per route: reads the URL, fetches through hooks, fills a template
-    parts/<name>/        organisms that know this feature's rules
-    hooks/  api/         this feature's data and URL state
-    filters.ts ...       business rules and types, as plain functions
-    index.ts             the only way other code imports this feature
-  components/            shared UI, Sushi model of Atomic Design
-    molecules/           smallest components, built only from tokens
-    organisms/           generic sections (Sidebar)
-    templates/           shapes with no content (DashboardLayout, Panel)
-  hooks/ lib/ utils/ config/ types/ stores/
-                         shared non-UI code, used by 2+ features
-  index.css              design tokens in @theme: the atoms
+  main.tsx               renders <App />
+  App.tsx                renders <AppRouter />
+  index.css              Tailwind, the font, styles/globals.css
+  styles/                globals.css; tokens/ (colors, theme, typography, spacing, radius, shadow, breakpoints, zIndex)
+  components/
+    atoms/               one visual unit (Button, Badge)
+    molecules/           a few atoms as one unit (SearchBox, Pagination)
+    organisms/           a section used by 2+ pages (UsersTable, Sidebar)
+    templates/           layout with slots, no content (AdminLayout, Panel)
+    pages/admin/<Name>/  one per route: X.Layout.tsx, X.Services.ts, Parts/
+  routes/                AppRouter, RootLayout, routes.config.ts (the paths)
+  hooks/                 useX/useX.ts: state and URL state
+  utils/                 pure functions and their constants (UserFilters, Format)
+  config/ types/ mocks/ assets/
 ```
 
-- `lib/` wraps third-party libraries (the HTTP client). `utils/` holds our own pure helpers.
-- Code starts inside its feature. It moves to a shared folder when a second feature needs it.
-- Boundaries are enforced by eslint-plugin-boundaries. Fix the design; never disable the rule.
-- Names: folders are lowercase kebab-case (`known-issues/`). Markdown docs use lowercase words joined by dots, topic first (`knowledge.bugs.md`). Code files stay kebab-case (`user-search-page.tsx`): in code, a dot marks a role (`.test.ts`, `.d.ts`). `CLAUDE.md` and `SKILL.md` keep their case because Claude Code looks for those exact names.
+`services/`, `context/`, `store/` and `test/` are created on first use.
+
+- `services/http` (when it exists) is the only place that calls fetch. `utils/` holds pure functions.
+- A piece starts in its page's `Parts/`. When a second page needs it, it moves to `organisms/` in the same change.
+- Boundaries are enforced by eslint-plugin-boundaries and `pnpm check:structure`. Fix the design; never disable the rule.
+- Names: layer and page-area folders are lowercase (`atoms/`, `pages/admin/`); component folders are PascalCase (`UserRow/`). Files are `Name.Role.ext`: `.Component.tsx`, `.Layout.tsx`, `.Styles.ts`, `.Types.ts`, `.Tests.ts`, `.Services.ts`, `.Utils.ts`, `.Config.ts`. Hooks are `useX/useX.ts`. Mocks, config and types are lowercase dotted (`users.mock.ts`). Other folders are lowercase kebab-case (`known-issues/`). Markdown docs use lowercase words joined by dots, topic first (`knowledge.bugs.md`). `CLAUDE.md` and `SKILL.md` keep their case because Claude Code looks for those exact names.
 
 ### Component folder
 
-Every component, part and page is a folder:
+Every component and part is a folder:
 
 ```
-<name>/
-  <name>.tsx             the JSX and its logic; className={styles.x} only
-  <name>.styles.ts       export const styles = tw({ root: '...' }); one key per element, the outer one is root
-  <name>.types.ts        the props; required in components/, optional in parts and pages
-  <name>.test.ts         only when the folder has a pure function with a business rule
+<Name>/
+  <Name>.Component.tsx   header block, then the JSX and its logic; className={styles.x} only
+  <Name>.Styles.ts       // Tokens only. No hex, no arbitrary values. then export const styles = tw({ root: '...' })
+  <Name>.Types.ts        every props type, sub-components' too; required in components/, optional in parts and pages
+  <Name>.Tests.ts        unit tests; a marker until a DOM test runner is chosen
   index.ts               the component and its types
 ```
 
-| From                | Import like                                          |
-| ------------------- | ---------------------------------------------------- |
-| outside components/ | `import { Button } from '@/components/molecules'`    |
-| inside components/  | `import { NavItem } from '../../molecules/nav-item'` |
-| inside the folder   | `import { styles } from './button.styles'`           |
+A page folder has `<Name>.Layout.tsx` instead of `.Component.tsx`, plus `<Name>.Services.ts` (its data door) and `Parts/` (parts used only by this page).
+
+The header block on `.Component`, `.Layout`, `.Services` and `.Tests` files: `Layer`, `Purpose`, `Used by`, `TODO` (an open item, naming `code.followups.md` when it's listed there, or `none`).
+
+| From                        | Import like                                              |
+| --------------------------- | -------------------------------------------------------- |
+| outside the layer           | `import { Button } from '@/components/atoms'`            |
+| a sibling in the same layer | `import { UserRow } from '../UserRow/UserRow.Component'` |
+| inside the folder           | `import { styles } from './Button.Styles'`               |
+
+A layer barrel (`atoms/index.ts`) is `export * from './X'`, one line per folder. Never import your own layer's barrel: it's a cycle.
 
 Styles:
 
@@ -65,19 +76,20 @@ Styles:
 - Tailwind sees only whole class strings: write `'bg-status-active'` in full, so a value maps to a whole class.
 - `tw()` returns its argument; it exists so Prettier sorts the classes inside it.
 
-New component: copy the closest existing folder (`components/molecules/button`, `components/templates/panel`, `features/users/parts/status-key`, `features/users/user-page`).
+New component: copy the closest existing folder (`components/atoms/Button`, `components/templates/Panel`, `components/organisms/StatusKey`, `components/pages/admin/Users`). Add its row to the registry in `design.system.md` §11.
 
 ### Where a component goes
 
-1. Knows a business rule (user statuses, the 19 to 99 age range)? → `features/<name>/parts/`
-2. A shape with no content of its own (slots, or a loading placeholder)? → `components/templates/`
-3. A section made of several molecules plus layout? → `components/organisms/`
-4. Otherwise, one job built from tokens → `components/molecules/`
+1. One visual unit built from tokens (a button, a badge)? → `components/atoms/`
+2. A few atoms working as one unit (a search box, pagination)? → `components/molecules/`
+3. A layout with slots and no content of its own? → `components/templates/`
+4. A section used by one page? → that page's `Parts/`
+5. A section used by two or more pages? → `components/organisms/`
 
 ## Data and the API
 
-- Every API read sits behind a hook in its feature (`useUsers(filters)`). Components never call fetch.
-- API responses are parsed with zod where they arrive. If a response doesn't match its schema, report the mismatch; never loosen the schema to make it pass. The backend contract decides, not the observed response.
+- A page reads its data through its `X.Services.ts`. Nothing else imports `@/mocks`, and components never call fetch.
+- When the API lands, responses are parsed with zod in the service. If a response doesn't match its schema, report the mismatch; never loosen the schema to make it pass. The backend contract decides, not the observed response.
 - Never point the app at the production API.
 - Destructive actions (ban, delete, refund, verify) get double-submit protection and no automatic retry.
 
