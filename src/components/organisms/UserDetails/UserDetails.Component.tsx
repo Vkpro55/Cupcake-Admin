@@ -2,7 +2,7 @@
  * Layer: organisms > UserDetails
  * Purpose: the expanded details of one user
  * Used by: UserRow
- * TODO: three arbitrary values in its styles (code.followups.md)
+ * TODO: none
  */
 
 import { cx } from '@/utils/ClassNames'
