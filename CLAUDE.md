@@ -140,3 +140,4 @@ New component: copy the closest existing folder (`components/atoms/Button`, `com
 - Route guards are UX only. The backend enforces access.
 - Case-only renames on Windows (`core.ignorecase=true`): `git mv select Select` records nothing. Go through a temp name (`select` → `Select.tmp` → `Select`) and check `git ls-files`.
 - `pnpm test` runs `node --test` with type stripping, so a test and everything it imports use relative imports with the `.ts` extension and no `@/` alias (`import type` is erased, so it may use either). A `.Tests.ts` can't import a `.tsx`.
+- Tailwind scans only `src/` (`source('.')` in `src/index.css`), so class names in docs don't reach the CSS.

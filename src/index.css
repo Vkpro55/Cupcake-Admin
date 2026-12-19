@@ -12,6 +12,7 @@
    (`--color-*: initial` etc.), so only CupCake tokens exist as classes.
    ===================================================================== */
 
-@import 'tailwindcss';
+/* source('.') = scan src/ only (path is relative to this file), so class names in docs don't reach the CSS. */
+@import 'tailwindcss' source('.');
 @import '@fontsource-variable/figtree';
 @import './styles/globals.css';
