@@ -6,7 +6,7 @@ import {
   type FilterKey,
   type UserFilters,
 } from '@/utils/UserFilters'
-import { useUsersUrlState } from './use-users-url-state'
+import { useUsersUrlState } from '../useUsersUrlState'
 
 /**
  * Draft and applied filters for the users list. Applied comes from the URL; dropdowns edit the

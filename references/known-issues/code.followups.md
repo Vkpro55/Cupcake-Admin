@@ -6,7 +6,7 @@ Open items in the code that are not runtime errors (those go in `runtime.issues.
 - `src/features/users/parts/user-results/user-results.tsx:2`: the part imports `FAKE_USERS` itself. Data should come from the page.
 - `src/features/users/parts/user-details/user-details.styles.ts:5,6,10`: three arbitrary values, the two `grid-cols-[repeat(auto-fit,...)]` and `grid-cols-[140px_minmax(0,1fr)]`. Make tokens, or ask the user.
 - `src/utils/UserFilters/UserFilters.Utils.ts`: no tests for `filterLabel`, `isSameFilter`, `filterButtonState`, though `coding.standards.md` asks for them.
-- `src/features/users/hooks/use-users-url-state.ts`: no tests for the URL parsing (`parseAge`, `parseAgeFilter`, `parseFilters`, `parsePage`), though `coding.standards.md` asks for them.
+- `src/hooks/useUsersUrlState/useUsersUrlState.ts`: no tests for the URL parsing (`parseAge`, `parseAgeFilter`, `parseFilters`, `parsePage`), though `coding.standards.md` asks for them.
 - `src/components/organisms/sidebar/sidebar.tsx:2`: imports `NAV_ITEMS` itself instead of taking the items as a prop.
 - `src/features/users/parts/user-row/user-row.tsx:24`: draws its own verified-badge SVG; `coding.standards.md` says icons come from one import point, never pasted SVGs.
 - `src/`: icons are imported from `lucide-react` in each file (`pagination`, `search-box`, `nav-item.types`, `config/nav`, `filter-button`, `row-actions`); the standard asks for one icon import point.
