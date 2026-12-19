@@ -5,10 +5,10 @@
  *
  * Checks layer import direction, file suffixes, barrels, tests,
  * hex colors in style files, and registry coverage.
- * Copied from the boilerplate's scripts/check-structure.mjs and adapted
- * (claude-instructions/architecture/migration.boilerplate.md, section 3c):
+ * Copied from the boilerplate's scripts/check-structure.mjs and adapted:
  * styles are Tailwind class strings in X.Styles.ts (verdict Path 1), paths
  * split on the OS separator, @/mocks only from a page's X.Services.ts,
+ * page folders are found by where they sit (components/pages/<area>/<Name>/),
  * every component and page folder has X.Tests.ts, and the registry is the
  * table in design.system.md.
  */
@@ -56,6 +56,12 @@ function walk(dir, out = []) {
     else out.push(path)
   }
   return out
+}
+
+function subfolders(dir) {
+  return readdirSync(dir)
+    .map((name) => join(dir, name))
+    .filter((path) => statSync(path).isDirectory())
 }
 
 function layerOf(file) {
@@ -111,6 +117,10 @@ function checkPageFolder(dir) {
     errors.push(`${label}: missing ${name}.Layout.tsx`)
   }
 
+  if (!existsSync(join(dir, `${name}.Services.ts`))) {
+    errors.push(`${label}: missing ${name}.Services.ts`)
+  }
+
   if (!existsSync(join(dir, `${name}.Styles.ts`))) {
     errors.push(`${label}: missing ${name}.Styles.ts`)
   }
@@ -131,9 +141,10 @@ for (const layer of COMPONENT_LAYERS) {
 
 const pagesDir = join(src, 'components', 'pages')
 if (existsSync(pagesDir)) {
-  const layoutFiles = walk(pagesDir).filter((file) => /\.Layout\.tsx$/.test(file))
-  for (const file of layoutFiles) {
-    checkPageFolder(dirname(file))
+  // Every folder at components/pages/<area>/<Name>/ is a page, whatever it holds, so a page
+  // missing its X.Layout.tsx still gets checked.
+  for (const area of subfolders(pagesDir)) {
+    for (const page of subfolders(area)) checkPageFolder(page)
   }
   const componentFiles = walk(pagesDir).filter((file) => /\.Component\.tsx$/.test(file))
   for (const file of componentFiles) {

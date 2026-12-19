@@ -2,7 +2,7 @@
  * Layer: molecules > SearchBox
  * Purpose: text input with a search icon
  * Used by: Search, UserTools
- * TODO: none
+ * TODO: imports its icon from lucide-react directly (code.followups.md)
  */
 
 import { Search } from 'lucide-react'

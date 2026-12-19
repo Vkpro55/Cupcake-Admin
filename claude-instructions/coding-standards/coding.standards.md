@@ -45,7 +45,7 @@ Rules a reviewer can check by pointing at one line or one function. Lint already
 - Map a value to a value with a lookup object (`statusLabel[status]`), not an if/else chain.
 - Build new values with `map` / `filter` / `find`. Use `for…of` only when you need `break` or side effects.
 - No abstraction until the third copy. This applies to logic and helpers; design-system components come from the design, not from repetition.
-- Comments explain why, never what. Two exceptions. The header block (`Layer` / `Purpose` / `Used by` / `TODO`) opens every `.Component`, `.Layout`, `.Services` and `.Tests` file; its `TODO` names `code.followups.md` when the item is listed there, or says `none`. And every exported function and hook gets a JSDoc contract, written before its body, so callers see it on hover: what it does, `@param` (including empty or invalid input), `@returns` (null? throws?) and its gotcha. Components document themselves through their props type.
+- Comments explain why, never what. Two exceptions. The header block (`Layer` / `Purpose` / `Used by` / `TODO`) opens every `.Component`, `.Layout`, `.Services` and `.Tests` file; its `TODO` is free text or `none`, and real open work also gets a line in `code.followups.md`. And every exported function and hook gets a JSDoc contract, written before its body, so callers see it on hover: what it does, `@param` (including empty or invalid input), `@returns` (null? throws?) and its gotcha. Components document themselves through their props type.
 
 ## Routing
 

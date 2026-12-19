@@ -2,7 +2,7 @@
  * Layer: organisms > RowActions
  * Purpose: Edit button and the actions menu allowed for the user's status
  * Used by: UserRow
- * TODO: none
+ * TODO: imports its icons from lucide-react directly; Edit and the menu do nothing yet (code.followups.md)
  */
 
 import { Fragment, useId } from 'react'
@@ -10,7 +10,8 @@ import { Ban, Check, Ellipsis, Pause, Play, Trash, type LucideIcon } from 'lucid
 import { Button } from '@/components/atoms'
 import { Popover } from '@/components/molecules'
 import { cx } from '@/utils/ClassNames'
-import { STATUS_ACTIONS, USER_STATUSES, type UserAction } from '@/utils/UserStatus'
+import type { UserAction } from '@/types'
+import { STATUS_ACTIONS, USER_STATUSES } from '@/utils/UserStatus'
 import { styles } from './RowActions.Styles'
 import type { ActionsMenuProps, RowActionsProps } from './RowActions.Types'
 

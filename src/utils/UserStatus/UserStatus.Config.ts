@@ -1,3 +1,5 @@
+import type { UserAction, UserStatus } from '../../types/user.types.ts'
+
 // Keyed by status so a row can look one up; the key's order is the legend's order.
 export const USER_STATUSES = {
   active: { label: 'Active' },
@@ -5,12 +7,10 @@ export const USER_STATUSES = {
   flagged: { label: 'Flagged' },
   suspended: { label: 'Suspended' },
   banned: { label: 'Banned' },
-} as const
-
-export type UserStatus = keyof typeof USER_STATUSES
+} as const satisfies Record<UserStatus, { label: string }>
 
 // Shorter than the legend's labels, so the tab bar fits. A Record, so adding a status to
-// USER_STATUSES is a type error here until it has a tab too. Keep the legend's order.
+// UserStatus is a type error here until it has a tab too. Keep the legend's order.
 const TAB_LABELS: Record<UserStatus, string> = {
   active: 'Active',
   pending: 'Pending',
@@ -24,8 +24,6 @@ export const STATUS_TABS = [
   { id: 'all', label: 'All Users' },
   ...Object.entries(TAB_LABELS).map(([id, label]) => ({ id, label })),
 ]
-
-export type UserAction = 'clearFlag' | 'unsuspend' | 'unban' | 'suspend' | 'ban' | 'delete'
 
 // What an admin may do to a user in each status: safe actions first, Delete last.
 export const STATUS_ACTIONS: Record<UserStatus, readonly UserAction[]> = {

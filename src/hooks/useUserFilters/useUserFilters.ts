@@ -1,11 +1,6 @@
 import { useState } from 'react'
-import {
-  EMPTY_FILTERS,
-  FILTER_KEYS,
-  isSameFilter,
-  type FilterKey,
-  type UserFilters,
-} from '@/utils/UserFilters'
+import { EMPTY_FILTERS, FILTER_KEYS, isSameFilter } from '@/utils/UserFilters'
+import type { FilterKey, UserFilters } from '@/types'
 import { useUsersUrlState } from '../useUsersUrlState'
 
 /**

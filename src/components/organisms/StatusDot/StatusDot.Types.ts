@@ -1,4 +1,4 @@
-import type { UserStatus } from '@/utils/UserStatus'
+import type { UserStatus } from '@/types'
 
 export interface StatusDotProps {
   status: UserStatus

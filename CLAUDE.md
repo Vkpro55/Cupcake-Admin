@@ -16,7 +16,12 @@ React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, S
 
 ## Structure
 
-The layout copies the boilerplate (`system-design-journey/season-1/7.Frontend/1.The-Boilerplate`); `claude-instructions/architecture/migration.boilerplate.md` records how and why.
+The layout copies the boilerplate (`system-design-journey/season-1/7.Frontend/1.The-Boilerplate`). On structure the boilerplate decides. Cupcake differs on purpose in four places:
+
+- Styles are Tailwind class strings in `X.Styles.ts`, not `X.Styles.module.css`. The tokens stay in CSS `@theme`.
+- No Redux: a page has no `X.Slice.ts` or `X.Saga.ts`. Filters and the page number live in the URL (knowledge.md).
+- Where a boilerplate component convention breaks a Cupcake rule, Cupcake's rule stands: no `className` prop on molecules, required props in `components/`, `<NavLink>` instead of `<a href onClick>`, `satisfies Record<…>` in Styles.
+- The structure script is adapted: see the header of `scripts/check-structure.mjs`.
 
 ```
 src/
@@ -31,9 +36,10 @@ src/
     templates/           layout with slots, no content (AdminLayout, Panel)
     pages/admin/<Name>/  one per route: X.Layout.tsx, X.Services.ts, Parts/
   routes/                AppRouter, RootLayout, routes.config.ts (the paths)
-  hooks/                 useX/useX.ts: state and URL state
+  hooks/                 useX/useX.ts: state and URL state, even when one page uses it
   utils/                 pure functions and their constants (UserFilters, Format)
-  config/ types/ mocks/ assets/
+  types/                 shared shapes and unions (User, Plan, UserFilters)
+  config/ mocks/ assets/
 ```
 
 `services/`, `context/`, `store/` and `test/` are created on first use.
@@ -41,7 +47,7 @@ src/
 - `services/http` (when it exists) is the only place that calls fetch. `utils/` holds pure functions.
 - A piece starts in its page's `Parts/`. When a second page needs it, it moves to `organisms/` in the same change.
 - Boundaries are enforced by eslint-plugin-boundaries and `pnpm check:structure`. Fix the design; never disable the rule.
-- Names: layer and page-area folders are lowercase (`atoms/`, `pages/admin/`); component folders are PascalCase (`UserRow/`). Files are `Name.Role.ext`: `.Component.tsx`, `.Layout.tsx`, `.Styles.ts`, `.Types.ts`, `.Tests.ts`, `.Services.ts`, `.Utils.ts`, `.Config.ts`. Hooks are `useX/useX.ts`. Mocks, config and types are lowercase dotted (`users.mock.ts`). Other folders are lowercase kebab-case (`known-issues/`). Markdown docs use lowercase words joined by dots, topic first (`knowledge.bugs.md`). `CLAUDE.md` and `SKILL.md` keep their case because Claude Code looks for those exact names.
+- Names: layer and page-area folders are lowercase (`atoms/`, `pages/admin/`); component and util folders are PascalCase (`UserRow/`, `utils/ClassNames/`). Files are `Name.Role.ext`: `.Component.tsx`, `.Layout.tsx`, `.Styles.ts`, `.Types.ts`, `.Tests.ts`, `.Services.ts`, `.Utils.ts`, `.Config.ts`. Hooks are `useX/useX.ts`. Mocks, config and types are lowercase dotted (`users.mock.ts`). Other folders are lowercase kebab-case (`known-issues/`). Markdown docs use lowercase words joined by dots, topic first (`knowledge.bugs.md`). `CLAUDE.md` and `SKILL.md` keep their case because Claude Code looks for those exact names.
 
 ### Component folder
 
@@ -51,14 +57,28 @@ Every component and part is a folder:
 <Name>/
   <Name>.Component.tsx   header block, then the JSX and its logic; className={styles.x} only
   <Name>.Styles.ts       // Tokens only. No hex, no arbitrary values. then export const styles = tw({ root: '...' })
-  <Name>.Types.ts        every props type, sub-components' too; required in components/, optional in parts and pages
-  <Name>.Tests.ts        unit tests; a marker until a DOM test runner is chosen
+  <Name>.Types.ts        every props type, sub-components' too; required in components/, optional in parts and pages;
+                         also a constant the component file can't export (react-refresh: a .tsx exports only components)
+  <Name>.Tests.ts        unit tests; a marker (header + export {}) until a DOM test runner is chosen
   index.ts               the component and its types
 ```
 
-A page folder has `<Name>.Layout.tsx` instead of `.Component.tsx`, plus `<Name>.Services.ts` (its data door) and `Parts/` (parts used only by this page).
+A page folder has `<Name>.Layout.tsx` instead of `.Component.tsx`, plus `<Name>.Services.ts` (its data door) and `Parts/` (parts used only by this page). `Parts/` is flat: a part used only by another part of the same page sits beside it. `Parts/index.ts` starts with the comment "Parts used only by <Page>. A part needed by two pages moves to components/organisms."
 
-The header block on `.Component`, `.Layout`, `.Services` and `.Tests` files: `Layer`, `Purpose`, `Used by`, `TODO` (an open item, naming `code.followups.md` when it's listed there, or `none`).
+A file the folder needs but has no content yet is a stub: `X.Types.ts` is `export {}`, `X.Styles.ts` is `tw({ root: '' })`, `X.Services.ts` is the header plus `export {}`.
+
+The header block opens every `.Component`, `.Layout`, `.Services` and `.Tests` file:
+
+```
+/**
+ * Layer: organisms > UserRow        (pages: pages > admin/Users; tests: tests)
+ * Purpose: one line
+ * Used by: who imports it
+ * TODO: free text, or none
+ */
+```
+
+The `TODO` is free text, as in the boilerplate. Real open work also gets a line in `references/known-issues/code.followups.md`, which stays the one list of open items.
 
 | From                        | Import like                                              |
 | --------------------------- | -------------------------------------------------------- |
@@ -66,7 +86,11 @@ The header block on `.Component`, `.Layout`, `.Services` and `.Tests` files: `La
 | a sibling in the same layer | `import { UserRow } from '../UserRow/UserRow.Component'` |
 | inside the folder           | `import { styles } from './Button.Styles'`               |
 
-A layer barrel (`atoms/index.ts`) is `export * from './X'`, one line per folder. Never import your own layer's barrel: it's a cycle.
+A layer barrel (`atoms/index.ts`) is `export * from './X'`, one line per folder. Barrels and cycles (`import-x/no-cycle` fails them):
+
+- Never import your own layer's barrel.
+- A part imports a sibling part by its folder (`../AgePicker`), never through `Parts/index.ts`.
+- Outside `routes/`, import the paths from `@/routes/routes.config`, never `@/routes`: that barrel pulls in the router, which imports every page.
 
 Styles:
 
@@ -114,3 +138,5 @@ New component: copy the closest existing folder (`components/atoms/Button`, `com
 - Internal tool: no real user data in fixtures, screenshots or commits.
 - `.env*` files with real values are never committed.
 - Route guards are UX only. The backend enforces access.
+- Case-only renames on Windows (`core.ignorecase=true`): `git mv select Select` records nothing. Go through a temp name (`select` → `Select.tmp` → `Select`) and check `git ls-files`.
+- `pnpm test` runs `node --test` with type stripping, so a test and everything it imports use relative imports with the `.ts` extension and no `@/` alias (`import type` is erased, so it may use either). A `.Tests.ts` can't import a `.tsx`.

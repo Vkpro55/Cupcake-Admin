@@ -22,7 +22,7 @@ We dropped a `ui/shared/` folder: everything in `components/` is already shared,
 ## Molecules take a variant or tone prop, never a className
 
 A look a molecule doesn't cover is a new variant. Business values (plan, status) are mapped to a tone inside the part or organism.
-The boilerplate gives every component a `className` prop; Cupcake keeps this rule instead (migration plan, OK-15).
+The boilerplate gives every component a `className` prop; Cupcake keeps this rule instead (decided 2026-12-19, during the move to the boilerplate layout).
 Why: the molecule stays free of business knowledge, and every look lives in one place.
 
 ## Class strings live in `X.Styles.ts`, not in JSX
