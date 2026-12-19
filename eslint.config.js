@@ -178,21 +178,9 @@ export default defineConfig([
               from: { element: { type: 'hooks' } },
               allow: allowTo('hooks', 'types', 'config', ...UTILS),
             },
-            // A util uses only its own folder and the shared types; the barrel re-exports them.
-            {
-              from: { element: { type: 'utils' } },
-              allow: [
-                {
-                  to: {
-                    element: {
-                      type: 'utils',
-                      captured: { util: '{{ from.element.captured.util }}' },
-                    },
-                  },
-                },
-                ...allowTo('types'),
-              ],
-            },
+            // A util uses util folders (its own or another, by relative path) and the shared types;
+            // the barrel re-exports them. import-x/no-cycle keeps two utils from importing each other.
+            { from: { element: { type: 'utils' } }, allow: allowTo('utils', 'types') },
             { from: { element: { type: 'utils-barrel' } }, allow: allowTo('utils') },
             {
               from: { element: { type: 'types' } },
