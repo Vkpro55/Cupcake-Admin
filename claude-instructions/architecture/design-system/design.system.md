@@ -239,3 +239,37 @@ If unsure which layer something belongs to, **stop and ask** instead of guessing
 
 - Dark mode: not planned yet, but semantic tokens are mandatory so it stays cheap later.
 - Exact template rule to be confirmed with the senior (broad definition: Modal, SidePanel, Shimmer are templates).
+
+---
+
+## 11. Component registry
+
+One row per component folder. `pnpm check:structure` fails a folder in `atoms/`, `molecules/`, `organisms/` or `templates/` that has no row here.
+
+| Layer     | Name             | Purpose                                                   |
+| --------- | ---------------- | --------------------------------------------------------- |
+| atoms     | Button           | a button in one of the design system's looks              |
+| atoms     | Badge            | small outlined pill with a short label                    |
+| molecules | CheckboxGroup    | checkboxes in two columns, pick many                      |
+| molecules | ChoicePills      | row of round pills, pick one or Any                       |
+| molecules | NavItem          | one sidebar link, highlighted while its page is open      |
+| molecules | Pagination       | Prev, the page numbers getPageItems picks, Next           |
+| molecules | Popover          | a native popover placed under its anchor                  |
+| molecules | SearchBox        | text input with a search icon                             |
+| molecules | SegmentedControl | row of toggle buttons on a track, exactly one pressed     |
+| molecules | Select           | the browser's own dropdown, styled                        |
+| organisms | Sidebar          | brand and the section links of the admin shell            |
+| organisms | StatusKey        | legend of the user status colours                         |
+| organisms | StatusDot        | the coloured dot for a user status                        |
+| organisms | UsersTable       | the users table, one expanded row at a time               |
+| organisms | UserRow          | one user's data row, plus its details row while open      |
+| organisms | RowActions       | Edit button and the actions menu allowed for the status   |
+| organisms | UserDetails      | the expanded details of one user                          |
+| templates | AdminLayout      | shell with a fixed sidebar column and the page beside it  |
+| templates | Panel            | white card with a header strip, a body and a footer strip |
+
+| Page      | Path            | Layout      | Data                               | Parts                                          |
+| --------- | --------------- | ----------- | ---------------------------------- | ---------------------------------------------- |
+| Dashboard | admin/Dashboard | AdminLayout | none yet                           | none                                           |
+| Search    | admin/Search    | AdminLayout | mock, through `Search.Services.ts` | SearchTypeSwitch, UserResults, SearchFilters   |
+| Users     | admin/Users     | AdminLayout | mock, through `Users.Services.ts`  | StatusTabs, UserTools, AgePicker, FilterButton |

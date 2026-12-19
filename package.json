@@ -11,9 +11,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --test \"src/**/*.Tests.ts\"",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm check:structure",
     "preview": "vite preview",
-    "prepare": "husky"
+    "prepare": "husky",
+    "check:structure": "node scripts/check-structure.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.0",
