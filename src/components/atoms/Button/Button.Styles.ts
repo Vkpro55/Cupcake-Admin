@@ -10,9 +10,10 @@ export const styles = tw({
     md: 'h-control-md min-w-control-md',
   } satisfies Record<ButtonSize, string>,
   variant: {
-    primary: 'bg-primary px-3.5 font-semibold text-primary-fg hover:bg-primary-hover',
-    secondary: 'border border-line-input bg-surface px-3.5 font-medium text-fg hover:border-fg',
-    ghost: 'px-2 font-medium text-fg-muted hover:bg-surface-hover',
-    icon: 'inline-flex items-center justify-center border border-transparent text-fg-muted hover:border-fg',
+    primary: 'bg-primary px-3.5 font-semibold text-primary-fg enabled:hover:bg-primary-hover',
+    secondary:
+      'border border-line-input bg-surface px-3.5 font-medium text-fg enabled:hover:border-fg',
+    ghost: 'px-2 font-medium text-fg-muted enabled:hover:bg-surface-hover',
+    icon: 'inline-flex items-center justify-center border border-transparent text-fg-muted enabled:hover:border-fg',
   } satisfies Record<ButtonVariant, string>,
 })
