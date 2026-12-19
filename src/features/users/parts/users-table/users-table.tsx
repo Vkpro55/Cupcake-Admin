@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { cx } from '@/utils/ClassNames'
-import type { User } from '../../user'
+import type { User } from '@/types'
 import { UserRow } from '../user-row'
 import { styles } from './users-table.styles'
 

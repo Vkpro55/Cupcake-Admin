@@ -1,6 +1,6 @@
 import { Pagination } from '@/components/molecules'
 import { Panel } from '@/components/templates'
-import { FAKE_USERS } from '../fake-users'
+import { FAKE_USERS } from '@/mocks'
 import { useUsersUrlState } from '../hooks/use-users-url-state'
 import { StatusKey } from '../parts/status-key'
 import { StatusTabs } from '../parts/status-tabs'

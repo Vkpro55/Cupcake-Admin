@@ -1,4 +1,4 @@
-import type { User } from './user'
+import type { User } from '@/types'
 
 // The 7 row shapes the fake list repeats.
 const SAMPLES: User[] = [

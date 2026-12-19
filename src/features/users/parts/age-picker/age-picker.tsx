@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { SegmentedControl, Select } from '@/components/molecules'
-import { AGE_TO, EXACT_FROM, RANGE_FROM, type AgeFilter } from '../../filters'
+import { AGE_TO, EXACT_FROM, RANGE_FROM, type AgeFilter } from '@/utils/UserFilters'
 import { styles } from './age-picker.styles'
 
 const MODES = [

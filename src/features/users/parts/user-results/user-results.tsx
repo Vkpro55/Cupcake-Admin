@@ -1,5 +1,5 @@
 import { Panel } from '@/components/templates'
-import { FAKE_USERS } from '../../fake-users'
+import { FAKE_USERS } from '@/mocks'
 import { SearchFilters } from '../search-filters'
 import { StatusKey } from '../status-key'
 import { UsersTable } from '../users-table'

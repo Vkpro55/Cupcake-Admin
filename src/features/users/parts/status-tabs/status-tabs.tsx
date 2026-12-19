@@ -1,5 +1,5 @@
 import { SegmentedControl } from '@/components/molecules'
-import { STATUS_TABS } from '../../statuses'
+import { STATUS_TABS } from '@/utils/UserStatus'
 
 const OPTIONS = STATUS_TABS.map((tab) => ({ value: tab.id, label: tab.label }))
 

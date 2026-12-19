@@ -8,7 +8,7 @@ import {
   filterLabel,
   type FilterKey,
   type UserFilters,
-} from '../../filters'
+} from '@/utils/UserFilters'
 import { useUserFilters } from '../../hooks/use-user-filters'
 import { AgePicker } from '../age-picker'
 import { FilterButton } from '../filter-button'

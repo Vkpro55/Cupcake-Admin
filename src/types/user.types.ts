@@ -1,5 +1,5 @@
-import type { City, Gender, Plan } from './filters'
-import type { UserStatus } from './statuses'
+import type { City, Gender, Plan } from '@/utils/UserFilters'
+import type { UserStatus } from '@/utils/UserStatus'
 
 /** One row of the users list. Will be inferred from the API's zod schema once the API exists. */
 export interface User {

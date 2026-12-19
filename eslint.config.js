@@ -80,6 +80,8 @@ export default defineConfig([
         // Each folder under features/ is its own element; its name is captured as `feature`.
         { type: 'feature', pattern: 'src/features/*', capture: ['feature'] },
         { type: 'shared', pattern: SHARED },
+        // Typed fake data. Only page data doors may read it once pages exist (migration batch 10).
+        { type: 'mocks', pattern: 'src/mocks' },
       ],
     },
     rules: {
@@ -112,6 +114,16 @@ export default defineConfig([
             },
             {
               from: { element: { type: 'feature' } },
+              allow: { to: { element: { type: 'shared' } } },
+            },
+            // Migration: features read mocks until pages read them through X.Services.ts.
+            {
+              from: { element: { type: 'feature' } },
+              allow: { to: { element: { type: 'mocks' } } },
+            },
+            // mocks are typed with shared types.
+            {
+              from: { element: { type: 'mocks' } },
               allow: { to: { element: { type: 'shared' } } },
             },
             // shared never imports features or app.

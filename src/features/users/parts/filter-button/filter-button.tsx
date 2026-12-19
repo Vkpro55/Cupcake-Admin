@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Button, Popover } from '@/components/molecules'
-import type { FilterButtonState } from '../../filters'
+import type { FilterButtonState } from '@/utils/UserFilters'
 import { styles } from './filter-button.styles'
 
 interface FilterPanelProps {
