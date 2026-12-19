@@ -1,0 +1,42 @@
+/* Font families, the type scale, weights and letter spacing. */
+
+@theme inline static {
+  /* Turn off Tailwind's defaults so only these exist */
+  --text-*: initial;
+  --font-*: initial;
+
+  /* ---------- Font ---------- */
+  --font-sans: 'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:
+    ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; /* user IDs like usr_8f2k1q */
+
+  /* ---------- Type scale (size / line height) ---------- */
+  --text-2xs: 11px;
+  --text-2xs--line-height: 16px; /* table headers (uppercase), badges, kbd hints */
+  --text-xs: 12px;
+  --text-xs--line-height: 16px; /* labels, status key, helper text, pills */
+  --text-sm: 13px;
+  --text-sm--line-height: 19px; /* DEFAULT body: table cells, buttons, inputs */
+  --text-base: 14px;
+  --text-base--line-height: 20px; /* form fields, menu items, dialog body */
+  --text-md: 15px;
+  --text-md--line-height: 22px; /* card / panel / popover titles */
+  --text-lg: 16px;
+  --text-lg--line-height: 22px; /* brand name, section titles */
+  --text-xl: 18px;
+  --text-xl--line-height: 24px; /* dialog titles */
+  --text-2xl: 22px;
+  --text-2xl--line-height: 28px; /* page titles */
+  --text-3xl: 24px;
+  --text-3xl--line-height: 30px; /* KPI numbers */
+
+  /* Weights used: 400 normal · 500 medium · 600 semibold · 700 bold (brand only) */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --tracking-tight: -0.3px; /* brand name, page titles */
+  --tracking-tighter: -0.5px; /* big numbers */
+  --tracking-caps: 0.05em; /* uppercase table headers & section labels */
+}

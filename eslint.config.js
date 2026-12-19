@@ -9,16 +9,11 @@ import { importX } from 'eslint-plugin-import-x'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
-// Folders that any layer may import: domain-agnostic UI, hooks, lib singletons, utils...
-const SHARED = [
-  'src/components',
-  'src/hooks',
-  'src/lib',
-  'src/utils',
-  'src/types',
-  'src/config',
-  'src/stores',
-]
+// Short builders for the policies below.
+const allowTo = (...types) => types.map((type) => ({ to: { element: { type } } }))
+const typeOnly = (...types) =>
+  types.map((type) => ({ to: { element: { type } }, dependency: { kind: 'type' } }))
+const UTILS = ['utils', 'utils-barrel']
 
 export default defineConfig([
   // .review/snapshot holds the check skill's copies of old code, not code to lint.
@@ -75,50 +70,143 @@ export default defineConfig([
       // Let import-x parse .ts/.tsx files when it follows imports (needed for no-cycle).
       'import-x/extensions': ['.ts', '.tsx'],
       'import-x/parsers': { '@typescript-eslint/parser': ['.ts', '.tsx'] },
+      // Files that need rules of their own, whatever folder they sit in.
+      'boundaries/files': [
+        // The two root files: main.tsx renders App, App renders the router.
+        { category: 'entry', pattern: 'src/{main,App}.tsx' },
+        // A page's data door: the only page file that may read mocks (and services, later).
+        { category: 'page-services', pattern: 'src/components/pages/*/*/*.Services.ts' },
+      ],
+      // One element per layer (see CLAUDE.md, Structure). More specific patterns come first.
       'boundaries/elements': [
-        { type: 'app', pattern: 'src/app' },
-        // Each folder under features/ is its own element; its name is captured as `feature`.
-        { type: 'feature', pattern: 'src/features/*', capture: ['feature'] },
-        { type: 'shared', pattern: SHARED },
+        { type: 'routes', pattern: 'src/routes' },
+        // One element per page (pages/<area>/<Page>, Parts included), then the area barrel.
+        { type: 'page', pattern: 'src/components/pages/*/*', capture: ['area', 'page'] },
+        { type: 'page-area', pattern: 'src/components/pages/*', capture: ['area'] },
+        { type: 'templates', pattern: 'src/components/templates' },
+        { type: 'organisms', pattern: 'src/components/organisms' },
+        { type: 'molecules', pattern: 'src/components/molecules' },
+        { type: 'atoms', pattern: 'src/components/atoms' },
+        { type: 'hooks', pattern: 'src/hooks' },
+        // Each util folder is its own element; src/utils/index.ts is the barrel.
+        { type: 'utils', pattern: 'src/utils/*', capture: ['util'] },
+        { type: 'utils-barrel', pattern: 'src/utils' },
+        { type: 'types', pattern: 'src/types' },
+        { type: 'config', pattern: 'src/config' },
+        { type: 'mocks', pattern: 'src/mocks' },
+        { type: 'assets', pattern: 'src/assets' },
       ],
     },
     rules: {
       // Default-deny: a new folder is blocked until you decide where it belongs.
+      // A layer imports only layers below it: atoms -> molecules -> organisms -> templates -> pages.
       'boundaries/dependencies': [
         'error',
         {
           default: 'disallow',
           policies: [
-            // app composes everything, but reaches a feature only through its index.ts.
+            // The entry renders the router.
             {
-              from: { element: { type: 'app' } },
-              allow: { to: { element: { types: ['app', 'shared'] } } },
+              from: { file: { categories: 'entry' } },
+              allow: [{ to: { file: { categories: 'entry' } } }, ...allowTo('routes')],
             },
+            // routes reach pages only through the area barrel or a page's index.ts.
             {
-              from: { element: { type: 'app' } },
-              allow: { to: { element: { type: 'feature', fileInternalPath: 'index.ts' } } },
+              from: { element: { type: 'routes' } },
+              allow: [
+                ...allowTo('routes', 'page-area', 'templates', 'organisms'),
+                { to: { element: { type: 'page', fileInternalPath: 'index.ts' } } },
+              ],
             },
-            // A feature may use its own files and shared, never another feature.
+            // The area barrel re-exports each page's index.ts.
             {
-              from: { element: { type: 'feature' } },
-              allow: {
-                to: {
-                  element: {
-                    type: 'feature',
-                    captured: { feature: '{{ from.element.captured.feature }}' },
+              from: { element: { type: 'page-area' } },
+              allow: { to: { element: { type: 'page', fileInternalPath: 'index.ts' } } },
+            },
+            // A page uses its own files (Parts included) and the layers below, never another page.
+            {
+              from: { element: { type: 'page' } },
+              allow: [
+                {
+                  to: {
+                    element: {
+                      type: 'page',
+                      captured: {
+                        area: '{{ from.element.captured.area }}',
+                        page: '{{ from.element.captured.page }}',
+                      },
+                    },
                   },
                 },
-              },
+                ...allowTo(
+                  'templates',
+                  'organisms',
+                  'molecules',
+                  'atoms',
+                  'hooks',
+                  'types',
+                  'config',
+                ),
+                ...allowTo(...UTILS),
+                { to: { element: { type: 'routes', fileInternalPath: 'routes.config.ts' } } },
+              ],
+            },
+            // Data enters a page only through its X.Services.ts.
+            { from: { file: { categories: 'page-services' } }, allow: allowTo('mocks') },
+            {
+              from: { element: { type: 'templates' } },
+              allow: allowTo('templates', 'organisms', 'molecules', 'atoms', 'types', ...UTILS),
             },
             {
-              from: { element: { type: 'feature' } },
-              allow: { to: { element: { type: 'shared' } } },
+              from: { element: { type: 'organisms' } },
+              allow: allowTo(
+                'organisms',
+                'molecules',
+                'atoms',
+                'types',
+                'config',
+                'assets',
+                ...UTILS,
+              ),
             },
-            // shared never imports features or app.
             {
-              from: { element: { type: 'shared' } },
-              allow: { to: { element: { type: 'shared' } } },
+              from: { element: { type: 'molecules' } },
+              allow: allowTo('molecules', 'atoms', 'types', ...UTILS),
             },
+            { from: { element: { type: 'atoms' } }, allow: allowTo('atoms', 'types', ...UTILS) },
+            {
+              from: { element: { type: 'hooks' } },
+              allow: allowTo('hooks', 'types', 'config', ...UTILS),
+            },
+            // A util uses only its own folder and the shared types; the barrel re-exports them.
+            {
+              from: { element: { type: 'utils' } },
+              allow: [
+                {
+                  to: {
+                    element: {
+                      type: 'utils',
+                      captured: { util: '{{ from.element.captured.util }}' },
+                    },
+                  },
+                },
+                ...allowTo('types'),
+              ],
+            },
+            { from: { element: { type: 'utils-barrel' } }, allow: allowTo('utils') },
+            {
+              from: { element: { type: 'types' } },
+              allow: [...allowTo('types'), ...typeOnly('config')],
+            },
+            {
+              from: { element: { type: 'config' } },
+              allow: [
+                ...allowTo('config', 'types'),
+                ...typeOnly('molecules'),
+                { to: { element: { type: 'routes', fileInternalPath: 'routes.config.ts' } } },
+              ],
+            },
+            { from: { element: { type: 'mocks' } }, allow: allowTo('mocks', 'types') },
           ],
         },
       ],

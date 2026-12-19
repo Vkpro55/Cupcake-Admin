@@ -1,0 +1,85 @@
+/* TOKENS: semantic colours and motion. They become Tailwind classes (bg-surface, text-fg-muted…). */
+
+@theme inline static {
+  /* Turn off Tailwind's default colours so only these exist */
+  --color-*: initial;
+
+  /* ---------- Colors: surfaces ---------- */
+  --color-canvas: var(--cc-gray-50); /* app background behind cards */
+  --color-surface: var(--cc-white); /* cards, sidebar, panels, menus */
+  --color-surface-subtle: var(--cc-gray-25); /* table footers, info strips, hover rows */
+  --color-surface-muted: var(--cc-gray-100); /* segmented-control track, chips */
+  --color-surface-hover: var(--cc-gray-50); /* menu item / nav hover */
+  --color-overlay: rgb(20 20 22 / 0.45); /* backdrop behind sheets & dialogs */
+
+  /* ---------- Colors: text ---------- */
+  --color-fg: var(--cc-gray-900); /* primary text, headings */
+  --color-fg-secondary: var(--cc-gray-700); /* table cells, body copy */
+  --color-fg-muted: var(--cc-gray-600); /* labels, helper text, icons */
+  --color-fg-placeholder: var(--cc-gray-500); /* input placeholders */
+  --color-fg-disabled: var(--cc-gray-400);
+  --color-fg-inverse: var(--cc-white); /* text on primary / dark */
+
+  /* ---------- Colors: lines ---------- */
+  --color-line: var(--cc-gray-150); /* card borders */
+  --color-line-subtle: var(--cc-gray-100); /* dividers inside cards, table rows */
+  --color-line-input: var(--cc-gray-200); /* inputs, secondary buttons */
+  --color-line-strong: var(--cc-gray-300); /* hover / pressed borders */
+
+  /* ---------- Colors: brand ---------- */
+  --color-primary: var(--cc-orange-600); /* primary button, selected accent, links */
+  --color-primary-hover: var(--cc-orange-700);
+  --color-primary-fg: var(--cc-white);
+  --color-accent-subtle: var(--cc-orange-100); /* selected tab / pill / nav background */
+  --color-accent-faint: var(--cc-orange-50); /* expanded row, pending-changes bar */
+  --color-accent-line: var(--cc-orange-200); /* selected pill / applied filter border */
+  --color-accent-fg: var(--cc-orange-800); /* text on accent-subtle */
+  --color-focus: var(--cc-orange-700);
+
+  /* ---------- Colors: feedback ---------- */
+  --color-success: var(--cc-green-500);
+  --color-success-fg: var(--cc-green-700);
+  --color-success-subtle: var(--cc-green-50);
+  --color-info: var(--cc-blue-500);
+  --color-info-fg: var(--cc-blue-700);
+  --color-info-subtle: var(--cc-blue-50);
+  --color-warning: var(--cc-orange-600);
+  --color-warning-fg: var(--cc-orange-700);
+  --color-warning-subtle: var(--cc-orange-100);
+  --color-danger: var(--cc-red-600);
+  --color-danger-fg: var(--cc-red-700); /* Delete action, error text */
+  --color-danger-subtle: var(--cc-red-50);
+
+  /* ---------- Colors: user status (the dot in the first table column) ---------- */
+  --color-status-active: var(--cc-green-500);
+  --color-status-pending: var(--cc-blue-500);
+  --color-status-flagged: var(--cc-orange-600);
+  --color-status-suspended: var(--cc-gray-400);
+  --color-status-banned: var(--cc-red-900);
+
+  /* ---------- Colors: tag outlines (Badge tones; no meaning of their own) ---------- */
+  --color-tag-violet: var(--cc-violet-300);
+  --color-tag-orange: var(--cc-orange-300);
+
+  /* ---------- Colors: avatar tints (background / text pairs) ---------- */
+  --color-avatar-pink: var(--cc-pink-50);
+  --color-avatar-pink-fg: var(--cc-pink-700);
+  --color-avatar-blue: var(--cc-blue-50);
+  --color-avatar-blue-fg: var(--cc-blue-700);
+  --color-avatar-orange: var(--cc-orange-100);
+  --color-avatar-orange-fg: var(--cc-orange-700);
+  --color-avatar-green: var(--cc-green-50);
+  --color-avatar-green-fg: var(--cc-green-700);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --animate-sheet-up: sheet-up 200ms var(--ease-out);
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+}

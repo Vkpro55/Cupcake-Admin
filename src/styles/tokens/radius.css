@@ -1,0 +1,12 @@
+/* Corner sizes. */
+
+@theme inline static {
+  /* Turn off Tailwind's defaults so only these exist */
+  --radius-*: initial;
+
+  --radius-sm: 3px; /* buttons, segmented items, nav items, pagination */
+  --radius-md: 6px; /* cards, inputs, dropdowns, menus, dialogs */
+  --radius-lg: 8px; /* large panels */
+  --radius-xl: 16px; /* bottom-sheet top corners (phone) */
+  --radius-full: 9999px; /* pills, status dots, avatars, chips */
+}
