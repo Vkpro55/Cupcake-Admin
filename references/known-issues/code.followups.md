@@ -9,6 +9,6 @@ Open items in the code that are not runtime errors (those go in `runtime.issues.
 - `src/hooks/useUsersUrlState/useUsersUrlState.ts`: no tests for the URL parsing (`parseAge`, `parseAgeFilter`, `parseFilters`, `parsePage`), though `coding.standards.md` asks for them.
 - `src/components/organisms/sidebar/sidebar.tsx:2`: imports `NAV_ITEMS` itself instead of taking the items as a prop.
 - `src/features/users/parts/user-row/user-row.tsx:24`: draws its own verified-badge SVG; `coding.standards.md` says icons come from one import point, never pasted SVGs.
-- `src/`: icons are imported from `lucide-react` in each file (`pagination`, `search-box`, `nav-item.types`, `config/nav`, `filter-button`, `row-actions`); the standard asks for one icon import point.
-- `src/components/molecules/button/button.styles.ts:12`: a disabled primary button ("Show results") still darkens on hover: the variant uses `hover:`, not `enabled:hover:`.
-- `src/components/molecules/pagination/pagination.styles.ts:6`: the hover border (`line-strong`) differs from Button's secondary variant (`fg`). Ask the user before changing either.
+- `src/`: icons are imported from `lucide-react` in each file (`Pagination`, `SearchBox`, `NavItem.Types`, `config/nav.config`, `filter-button`, `row-actions`); the standard asks for one icon import point.
+- `src/components/atoms/Button/Button.Styles.ts:13`: a disabled primary button ("Show results") still darkens on hover: the variant uses `hover:`, not `enabled:hover:`.
+- `src/components/molecules/Pagination/Pagination.Styles.ts:7`: the hover border (`line-strong`) differs from Button's secondary variant (`fg`). Ask the user before changing either.

@@ -1,6 +1,6 @@
 import logoUrl from '@/assets/logo.svg'
 import { NAV_ITEMS } from '@/config'
-import { NavItem } from '../../molecules/nav-item'
+import { NavItem } from '@/components/molecules'
 import { styles } from './sidebar.styles'
 
 export function Sidebar() {

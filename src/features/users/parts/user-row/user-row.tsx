@@ -1,4 +1,4 @@
-import { Badge, type BadgeTone } from '@/components/molecules'
+import { Badge, type BadgeTone } from '@/components/atoms'
 import { cx } from '@/utils/ClassNames'
 import type { Gender, Plan } from '@/utils/UserFilters'
 import type { User } from '@/types'
