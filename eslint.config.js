@@ -79,6 +79,8 @@ export default defineConfig([
       'boundaries/files': [
         // The two root files: main.tsx renders App, App renders the router.
         { category: 'entry', pattern: 'src/{main,App}.tsx' },
+        // A page's data door: the only page file that may read mocks (and services, later).
+        { category: 'page-services', pattern: 'src/components/pages/*/*/*.Services.ts' },
       ],
       'boundaries/elements': [
         { type: 'routes', pattern: 'src/routes' },
@@ -146,6 +148,11 @@ export default defineConfig([
                 },
                 { to: { element: { type: 'shared' } } },
               ],
+            },
+            // Data enters a page only through its X.Services.ts.
+            {
+              from: { file: { categories: 'page-services' } },
+              allow: { to: { element: { type: 'mocks' } } },
             },
             // A feature may use its own files and shared, never another feature.
             {

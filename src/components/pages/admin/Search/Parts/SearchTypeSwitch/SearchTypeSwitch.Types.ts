@@ -6,3 +6,8 @@ export const SEARCH_TYPES = [
 ] as const
 
 export type SearchType = (typeof SEARCH_TYPES)[number]
+
+export interface SearchTypeSwitchProps {
+  value: SearchType
+  onChange: (type: SearchType) => void
+}
