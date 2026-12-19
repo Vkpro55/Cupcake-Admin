@@ -1,0 +1,17 @@
+/* The spacing scale and named sizes. */
+
+@theme inline static {
+  /* ---------- Spacing ----------
+     Tailwind's 4px multiplier stays (p-1 = 4px). Allowed steps:
+     0.5=2 · 1=4 · 1.5=6 · 2=8 · 2.5=10 · 3=12 · 3.5=14 · 4=16 · 4.5=18 · 5=20 · 6=24 · 8=32 · 9=36 · 12=48
+     Named sizes below for controls and layout. */
+  --spacing: 4px;
+  --spacing-control-xs: 28px; /* applied-filter chips, tiny icon buttons */
+  --spacing-control-sm: 32px; /* table row buttons, pills, menu rows, popover buttons */
+  --spacing-control-md: 36px; /* toolbar buttons, search input, pagination */
+  --spacing-control-lg: 40px; /* form fields, dialog buttons, master search bar */
+  --spacing-touch: 44px; /* minimum tap target on phones */
+  --spacing-sidebar: 240px;
+  --spacing-popover: 300px; /* filter dropdown width */
+  --spacing-panel: 440px; /* edit-user side panel width */
+}

@@ -1,0 +1,15 @@
+/* Elevation levels. */
+
+@theme inline static {
+  /* Turn off Tailwind's defaults so only these exist */
+  --shadow-*: initial;
+
+  --shadow-xs:
+    0 0 0 1px var(--cc-gray-150), 0 1px 2px rgb(20 20 22 / 0.06); /* active segmented item */
+  --shadow-dropdown: 0 12px 32px rgb(20 20 22 / 0.16); /* age list, row ⋯ menu */
+  --shadow-popover: 0 16px 40px rgb(20 20 22 / 0.16); /* filter dropdowns */
+  --shadow-panel: -16px 0 40px rgb(20 20 22 / 0.12); /* edit-user side panel */
+  --shadow-dialog: 0 24px 60px rgb(20 20 22 / 0.25); /* confirm dialogs */
+  --shadow-focus: 0 0 0 1px var(--cc-orange-700), 0 0 0 4px rgb(249 115 22 / 0.25);
+  --shadow-selected-row: inset 3px 0 0 var(--cc-orange-600); /* row being edited */
+}
