@@ -1,4 +1,5 @@
-import { Badge, SegmentedControl } from '@/components/molecules'
+import { Badge } from '@/components/atoms'
+import { SegmentedControl } from '@/components/molecules'
 import { styles } from './search-type-switch.styles'
 import { SEARCH_TYPES, type SearchType } from './search-types'
 

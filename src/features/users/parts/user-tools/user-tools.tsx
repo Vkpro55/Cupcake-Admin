@@ -1,4 +1,5 @@
-import { Button, CheckboxGroup, ChoicePills, SearchBox } from '@/components/molecules'
+import { Button } from '@/components/atoms'
+import { CheckboxGroup, ChoicePills, SearchBox } from '@/components/molecules'
 import {
   CITIES,
   FILTER_TITLES,
