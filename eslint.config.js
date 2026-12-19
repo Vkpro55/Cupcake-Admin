@@ -82,6 +82,9 @@ export default defineConfig([
       ],
       'boundaries/elements': [
         { type: 'routes', pattern: 'src/routes' },
+        // One element per page (pages/<area>/<Page>, Parts included), then the area barrel.
+        { type: 'page', pattern: 'src/components/pages/*/*', capture: ['area', 'page'] },
+        { type: 'page-area', pattern: 'src/components/pages/*', capture: ['area'] },
         // Each folder under features/ is its own element; its name is captured as `feature`.
         { type: 'feature', pattern: 'src/features/*', capture: ['feature'] },
         { type: 'shared', pattern: SHARED },
@@ -112,6 +115,37 @@ export default defineConfig([
             {
               from: { element: { type: 'routes' } },
               allow: { to: { element: { type: 'feature', fileInternalPath: 'index.ts' } } },
+            },
+            // routes reach pages only through the area barrel or a page's index.ts.
+            {
+              from: { element: { type: 'routes' } },
+              allow: [
+                { to: { element: { type: 'page-area' } } },
+                { to: { element: { type: 'page', fileInternalPath: 'index.ts' } } },
+              ],
+            },
+            // The area barrel re-exports each page's index.ts.
+            {
+              from: { element: { type: 'page-area' } },
+              allow: { to: { element: { type: 'page', fileInternalPath: 'index.ts' } } },
+            },
+            // A page uses its own files (Parts included) and shared, never another page.
+            {
+              from: { element: { type: 'page' } },
+              allow: [
+                {
+                  to: {
+                    element: {
+                      type: 'page',
+                      captured: {
+                        area: '{{ from.element.captured.area }}',
+                        page: '{{ from.element.captured.page }}',
+                      },
+                    },
+                  },
+                },
+                { to: { element: { type: 'shared' } } },
+              ],
             },
             // A feature may use its own files and shared, never another feature.
             {
