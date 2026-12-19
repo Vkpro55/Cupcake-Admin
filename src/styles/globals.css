@@ -1,0 +1,60 @@
+/* Page defaults and named utilities. Tokens come from ./tokens. */
+
+@import './tokens/index.css';
+
+/* ---------------------------------------------------------------------
+   3. BASE — page defaults
+   --------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-sm text-fg;
+    margin: 0;
+  }
+
+  /* Numbers in tables, counts and dates line up */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::placeholder {
+    color: var(--color-fg-placeholder);
+  }
+
+  /* One focus style everywhere, keyboard only */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------
+   4. UTILITIES — named classes for CSS that has no token
+   --------------------------------------------------------------------- */
+
+/* Native popover placed 8px under its anchor, left edges lined up. Flips above when there's no
+   room below, and lines up right edges near the window's right side. The anchor itself is set
+   per element (anchor-name / position-anchor), because every button needs its own. */
+@utility popover-below {
+  inset: auto;
+  margin: 0;
+  margin-top: calc(var(--spacing) * 2);
+  position-area: bottom span-right;
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline;
+}
