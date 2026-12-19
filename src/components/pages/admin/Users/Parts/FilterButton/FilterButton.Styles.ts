@@ -8,5 +8,6 @@ export const styles = tw({
   trigger:
     'group flex h-control-md items-center gap-1.5 rounded-sm border pr-2.5 pl-3 text-sm font-medium whitespace-nowrap data-[state=applied]:border-accent-line data-[state=applied]:bg-accent-subtle data-[state=applied]:text-accent-fg data-[state=idle]:border-line-input data-[state=idle]:bg-surface data-[state=idle]:text-fg data-[state=idle]:hover:border-fg data-[state=idle]:aria-expanded:border-fg data-[state=pending]:border-dashed data-[state=pending]:border-primary data-[state=pending]:bg-surface data-[state=pending]:text-accent-fg',
   pendingDot: 'size-1.5 rounded-full bg-primary',
-  chevron: 'size-3 shrink-0 group-aria-expanded:rotate-180',
+  // On a span around the Icon. *: rotates the svg itself, not the span: pixel-identical to rotating the svg directly.
+  chevron: 'group-aria-expanded:*:rotate-180',
 })
