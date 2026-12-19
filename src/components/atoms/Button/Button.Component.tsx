@@ -2,7 +2,7 @@
  * Layer: atoms > Button
  * Purpose: a button in one of the design system's looks
  * Used by: FilterButton, RowActions, UserTools
- * TODO: disabled primary still darkens on hover (code.followups.md)
+ * TODO: none
  */
 
 import { cx } from '@/utils/ClassNames'

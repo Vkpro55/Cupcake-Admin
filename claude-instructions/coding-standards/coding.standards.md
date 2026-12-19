@@ -33,6 +33,7 @@ Rules a reviewer can check by pointing at one line or one function. Lint already
 - Components use semantic tokens (`bg-primary`, `text-muted`), never raw shades (`bg-orange-500`).
 - Icons come from the one icon import point, never pasted SVGs.
 - Clickable things are `<button>` or `<Link>`, never a `<div onClick>`. Every input has a label.
+- A control that can be disabled uses `enabled:hover:` (never bare `hover:`), so a disabled control shows no hover look.
 
 ## Naming
 
