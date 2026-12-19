@@ -1,3 +1,10 @@
+/**
+ * Layer: pages > admin/Users > Parts/StatusTabs
+ * Purpose: All Users plus one tab per user status
+ * Used by: Users
+ * TODO: read the pressed tab from the URL state
+ */
+
 import { SegmentedControl } from '@/components/molecules'
 import { STATUS_TABS } from '@/utils/UserStatus'
 

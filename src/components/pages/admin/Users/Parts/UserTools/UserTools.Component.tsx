@@ -1,3 +1,10 @@
+/**
+ * Layer: pages > admin/Users > Parts/UserTools
+ * Purpose: search, the four filter dropdowns and Show results
+ * Used by: Users
+ * TODO: none
+ */
+
 import { Button } from '@/components/atoms'
 import { CheckboxGroup, ChoicePills, SearchBox } from '@/components/molecules'
 import {
@@ -11,9 +18,10 @@ import {
   type UserFilters,
 } from '@/utils/UserFilters'
 import { useUserFilters } from '@/hooks'
-import { AgePicker } from '../age-picker'
-import { FilterButton } from '../filter-button'
-import { styles } from './user-tools.styles'
+import { AgePicker } from '../AgePicker'
+import { FilterButton } from '../FilterButton'
+import { styles } from './UserTools.Styles'
+import type { FilterGroupProps } from './UserTools.Types'
 
 /**
  * Search, the four filter dropdowns and Show results for the users list.
@@ -33,11 +41,6 @@ export function UserTools() {
     </div>
   )
 }
-
-type FilterGroupProps = Pick<
-  ReturnType<typeof useUserFilters>,
-  'draft' | 'applied' | 'setDraft' | 'clear'
->
 
 // The four filter buttons. Split from UserTools only to keep each function short; UserTools owns
 // the filter state because Show results needs it too.
