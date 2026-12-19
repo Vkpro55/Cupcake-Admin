@@ -1,11 +1,17 @@
-import type { ReactNode } from 'react'
+/**
+ * Layer: organisms > UserDetails
+ * Purpose: the expanded details of one user
+ * Used by: UserRow
+ * TODO: three arbitrary values in its styles (code.followups.md)
+ */
+
 import { cx } from '@/utils/ClassNames'
 import { USER_STATUSES } from '@/utils/UserStatus'
-import type { User } from '@/types'
 import { countFormat, dateFormat } from '@/utils/Format'
-import { styles } from './user-details.styles'
+import { styles } from './UserDetails.Styles'
+import type { FieldProps, TileProps, UserDetailsProps } from './UserDetails.Types'
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
+function Field({ label, children }: FieldProps) {
   return (
     <div className={styles.field}>
       <span className={styles.fieldLabel}>{label}</span>
@@ -14,17 +20,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-function Tile({
-  label,
-  value,
-  note,
-  isWarning,
-}: {
-  label: string
-  value: string
-  note: string
-  isWarning: boolean
-}) {
+function Tile({ label, value, note, isWarning }: TileProps) {
   return (
     <div className={styles.tile}>
       <span className={styles.tileLabel}>
@@ -48,7 +44,7 @@ function Tile({
  * Gotcha: ponytail: shows only fields User has. The design's swipe rate, photos, devices and email
  * wait for the API (the design marks this layout as a placeholder too).
  */
-export function UserDetails({ user }: { user: User }) {
+export function UserDetails({ user }: UserDetailsProps) {
   const hasReports = user.reports > 0
   return (
     <div

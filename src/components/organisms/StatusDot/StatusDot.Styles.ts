@@ -1,3 +1,4 @@
+// Tokens only. No hex, no arbitrary values.
 import { tw } from '@/utils/ClassNames'
 import type { UserStatus } from '@/utils/UserStatus'
 

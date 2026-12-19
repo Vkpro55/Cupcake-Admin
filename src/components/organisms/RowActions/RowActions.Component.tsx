@@ -1,11 +1,18 @@
+/**
+ * Layer: organisms > RowActions
+ * Purpose: Edit button and the actions menu allowed for the user's status
+ * Used by: UserRow
+ * TODO: none
+ */
+
 import { Fragment, useId } from 'react'
 import { Ban, Check, Ellipsis, Pause, Play, Trash, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/atoms'
 import { Popover } from '@/components/molecules'
 import { cx } from '@/utils/ClassNames'
 import { STATUS_ACTIONS, USER_STATUSES, type UserAction } from '@/utils/UserStatus'
-import type { User } from '@/types'
-import { styles } from './row-actions.styles'
+import { styles } from './RowActions.Styles'
+import type { ActionsMenuProps, RowActionsProps } from './RowActions.Types'
 
 const ACTION_UI: Record<UserAction, { label: string; Icon: LucideIcon }> = {
   clearFlag: { label: 'Clear flag', Icon: Check },
@@ -22,7 +29,7 @@ const ACTION_UI: Record<UserAction, { label: string; Icon: LucideIcon }> = {
  * @returns the two buttons plus the menu (a native popover); never null.
  * Gotcha: clicks here stop at this component, so they never toggle the row they sit in.
  */
-export function RowActions({ user }: { user: User }) {
+export function RowActions({ user }: RowActionsProps) {
   const id = useId()
   // Each ⋯ button needs its own anchor name, or every menu would sit under the last one.
   const anchor = `--${id}`
@@ -54,7 +61,7 @@ export function RowActions({ user }: { user: User }) {
 }
 
 // The ⋯ menu itself: a native popover under its button, closed by Esc, an outside click or a pick.
-function ActionsMenu({ id, anchor, user }: { id: string; anchor: string; user: User }) {
+function ActionsMenu({ id, anchor, user }: ActionsMenuProps) {
   return (
     <Popover
       id={id}
