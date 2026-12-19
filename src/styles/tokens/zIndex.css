@@ -1,0 +1,13 @@
+/* Stacking order. Plain variables, used as z-(--z-popover). */
+
+:root {
+  /* Layers (use as z-(--z-popover)) */
+  --z-sticky: 10;
+  --z-bar: 20;
+  --z-popover: 22;
+  --z-dropdown: 24;
+  --z-menu: 25;
+  --z-overlay: 26;
+  --z-dialog: 28;
+  --z-toast: 30;
+}

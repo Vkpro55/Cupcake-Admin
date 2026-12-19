@@ -1,0 +1,42 @@
+/* PRIMITIVES: the raw palette. Never used directly in components; theme.css maps them to tokens. */
+
+:root {
+  /* Neutrals (cool grey) */
+  --cc-white: #ffffff;
+  --cc-gray-25: #fafafa;
+  --cc-gray-50: #f4f4f5;
+  --cc-gray-100: #f0f0f2;
+  --cc-gray-150: #e8e8ea;
+  --cc-gray-200: #e4e4e7;
+  --cc-gray-300: #d4d4d8;
+  --cc-gray-400: #a1a1aa;
+  --cc-gray-500: #737380;
+  --cc-gray-600: #5f5f66;
+  --cc-gray-700: #3a3a40;
+  --cc-gray-900: #141416;
+
+  /* Brand — CupCake burnt orange (matches the mobile app) */
+  --cc-orange-50: #fff8f3;
+  --cc-orange-100: #fff1e8;
+  --cc-orange-200: #f7c9b0;
+  --cc-orange-300: #fdba74;
+  --cc-orange-500: #f97316;
+  --cc-orange-600: #c9471b;
+  --cc-orange-700: #c2410c;
+  --cc-orange-800: #b23e15;
+
+  /* Status hues */
+  --cc-green-50: #e7f6ec;
+  --cc-green-500: #16a34a;
+  --cc-green-700: #15803d;
+  --cc-blue-50: #e0eaff;
+  --cc-blue-500: #3b82f6;
+  --cc-blue-700: #1d4ed8;
+  --cc-red-50: #fee2e2;
+  --cc-red-600: #dc2626;
+  --cc-red-700: #b91c1c;
+  --cc-red-900: #7f1d1d;
+  --cc-violet-300: #c4b5fd;
+  --cc-pink-50: #fce7f3;
+  --cc-pink-700: #be185d;
+}
