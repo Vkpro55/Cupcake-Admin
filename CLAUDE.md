@@ -15,16 +15,17 @@ React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, S
 
 ```
 src/
-  app/                   routes, layouts, providers
-  features/<name>/       one folder per product area (users, search, notifications)
-    <Name>Page.tsx       one per route: reads the URL, fetches through hooks, fills a template
-    parts/               organisms that know this feature's rules
-    hooks/  api/  types.ts
+  app/                   router (path → page), root layout, entry
+  features/<name>/       one folder per product area (users, overview)
+    <name>-page/         one per route: reads the URL, fetches through hooks, fills a template
+    parts/<name>/        organisms that know this feature's rules
+    hooks/  api/         this feature's data and URL state
+    filters.ts ...       business rules and types, as plain functions
     index.ts             the only way other code imports this feature
   components/            shared UI, Sushi model of Atomic Design
     molecules/           smallest components, built only from tokens
-    organisms/           generic sections (DataTable, ConfirmDialog)
-    templates/           shapes with no content (DashboardLayout, Modal, SidePanel, TableShimmer)
+    organisms/           generic sections (Sidebar)
+    templates/           shapes with no content (DashboardLayout, Panel)
   hooks/ lib/ utils/ config/ types/ stores/
                          shared non-UI code, used by 2+ features
   index.css              design tokens in @theme: the atoms
@@ -34,6 +35,35 @@ src/
 - Code starts inside its feature. It moves to a shared folder when a second feature needs it.
 - Boundaries are enforced by eslint-plugin-boundaries. Fix the design; never disable the rule.
 - Names: folders are lowercase kebab-case (`known-issues/`). Markdown docs use lowercase words joined by dots, topic first (`knowledge.bugs.md`). Code files stay kebab-case (`user-search-page.tsx`): in code, a dot marks a role (`.test.ts`, `.d.ts`). `CLAUDE.md` and `SKILL.md` keep their case because Claude Code looks for those exact names.
+
+### Component folder
+
+Every component, part and page is a folder:
+
+```
+<name>/
+  <name>.tsx             the JSX and its logic; className={styles.x} only
+  <name>.styles.ts       export const styles = tw({ root: '...' }); one key per element, the outer one is root
+  <name>.types.ts        the props; required in components/, optional in parts and pages
+  <name>.test.ts         only when the folder has a pure function with a business rule
+  index.ts               the component and its types
+```
+
+| From                | Import like                                          |
+| ------------------- | ---------------------------------------------------- |
+| outside components/ | `import { Button } from '@/components/molecules'`    |
+| inside components/  | `import { NavItem } from '../../molecules/nav-item'` |
+| inside the folder   | `import { styles } from './button.styles'`           |
+
+Styles:
+
+- State goes through an attribute plus a Tailwind variant: `aria-pressed:`, `aria-expanded:`, `data-[state=pending]:`.
+- A prop that picks a look is a map in `styles`: `variant: {...} satisfies Record<ButtonVariant, string>`, read as `styles.variant[variant]`.
+- A boolean prop is a `cx` condition: `cx(styles.root, canWrap && styles.rootWrap)`.
+- Tailwind sees only whole class strings: write `'bg-status-active'` in full, so a value maps to a whole class.
+- `tw()` returns its argument; it exists so Prettier sorts the classes inside it.
+
+New component: copy the closest existing folder (`components/molecules/button`, `components/templates/panel`, `features/users/parts/status-key`, `features/users/user-page`).
 
 ### Where a component goes
 
@@ -54,6 +84,7 @@ src/
 - Coding standards: @claude-instructions/coding-standards/coding.standards.md. On a code-style conflict, it wins over this file.
 - Decisions and why: `claude-instructions/knowledge/knowledge.md`. Before proposing a change to architecture, data flow, routing or the design system, read its relevant section. Don't load the whole file for other tasks. Entries the user turned down are in `knowledge.rejected.md` next to it; check it before offering a new entry.
 - Runtime errors: when running the app shows an error, add it to `references/known-issues/runtime.issues.open.md`. When it's fixed, move it to `runtime.issues.closed.md` with its root cause, and offer its lesson for `claude-instructions/knowledge/knowledge.bugs.md`.
+- Code follow-ups: open items that are not runtime errors live in `references/known-issues/code.followups.md`, one line each with its file. Add one when you find a problem outside the current task; delete its line when it's fixed.
 - Changing project files: propose first, following `.claude/skills/propose/SKILL.md`. The user writes most of the code and copies the blocks they want, so keep each step small.
 - Contract cards: `contracts/<package>.md` holds one card (Does / Input / Output / Gotcha) per library function we use; `tools/contract-hover` shows them on hover. When you implement code, write the card for every library function that has none (read its code in node_modules; keep the `## name` + `version: x` format). End that reply with a `Used:` list of the functions you used and whether their card or JSDoc is new or existed.
 - Never disable a lint rule or use `any` / `@ts-ignore` to make an error go away. Explain the error instead.

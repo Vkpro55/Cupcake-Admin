@@ -26,27 +26,27 @@ Each layer is built only from the layers to its left. Nothing ever imports from 
 
 ## 2. Import rules (who can import whom)
 
-| Layer                 | Can import                                                                 | Must NOT import                                                                                         |
-| --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| **Atoms**             | Nothing                                                                    | Everything                                                                                              |
-| **Molecules**         | Atoms (tokens), icons, other molecules (small fixed combos only), `utils/` | Organisms, templates, pages, `services/`, data-fetching hooks                                           |
-| **Generic organisms** | Atoms, molecules, other generic organisms, `utils/`                        | Domain organisms, templates, pages, `services/`                                                         |
-| **Domain organisms**  | Atoms, molecules, generic organisms, other parts of the **same** feature   | Templates, pages, other features' parts, `services/`                                                    |
-| **Templates**         | Atoms, molecules, generic organisms                                        | Domain organisms, pages, `services/`. Content arrives through slots (`children`/props), never by import |
-| **Pages**             | Everything above + the feature's own hooks                                 | Other pages, other features' parts                                                                      |
+| Layer                 | Can import                                                                 | Must NOT import                                                                                            |
+| --------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Atoms**             | Nothing                                                                    | Everything                                                                                                 |
+| **Molecules**         | Atoms (tokens), icons, other molecules (small fixed combos only), `utils/` | Organisms, templates, pages, `lib/`, feature `api/`, data-fetching hooks                                   |
+| **Generic organisms** | Atoms, molecules, other generic organisms, `utils/`                        | Domain organisms, templates, pages, `lib/`, `api/`                                                         |
+| **Domain organisms**  | Atoms, molecules, generic organisms, other parts of the **same** feature   | Templates, pages, other features' parts, `lib/`, `api/`                                                    |
+| **Templates**         | Atoms, molecules, generic organisms                                        | Domain organisms, pages, `lib/`, `api/`. Content arrives through slots (`children`/props), never by import |
+| **Pages**             | Everything above + the feature's own hooks                                 | Other pages, other features' parts                                                                         |
 
 **Golden rules:**
 
 1. **Never import upward.** A molecule never imports an organism. A template never imports a page.
-2. **Never import sideways across features.** `features/users/` never imports from `features/search/`. If two features need the same thing, move it down into `components/`.
-3. **Only pages touch data.** Organisms, templates and molecules get data and callbacks as props. Pages fetch through hooks; hooks call `services/`. Nothing else calls the API.
+2. **Never import sideways across features.** `features/users/` never imports from `features/overview/`. If two features need the same thing, move it down into `components/`.
+3. **Only pages touch data.** Organisms, templates and molecules get data and callbacks as props. Pages fetch through the feature's hooks; the hooks call the feature's `api/`, which uses the HTTP client wrapped in `lib/`. Nothing else calls the API.
 4. **Templates don't import their content.** A page (or the feature) puts organisms into a template's slots. For example, the page renders `UserEditForm` inside the `SidePanel` template. `UserEditForm` does not import `SidePanel`.
 
 ---
 
 ## 3. Atoms (foundations)
 
-In Sushi, **atoms are the foundations**, not components: colors, typography, spacing, icons, shadows and radius. They live in `src/styles/index.css` (Tailwind `@theme` in v4, or `tailwind.config` in v3).
+In Sushi, **atoms are the foundations**, not components: colors, typography, spacing, icons, shadows and radius. They live in `src/index.css`, in Tailwind v4's `@theme`.
 
 ### Colors: two tiers
 
@@ -173,7 +173,7 @@ A page = a template filled with organisms + real data. **One page per route.** I
 - **Guard against stale responses** when filters change quickly (a query library handles this; hand-written fetching must cancel or ignore older requests).
 - **Test with real content:** long names, wrapping cities, 0 results, the 100-result max.
 
-**Lives in:** `src/features/<feature>/<Name>Page.tsx`. Routes are mapped in `src/app/`.
+**Lives in:** `src/features/<feature>/<name>-page/`. Routes are mapped in `src/app/`.
 
 ---
 
@@ -181,31 +181,30 @@ A page = a template filled with organisms + real data. **One page per route.** I
 
 ```
 src/
+├── index.css             # ATOMS: primitive + semantic tokens, type, spacing, radius, shadows
 ├── app/                  # entry, providers, router (route → page)
-├── styles/
-│   └── index.css         # ATOMS: primitive + semantic tokens, type, spacing, radius, shadows
 ├── components/
 │   ├── molecules/        # Button, Input, StatusDot, Dropdown, ShimmerBlock, FormField
 │   ├── organisms/        # generic only: DataTable, Sidebar, Menu
 │   └── templates/        # DashboardLayout, ListPageTemplate, Modal, SidePanel, TableShimmer
 ├── features/
 │   ├── users/
-│   │   ├── UsersPage.tsx
-│   │   ├── UserDetailPage.tsx
+│   │   ├── user-page/
+│   │   ├── user-detail-page/
+│   │   ├── user-search-page/
 │   │   ├── parts/        # domain organisms: UsersTable, UsersFilterBar, RowActionsMenu, UserEditForm
 │   │   ├── hooks/        # useUsers, useUserActions
-│   │   ├── api/          # users.service.ts (uses services/http)
+│   │   ├── api/          # the users API calls (use the HTTP client in lib/)
 │   │   └── users.types.ts
-│   └── search/
-│       ├── SearchPage.tsx
-│       └── parts/ hooks/ api/
+│   └── overview/
+│       └── overview-page/
 ├── hooks/                # used by 2+ features only
-├── services/             # http.ts (axios instance + interceptors), storage.ts
+├── lib/                  # wrappers around third-party libraries: the HTTP client
 ├── utils/                # pure helpers: date, format, array
 └── types/                # shared types: ApiResponse, Pagination
 ```
 
-Note: there is **no `components/atoms/` folder**. In the Sushi model atoms are tokens and live in `styles/index.css`.
+Note: there is **no `components/atoms/` folder**. In the Sushi model atoms are tokens and live in `src/index.css`.
 
 **Placement rule:** code starts inside its feature. It moves to `components/` or `hooks/` only when a **second** feature needs it.
 
@@ -238,6 +237,5 @@ If unsure which layer something belongs to, **stop and ask** instead of guessing
 
 ## 10. Open decisions
 
-- Tailwind version (v4 `@theme` vs v3 config): decides where tokens are written.
 - Dark mode: not planned yet, but semantic tokens are mandatory so it stays cheap later.
 - Exact template rule to be confirmed with the senior (broad definition: Modal, SidePanel, Shimmer are templates).
