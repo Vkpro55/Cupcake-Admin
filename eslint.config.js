@@ -75,8 +75,13 @@ export default defineConfig([
       // Let import-x parse .ts/.tsx files when it follows imports (needed for no-cycle).
       'import-x/extensions': ['.ts', '.tsx'],
       'import-x/parsers': { '@typescript-eslint/parser': ['.ts', '.tsx'] },
+      // Files that need rules of their own, whatever folder they sit in.
+      'boundaries/files': [
+        // The two root files: main.tsx renders App, App renders the router.
+        { category: 'entry', pattern: 'src/{main,App}.tsx' },
+      ],
       'boundaries/elements': [
-        { type: 'app', pattern: 'src/app' },
+        { type: 'routes', pattern: 'src/routes' },
         // Each folder under features/ is its own element; its name is captured as `feature`.
         { type: 'feature', pattern: 'src/features/*', capture: ['feature'] },
         { type: 'shared', pattern: SHARED },
@@ -91,13 +96,21 @@ export default defineConfig([
         {
           default: 'disallow',
           policies: [
-            // app composes everything, but reaches a feature only through its index.ts.
+            // The entry renders the router.
             {
-              from: { element: { type: 'app' } },
-              allow: { to: { element: { types: ['app', 'shared'] } } },
+              from: { file: { categories: 'entry' } },
+              allow: [
+                { to: { file: { categories: 'entry' } } },
+                { to: { element: { type: 'routes' } } },
+              ],
+            },
+            // routes compose everything, but reach a feature only through its index.ts.
+            {
+              from: { element: { type: 'routes' } },
+              allow: { to: { element: { types: ['routes', 'shared'] } } },
             },
             {
-              from: { element: { type: 'app' } },
+              from: { element: { type: 'routes' } },
               allow: { to: { element: { type: 'feature', fileInternalPath: 'index.ts' } } },
             },
             // A feature may use its own files and shared, never another feature.
@@ -126,7 +139,7 @@ export default defineConfig([
               from: { element: { type: 'mocks' } },
               allow: { to: { element: { type: 'shared' } } },
             },
-            // shared never imports features or app.
+            // shared never imports features or routes.
             {
               from: { element: { type: 'shared' } },
               allow: { to: { element: { type: 'shared' } } },
