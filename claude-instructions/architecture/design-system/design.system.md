@@ -76,7 +76,7 @@ One short list on a 4/8-point base, e.g. 2, 4, 6, 8, 12, 16, 24, 32. Every paddi
 
 ### Icons
 
-One icon library, imported from one place only. No mixing libraries, no pasted SVGs inside components.
+One icon library (lucide-react), imported only inside the `Icon` atom (`components/atoms/Icon`); lint bans it everywhere else. Components draw `<Icon name="…" size="sm | md | lg" />`, and `IconName` is the one list of names. A custom icon (`verified`) is drawn inside the atom too, never pasted into a component. The icon takes its parent's text colour; a colour or rotation of its own goes on a wrapping `<span>`.
 
 ### Shadows and radius
 
@@ -254,6 +254,7 @@ One row per component folder. `pnpm check:structure` fails a folder in `atoms/`,
 | --------- | ---------------- | --------------------------------------------------------- |
 | atoms     | Button           | a button in one of the design system's looks              |
 | atoms     | Badge            | small outlined pill with a short label                    |
+| atoms     | Icon             | one icon by name, sm/md/lg, in its parent's colour        |
 | molecules | CheckboxGroup    | checkboxes in two columns, pick many                      |
 | molecules | ChoicePills      | row of round pills, pick one or Any                       |
 | molecules | NavItem          | one sidebar link, highlighted while its page is open      |
