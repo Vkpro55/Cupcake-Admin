@@ -1,10 +1,5 @@
 # Boilerplate reference
 
-`images/` and `templates/` come from a separate learning boilerplate. They show its structure,
-not Cupcake's: PascalCase files, a `components/atoms/` folder, Redux slices and sagas, `services/`.
+`images/` holds diagrams of a separate learning boilerplate, not of Cupcake. They show its structure: a `components/atoms/` folder, PascalCase files, per-component CSS files, a Redux store with slices and sagas, and a `services/` layer.
 
-They are for learning only. When they disagree with Cupcake, these win:
-`CLAUDE.md`, `design-system/design.system.md`, `migration.src.structure.md`.
-
-Do not create files from `templates/` until they are rewritten in Cupcake style
-(kebab-case, `.module.css`, Sushi layers).
+Use them to learn the ideas (layers, data flow, naming). For Cupcake's own rules, read `CLAUDE.md` and `design-system/design.system.md`; when an image disagrees with them, they win.
