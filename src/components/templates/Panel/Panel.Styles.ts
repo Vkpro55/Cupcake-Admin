@@ -1,5 +1,6 @@
+// Tokens only. No hex, no arbitrary values.
 import { tw } from '@/utils/ClassNames'
-import type { PanelProps } from './panel.types'
+import type { PanelProps } from './Panel.Types'
 
 export const styles = tw({
   root: 'flex min-w-0 flex-col rounded-md border border-line bg-surface',

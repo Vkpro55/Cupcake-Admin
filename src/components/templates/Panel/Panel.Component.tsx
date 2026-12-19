@@ -1,6 +1,13 @@
+/**
+ * Layer: templates > Panel
+ * Purpose: white card with a header strip, a body and an optional footer
+ * Used by: Users, UserResults
+ * TODO: none
+ */
+
 import { cx } from '@/utils/ClassNames'
-import { styles } from './panel.styles'
-import type { PanelProps } from './panel.types'
+import { styles } from './Panel.Styles'
+import type { PanelProps } from './Panel.Types'
 
 /**
  * A white card with a header strip, a body and an optional footer strip.
