@@ -5,7 +5,7 @@
  * TODO: hover border differs from Button secondary (code.followups.md)
  */
 
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { Icon } from '@/components/atoms'
 import { cx } from '@/utils/ClassNames'
 import { getPageItems } from '@/utils/PageItems'
 import { styles } from './Pagination.Styles'
@@ -59,7 +59,7 @@ export function Pagination({ total, current, onPageChange }: PaginationProps) {
         }}
         className={styles.button}
       >
-        <ChevronLeft className={styles.icon} />
+        <Icon name="chevronLeft" size="lg" />
       </button>
       {items.map((item) =>
         item.type === 'gap' ? (
@@ -84,7 +84,7 @@ export function Pagination({ total, current, onPageChange }: PaginationProps) {
         }}
         className={styles.button}
       >
-        <ChevronRight className={styles.icon} />
+        <Icon name="chevronRight" size="lg" />
       </button>
     </nav>
   )

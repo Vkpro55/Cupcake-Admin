@@ -15,7 +15,6 @@ export const styles = tw({
   actionsCell: 'border-b border-line-subtle pr-4.5 text-right whitespace-nowrap',
   user: 'flex items-center gap-2.5',
   name: 'flex items-center gap-1.25 font-medium text-fg',
-  verifiedIcon: 'size-3.5 shrink-0',
-  verifiedCircle: 'fill-primary',
-  verifiedCheck: 'stroke-primary-fg',
+  // The verified circle is the icon's currentColor; its tick stays primary-fg.
+  verified: 'text-primary',
 })

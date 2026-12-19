@@ -2,10 +2,10 @@
  * Layer: organisms > UserRow
  * Purpose: one user's data row, plus its details row while open
  * Used by: UsersTable
- * TODO: verified badge is a pasted SVG (code.followups.md)
+ * TODO: none
  */
 
-import { Badge, type BadgeTone } from '@/components/atoms'
+import { Badge, Icon, type BadgeTone } from '@/components/atoms'
 import { cx } from '@/utils/ClassNames'
 import type { Gender, Plan } from '@/types'
 import { countFormat, dateFormat } from '@/utils/Format'
@@ -25,22 +25,6 @@ const PLAN_TONE: Record<Plan, BadgeTone> = {
 
 // The details row spans every column of the data row: 7 data cells + actions.
 const COLUMN_COUNT = 8
-
-function VerifiedIcon() {
-  return (
-    <svg viewBox="0 0 14 14" role="img" aria-label="Verified" className={styles.verifiedIcon}>
-      <circle cx="7" cy="7" r="7" className={styles.verifiedCircle} />
-      <path
-        d="M4.3 7.2l1.8 1.8 3.6-3.7"
-        fill="none"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={styles.verifiedCheck}
-      />
-    </svg>
-  )
-}
 
 /**
  * One user in the users table: the data row, plus a details row under it while open.
@@ -90,7 +74,11 @@ function DataCells({ user }: DataCellsProps) {
           <StatusDot status={user.status} isDecorative={false} />
           <span className={styles.name}>
             {user.name}
-            {user.isVerified ? <VerifiedIcon /> : null}
+            {user.isVerified ? (
+              <span className={styles.verified}>
+                <Icon name="verified" size="md" label="Verified" />
+              </span>
+            ) : null}
           </span>
         </div>
       </td>

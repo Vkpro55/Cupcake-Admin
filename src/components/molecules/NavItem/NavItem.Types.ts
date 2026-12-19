@@ -1,7 +1,7 @@
-import type { LucideIcon } from 'lucide-react'
+import type { IconName } from '@/components/atoms'
 
 export interface NavItemProps {
   to: string
   label: string
-  icon: LucideIcon
+  icon: IconName
 }
