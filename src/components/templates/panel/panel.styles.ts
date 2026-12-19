@@ -1,4 +1,4 @@
-import { tw } from '@/utils/class-names'
+import { tw } from '@/utils/ClassNames'
 import type { PanelProps } from './panel.types'
 
 export const styles = tw({

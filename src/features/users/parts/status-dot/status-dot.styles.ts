@@ -1,4 +1,4 @@
-import { tw } from '@/utils/class-names'
+import { tw } from '@/utils/ClassNames'
 import type { UserStatus } from '../../statuses'
 
 export const styles = tw({

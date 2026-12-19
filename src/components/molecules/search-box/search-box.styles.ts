@@ -1,4 +1,4 @@
-import { tw } from '@/utils/class-names'
+import { tw } from '@/utils/ClassNames'
 
 export const styles = tw({
   root: 'flex h-control-md w-70 items-center gap-2 rounded-md border border-line-input bg-surface px-2.5 text-fg-muted focus-within:shadow-focus',

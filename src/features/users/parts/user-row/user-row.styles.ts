@@ -1,4 +1,4 @@
-import { tw } from '@/utils/class-names'
+import { tw } from '@/utils/ClassNames'
 
 export const styles = tw({
   row: 'cursor-pointer text-fg-secondary hover:bg-surface-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus',

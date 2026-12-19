@@ -47,5 +47,5 @@
   },
   "include": ["src"],
   // Tests run in Node (`pnpm test`), so tsconfig.node.json checks them, with Node's types.
-  "exclude": ["src/**/*.test.ts"]
+  "exclude": ["src/**/*.Tests.ts"]
 }

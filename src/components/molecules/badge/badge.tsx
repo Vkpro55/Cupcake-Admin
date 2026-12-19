@@ -1,4 +1,4 @@
-import { cx } from '@/utils/class-names'
+import { cx } from '@/utils/ClassNames'
 import { styles } from './badge.styles'
 import type { BadgeProps } from './badge.types'
 

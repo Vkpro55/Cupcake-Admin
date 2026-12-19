@@ -1,4 +1,4 @@
-import { cx } from '@/utils/class-names'
+import { cx } from '@/utils/ClassNames'
 import { USER_STATUSES, type UserStatus } from '../../statuses'
 import { styles } from './status-dot.styles'
 

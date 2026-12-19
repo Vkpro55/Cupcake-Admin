@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { cx } from '@/utils/class-names'
-import { getPageItems } from './page-items'
+import { cx } from '@/utils/ClassNames'
+import { getPageItems } from '@/utils/PageItems'
 import { styles } from './pagination.styles'
 import type { PaginationProps } from './pagination.types'
 

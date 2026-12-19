@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import { cx } from '@/utils/class-names'
+import { cx } from '@/utils/ClassNames'
 import { USER_STATUSES } from '../../statuses'
 import type { User } from '../../user'
-import { countFormat, dateFormat } from '../../user-format'
+import { countFormat, dateFormat } from '@/utils/Format'
 import { styles } from './user-details.styles'
 
 function Field({ label, children }: { label: string; children: ReactNode }) {

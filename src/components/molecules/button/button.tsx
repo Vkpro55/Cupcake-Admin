@@ -1,4 +1,4 @@
-import { cx } from '@/utils/class-names'
+import { cx } from '@/utils/ClassNames'
 import { styles } from './button.styles'
 import type { ButtonProps } from './button.types'
 
