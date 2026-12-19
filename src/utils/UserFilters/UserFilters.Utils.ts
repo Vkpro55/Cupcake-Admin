@@ -37,7 +37,9 @@ function valueText(filters: UserFilters, key: FilterKey): string {
  * Text for a filter button.
  * @param filters - the filters to describe (usually the draft).
  * @param key - which filter.
- * @returns "Plan" when the filter is empty, else "Plan: Gold", "City: Mumbai +2", "Age: 25–31".
+ * @returns "Plan" when the filter is empty, else "Plan: Gold", "City: Mumbai +2". Age reads
+ *   "Age: 25" (min = max), "Age: 25–31", "Age: 25+" (min only), "Age: up to 30" (max only), and
+ *   plain "Age" when both are null, in either mode.
  * Gotcha: City shows only the first pick plus a count, so two different city lists can share a label.
  */
 export function filterLabel(filters: UserFilters, key: FilterKey): string {
