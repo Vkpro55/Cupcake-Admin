@@ -1,7 +1,14 @@
+/**
+ * Layer: pages > admin/Search > Parts/SearchTypeSwitch
+ * Purpose: picks what master search looks in
+ * Used by: Search
+ * TODO: none
+ */
+
 import { Badge } from '@/components/atoms'
 import { SegmentedControl } from '@/components/molecules'
-import { styles } from './search-type-switch.styles'
-import { SEARCH_TYPES, type SearchType } from './search-types'
+import { styles } from './SearchTypeSwitch.Styles'
+import { SEARCH_TYPES, type SearchTypeSwitchProps } from './SearchTypeSwitch.Types'
 
 const OPTIONS = SEARCH_TYPES.map((type) => ({
   value: type.id,
@@ -16,11 +23,6 @@ const OPTIONS = SEARCH_TYPES.map((type) => ({
     </>
   ),
 }))
-
-interface SearchTypeSwitchProps {
-  value: SearchType
-  onChange: (type: SearchType) => void
-}
 
 /**
  * Picks what master search looks in; types that don't work yet carry a "Not yet" badge.

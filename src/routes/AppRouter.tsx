@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { Dashboard } from '@/components/pages/admin'
-import { UserPage, UserSearchPage } from '@/features/users'
+import { Dashboard, Search } from '@/components/pages/admin'
+import { UserPage } from '@/features/users'
 import { RootLayout } from './RootLayout'
 import { paths } from './routes.config'
 
@@ -13,7 +13,7 @@ const router = createBrowserRouter([
     Component: RootLayout,
     children: [
       { index: true, Component: Dashboard },
-      { path: paths.search, Component: UserSearchPage },
+      { path: paths.search, Component: Search },
       { path: paths.users, Component: UserPage },
     ],
   },

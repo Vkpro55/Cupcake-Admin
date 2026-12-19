@@ -3,7 +3,6 @@
 Open items in the code that are not runtime errors (those go in `runtime.issues.open.md`). One line each, with its file. Delete the line when the item is fixed.
 
 - `eslint.config.js:78`: `components/` is one `shared` boundaries element. Add one element per layer, so a molecule importing an organism fails lint.
-- `src/features/users/parts/user-results/user-results.tsx:2`: the part imports `FAKE_USERS` itself. Data should come from the page.
 - `src/components/organisms/UserDetails/UserDetails.Styles.ts:6,7,11`: three arbitrary values, the two `grid-cols-[repeat(auto-fit,...)]` and `grid-cols-[140px_minmax(0,1fr)]`. Make tokens, or ask the user.
 - `src/utils/UserFilters/UserFilters.Utils.ts`: no tests for `filterLabel`, `isSameFilter`, `filterButtonState`, though `coding.standards.md` asks for them.
 - `src/hooks/useUsersUrlState/useUsersUrlState.ts`: no tests for the URL parsing (`parseAge`, `parseAgeFilter`, `parseFilters`, `parsePage`), though `coding.standards.md` asks for them.

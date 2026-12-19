@@ -1,7 +1,14 @@
+/**
+ * Layer: pages > admin/Search > Parts/SearchFilters
+ * Purpose: the small filter dropdowns in the results header
+ * Used by: UserResults
+ * TODO: the picks filter nothing yet
+ */
+
 import { Select } from '@/components/molecules'
 import { GENDERS, PLANS } from '@/utils/UserFilters'
 import { USER_STATUSES } from '@/utils/UserStatus'
-import { styles } from './search-filters.styles'
+import { styles } from './SearchFilters.Styles'
 
 const FILTERS: readonly { label: string; options: readonly string[] }[] = [
   { label: 'Gender', options: GENDERS },
