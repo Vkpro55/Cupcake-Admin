@@ -1,12 +1,11 @@
-import {
-  EMPTY_FILTERS,
-  FILTER_TITLES,
-  type AgeFilter,
-  type City,
-  type FilterButtonState,
-  type FilterKey,
-  type UserFilters,
-} from './UserFilters.Config.ts'
+import type {
+  AgeFilter,
+  City,
+  FilterButtonState,
+  FilterKey,
+  UserFilters,
+} from '../../types/user.types.ts'
+import { EMPTY_FILTERS, FILTER_TITLES } from './UserFilters.Config.ts'
 
 function ageText({ min, max }: AgeFilter): string {
   if (min === null) return max === null ? '' : `up to ${String(max)}`

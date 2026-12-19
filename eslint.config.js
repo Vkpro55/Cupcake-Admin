@@ -10,7 +10,7 @@ import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescrip
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 // Short builders for the policies below.
-const to = (...types) => types.map((type) => ({ to: { element: { type } } }))
+const allowTo = (...types) => types.map((type) => ({ to: { element: { type } } }))
 const typeOnly = (...types) =>
   types.map((type) => ({ to: { element: { type } }, dependency: { kind: 'type' } }))
 const UTILS = ['utils', 'utils-barrel']
@@ -77,7 +77,7 @@ export default defineConfig([
         // A page's data door: the only page file that may read mocks (and services, later).
         { category: 'page-services', pattern: 'src/components/pages/*/*/*.Services.ts' },
       ],
-      // The layers of migration.boilerplate.md section 3a. More specific patterns come first.
+      // One element per layer (see CLAUDE.md, Structure). More specific patterns come first.
       'boundaries/elements': [
         { type: 'routes', pattern: 'src/routes' },
         // One element per page (pages/<area>/<Page>, Parts included), then the area barrel.
@@ -108,13 +108,13 @@ export default defineConfig([
             // The entry renders the router.
             {
               from: { file: { categories: 'entry' } },
-              allow: [{ to: { file: { categories: 'entry' } } }, ...to('routes')],
+              allow: [{ to: { file: { categories: 'entry' } } }, ...allowTo('routes')],
             },
             // routes reach pages only through the area barrel or a page's index.ts.
             {
               from: { element: { type: 'routes' } },
               allow: [
-                ...to('routes', 'page-area', 'templates', 'organisms'),
+                ...allowTo('routes', 'page-area', 'templates', 'organisms'),
                 { to: { element: { type: 'page', fileInternalPath: 'index.ts' } } },
               ],
             },
@@ -138,56 +138,75 @@ export default defineConfig([
                     },
                   },
                 },
-                ...to('templates', 'organisms', 'molecules', 'atoms', 'hooks', 'types', 'config'),
-                ...to(...UTILS),
+                ...allowTo(
+                  'templates',
+                  'organisms',
+                  'molecules',
+                  'atoms',
+                  'hooks',
+                  'types',
+                  'config',
+                ),
+                ...allowTo(...UTILS),
                 { to: { element: { type: 'routes', fileInternalPath: 'routes.config.ts' } } },
               ],
             },
             // Data enters a page only through its X.Services.ts.
-            { from: { file: { categories: 'page-services' } }, allow: to('mocks') },
+            { from: { file: { categories: 'page-services' } }, allow: allowTo('mocks') },
             {
               from: { element: { type: 'templates' } },
-              allow: to('templates', 'organisms', 'molecules', 'atoms', 'types', ...UTILS),
+              allow: allowTo('templates', 'organisms', 'molecules', 'atoms', 'types', ...UTILS),
             },
             {
               from: { element: { type: 'organisms' } },
-              allow: to('organisms', 'molecules', 'atoms', 'types', 'config', 'assets', ...UTILS),
+              allow: allowTo(
+                'organisms',
+                'molecules',
+                'atoms',
+                'types',
+                'config',
+                'assets',
+                ...UTILS,
+              ),
             },
             {
               from: { element: { type: 'molecules' } },
-              allow: to('molecules', 'atoms', 'types', ...UTILS),
+              allow: allowTo('molecules', 'atoms', 'types', ...UTILS),
             },
-            { from: { element: { type: 'atoms' } }, allow: to('atoms', 'types', ...UTILS) },
+            { from: { element: { type: 'atoms' } }, allow: allowTo('atoms', 'types', ...UTILS) },
             {
               from: { element: { type: 'hooks' } },
-              allow: to('hooks', 'types', 'config', ...UTILS),
+              allow: allowTo('hooks', 'types', 'config', ...UTILS),
             },
-            // A util uses only its own folder; the barrel re-exports them.
+            // A util uses only its own folder and the shared types; the barrel re-exports them.
             {
               from: { element: { type: 'utils' } },
-              allow: {
-                to: {
-                  element: {
-                    type: 'utils',
-                    captured: { util: '{{ from.element.captured.util }}' },
+              allow: [
+                {
+                  to: {
+                    element: {
+                      type: 'utils',
+                      captured: { util: '{{ from.element.captured.util }}' },
+                    },
                   },
                 },
-              },
+                ...allowTo('types'),
+              ],
             },
-            { from: { element: { type: 'utils-barrel' } }, allow: to('utils') },
+            { from: { element: { type: 'utils-barrel' } }, allow: allowTo('utils') },
             {
               from: { element: { type: 'types' } },
-              allow: [...to('types'), ...typeOnly(...UTILS, 'config')],
+              allow: [...allowTo('types'), ...typeOnly('config')],
             },
             {
               from: { element: { type: 'config' } },
               allow: [
-                ...to('config', 'types'),
+                ...allowTo('config', 'types'),
                 ...typeOnly('molecules'),
                 { to: { element: { type: 'routes', fileInternalPath: 'routes.config.ts' } } },
               ],
             },
-            { from: { element: { type: 'mocks' } }, allow: to('mocks', 'types') },
+            { from: { element: { type: 'mocks' } }, allow: allowTo('mocks', 'types') },
           ],
         },
       ],

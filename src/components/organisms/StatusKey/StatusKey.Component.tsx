@@ -5,7 +5,8 @@
  * TODO: none
  */
 
-import { USER_STATUSES, type UserStatus } from '@/utils/UserStatus'
+import type { UserStatus } from '@/types'
+import { USER_STATUSES } from '@/utils/UserStatus'
 import { StatusDot } from '../StatusDot/StatusDot.Component'
 import { styles } from './StatusKey.Styles'
 

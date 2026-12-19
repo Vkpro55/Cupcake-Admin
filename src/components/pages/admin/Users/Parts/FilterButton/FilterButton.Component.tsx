@@ -2,7 +2,7 @@
  * Layer: pages > admin/Users > Parts/FilterButton
  * Purpose: toolbar button for one filter plus its dropdown panel
  * Used by: UserTools
- * TODO: none
+ * TODO: imports its icon from lucide-react directly (code.followups.md)
  */
 
 import { useId, useState } from 'react'

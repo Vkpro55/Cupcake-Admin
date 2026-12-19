@@ -14,9 +14,8 @@ import {
   PLANS,
   filterButtonState,
   filterLabel,
-  type FilterKey,
-  type UserFilters,
 } from '@/utils/UserFilters'
+import type { FilterKey, UserFilters } from '@/types'
 import { useUserFilters } from '@/hooks'
 import { AgePicker } from '../AgePicker'
 import { FilterButton } from '../FilterButton'

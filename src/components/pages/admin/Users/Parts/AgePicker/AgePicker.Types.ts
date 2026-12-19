@@ -1,4 +1,4 @@
-import type { AgeFilter } from '@/utils/UserFilters'
+import type { AgeFilter } from '@/types'
 
 export interface AgePickerProps {
   value: AgeFilter

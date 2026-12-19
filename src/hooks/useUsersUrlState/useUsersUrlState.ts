@@ -7,9 +7,8 @@ import {
   GENDERS,
   PLANS,
   RANGE_FROM,
-  type AgeFilter,
-  type UserFilters,
 } from '@/utils/UserFilters'
+import type { AgeFilter, UserFilters } from '@/types'
 
 function knownOption<T extends string>(options: readonly T[], raw: string | null): T | null {
   return options.find((option) => option === raw) ?? null

@@ -7,7 +7,7 @@ Internal admin dashboard for the CupCake dating app. Admins search users and act
 ```sh
 pnpm install
 pnpm dev        # dev server
-pnpm check      # typecheck + lint + format check (runs on pre-commit)
+pnpm check      # typecheck + lint + format check + check:structure (pre-commit runs lint-staged + pnpm typecheck)
 pnpm test       # unit tests
 pnpm format     # format every file with Prettier
 pnpm build      # typecheck, lint and production build

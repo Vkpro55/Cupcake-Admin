@@ -51,6 +51,8 @@ eslint-plugin-boundaries (`eslint.config.js`) and `pnpm check:structure` enforce
 
 The **foundations** are design values, not components: colors, typography, spacing, icons, shadows and radius. They live in `src/styles/tokens/`, one file per group (`colors.css`, `theme.css`, `typography.css`, `spacing.css`, `radius.css`, `shadow.css`, `breakpoints.css`, `zIndex.css`): the raw palette (`colors.css`) and the layers (`zIndex.css`) as `:root` variables, every other group in Tailwind v4's `@theme inline static`. `src/index.css` reaches them through `src/styles/globals.css`.
 
+In each `@theme` file, its reset (`--color-*: initial`, `--spacing-*: initial` …) comes first, above that group's values: a reset placed later wipes the tokens before it. `@import 'tailwindcss'` stays the first line of `src/index.css`. CSS isn't type-checked, so after editing a token file compare `pnpm build`'s CSS and the screenshots.
+
 The **atoms** layer (`src/components/atoms/`) holds the smallest components built from those tokens: Button, Badge.
 
 ### Colors: two tiers
@@ -207,7 +209,7 @@ src/
 
 `services/`, `context/`, `store/` and `test/` are created on first use.
 
-**Placement rule:** a piece starts in its page's `Parts/`. It moves to `components/organisms/` (or `hooks/`, `utils/`) when a **second** page needs it.
+**Placement rule:** a component starts in its page's `Parts/` and moves to `components/organisms/` when a **second** page needs it. Hooks always live in `hooks/useX/`, even when one page uses them: the boilerplate has no page-level hooks folder. Pure functions and their constants live in `utils/<Name>/`.
 
 ---
 
