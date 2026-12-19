@@ -114,7 +114,7 @@ export default defineConfig([
             {
               from: { element: { type: 'routes' } },
               allow: [
-                ...allowTo('routes', 'page-area', 'templates', 'organisms'),
+                ...allowTo('routes', 'page-area', 'templates', 'organisms', 'config'),
                 { to: { element: { type: 'page', fileInternalPath: 'index.ts' } } },
               ],
             },
@@ -157,17 +157,10 @@ export default defineConfig([
               from: { element: { type: 'templates' } },
               allow: allowTo('templates', 'organisms', 'molecules', 'atoms', 'types', ...UTILS),
             },
+            // No config: an organism gets app data (like the nav links) through props.
             {
               from: { element: { type: 'organisms' } },
-              allow: allowTo(
-                'organisms',
-                'molecules',
-                'atoms',
-                'types',
-                'config',
-                'assets',
-                ...UTILS,
-              ),
+              allow: allowTo('organisms', 'molecules', 'atoms', 'types', 'assets', ...UTILS),
             },
             {
               from: { element: { type: 'molecules' } },

@@ -2,15 +2,21 @@
  * Layer: organisms > Sidebar
  * Purpose: brand and the section links of the admin shell
  * Used by: RootLayout
- * TODO: take the items as a prop (code.followups.md)
+ * TODO: none
  */
 
 import logoUrl from '@/assets/logo.svg'
-import { NAV_ITEMS } from '@/config'
 import { NavItem } from '@/components/molecules'
 import { styles } from './Sidebar.Styles'
+import type { SidebarProps } from './Sidebar.Types'
 
-export function Sidebar() {
+/**
+ * The admin shell's left column: the brand, then one NavItem per link.
+ * @param links - the section links, in order; an empty list renders the brand and an empty nav.
+ * @returns the <aside>; never null.
+ * Gotcha: each link's `to` is its React key, so two links to the same path clash.
+ */
+export function Sidebar({ links }: SidebarProps) {
   return (
     <aside className={styles.root}>
       <div className={styles.brand}>
@@ -20,7 +26,7 @@ export function Sidebar() {
 
       <nav>
         <ul>
-          {NAV_ITEMS.map((item) => (
+          {links.map((item) => (
             <li key={item.to}>
               <NavItem {...item} />
             </li>
