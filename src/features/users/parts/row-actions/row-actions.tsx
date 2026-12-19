@@ -2,8 +2,8 @@ import { Fragment, useId } from 'react'
 import { Ban, Check, Ellipsis, Pause, Play, Trash, type LucideIcon } from 'lucide-react'
 import { Button, Popover } from '@/components/molecules'
 import { cx } from '@/utils/ClassNames'
-import { STATUS_ACTIONS, USER_STATUSES, type UserAction } from '../../statuses'
-import type { User } from '../../user'
+import { STATUS_ACTIONS, USER_STATUSES, type UserAction } from '@/utils/UserStatus'
+import type { User } from '@/types'
 import { styles } from './row-actions.styles'
 
 const ACTION_UI: Record<UserAction, { label: string; Icon: LucideIcon }> = {

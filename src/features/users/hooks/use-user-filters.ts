@@ -5,7 +5,7 @@ import {
   isSameFilter,
   type FilterKey,
   type UserFilters,
-} from '../filters'
+} from '@/utils/UserFilters'
 import { useUsersUrlState } from './use-users-url-state'
 
 /**

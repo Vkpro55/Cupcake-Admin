@@ -1,6 +1,6 @@
 import { Select } from '@/components/molecules'
-import { GENDERS, PLANS } from '../../filters'
-import { USER_STATUSES } from '../../statuses'
+import { GENDERS, PLANS } from '@/utils/UserFilters'
+import { USER_STATUSES } from '@/utils/UserStatus'
 import { styles } from './search-filters.styles'
 
 const FILTERS: readonly { label: string; options: readonly string[] }[] = [

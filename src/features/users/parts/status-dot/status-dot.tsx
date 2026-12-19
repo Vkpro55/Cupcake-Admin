@@ -1,5 +1,5 @@
 import { cx } from '@/utils/ClassNames'
-import { USER_STATUSES, type UserStatus } from '../../statuses'
+import { USER_STATUSES, type UserStatus } from '@/utils/UserStatus'
 import { styles } from './status-dot.styles'
 
 interface StatusDotProps {

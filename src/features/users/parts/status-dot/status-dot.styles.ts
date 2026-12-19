@@ -1,5 +1,5 @@
 import { tw } from '@/utils/ClassNames'
-import type { UserStatus } from '../../statuses'
+import type { UserStatus } from '@/utils/UserStatus'
 
 export const styles = tw({
   root: 'size-2 shrink-0 rounded-full',

@@ -1,4 +1,4 @@
-import { USER_STATUSES, type UserStatus } from '../../statuses'
+import { USER_STATUSES, type UserStatus } from '@/utils/UserStatus'
 import { StatusDot } from '../status-dot'
 import { styles } from './status-key.styles'
 

@@ -1,5 +1,5 @@
 import logoUrl from '@/assets/logo.svg'
-import { NAV_ITEMS } from '@/config/nav'
+import { NAV_ITEMS } from '@/config'
 import { NavItem } from '../../molecules/nav-item'
 import { styles } from './sidebar.styles'
 

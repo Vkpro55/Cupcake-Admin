@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cx } from '@/utils/ClassNames'
-import { USER_STATUSES } from '../../statuses'
-import type { User } from '../../user'
+import { USER_STATUSES } from '@/utils/UserStatus'
+import type { User } from '@/types'
 import { countFormat, dateFormat } from '@/utils/Format'
 import { styles } from './user-details.styles'
 
