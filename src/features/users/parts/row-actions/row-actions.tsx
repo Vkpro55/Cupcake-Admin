@@ -1,7 +1,7 @@
 import { Fragment, useId } from 'react'
 import { Ban, Check, Ellipsis, Pause, Play, Trash, type LucideIcon } from 'lucide-react'
 import { Button, Popover } from '@/components/molecules'
-import { cx } from '@/utils/class-names'
+import { cx } from '@/utils/ClassNames'
 import { STATUS_ACTIONS, USER_STATUSES, type UserAction } from '../../statuses'
 import type { User } from '../../user'
 import { styles } from './row-actions.styles'

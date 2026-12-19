@@ -1,4 +1,4 @@
-import { tw } from '@/utils/class-names'
+import { tw } from '@/utils/ClassNames'
 
 export const styles = tw({
   root: 'grid grid-cols-2 gap-x-3',

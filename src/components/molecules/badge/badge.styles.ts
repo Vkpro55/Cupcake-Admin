@@ -1,4 +1,4 @@
-import { tw } from '@/utils/class-names'
+import { tw } from '@/utils/ClassNames'
 import type { BadgeProps, BadgeTone } from './badge.types'
 
 export const styles = tw({

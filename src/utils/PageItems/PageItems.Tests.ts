@@ -1,6 +1,13 @@
+/**
+ * Layer: tests
+ * Purpose: unit tests for PageItems
+ * Used by: pnpm test
+ * TODO: none
+ */
+
 import { deepStrictEqual } from 'node:assert/strict'
 import { test } from 'node:test'
-import { getPageItems } from './page-items.ts'
+import { getPageItems } from './PageItems.Utils.ts'
 
 // Items as text, e.g. "1 2 3 … 11 12", so each case reads like the spec table.
 function bar(total: number, current: number, fillSingleGap: boolean): string {

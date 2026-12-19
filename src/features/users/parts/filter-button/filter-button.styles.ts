@@ -1,4 +1,4 @@
-import { tw } from '@/utils/class-names'
+import { tw } from '@/utils/ClassNames'
 
 export const styles = tw({
   panelTitle: 'text-md font-semibold',

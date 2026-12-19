@@ -13,6 +13,8 @@ React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, S
 
 ## Structure
 
+Migration in progress: `src/` is moving to the boilerplate layout in `claude-instructions/architecture/migration.boilerplate.md`. Until its batch 13 lands, that plan wins where it and this section disagree.
+
 ```
 src/
   app/                   router (path → page), root layout, entry
