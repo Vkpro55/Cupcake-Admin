@@ -28,11 +28,11 @@ Folders, file names, the component folder, imports and where a component goes: @
 ## How we work
 
 - Coding standards: @claude-instructions/coding-standards/coding.standards.md. On a code-style conflict, it wins over this file.
-- Decisions and why: `claude-instructions/knowledge/knowledge.md`. Before proposing a change to architecture, data flow, routing or the design system, read its relevant section. Don't load the whole file for other tasks. Entries the user turned down are in `knowledge.rejected.md` next to it; check it before offering a new entry.
-- Runtime errors: when running the app shows an error, add it to `references/known-issues/runtime.issues.open.md`. When it's fixed, move it to `runtime.issues.closed.md` with its root cause, and offer its lesson for `claude-instructions/knowledge/knowledge.bugs.md`.
-- Code follow-ups: open items that are not runtime errors live in `references/known-issues/code.followups.md`, one line each with its file. Add one when you find a problem outside the current task; delete its line when it's fixed.
-- Changing project files: propose first, following `.claude/skills/propose/SKILL.md`. The user writes most of the code and copies the blocks they want, so keep each step small.
-- Contract cards: `contracts/<package>.md` holds one card (Does / Input / Output / Gotcha) per library function we use; `tools/contract-hover` shows them on hover. When you implement code, write the card for every library function that has none (read its code in node_modules; keep the `## name` + `version: x` format). End that reply with a `Used:` list of the functions you used and whether their card or JSDoc is new or existed.
+- Decisions and why: before proposing a change to architecture, data flow, routing or the design system, search the headings of `claude-instructions/knowledge/knowledge.md` and read only the matching section. Before offering a new entry, check `knowledge.rejected.md` next to it.
+- Runtime errors: when running the app shows an error, log it in `references/known-issues/runtime.issues.open.md`; that file says how.
+- A problem you find outside the current task: name it and its file in your reply. Don't fix it in the same change.
+- Changing project files: propose first; `.claude/skills/propose/SKILL.md` says how.
+- Contract cards: when you implement code that calls a library function, check its card in `contracts/<package>.md`; `contracts/contracts.format.md` says how.
 - Never disable a lint rule or use `any` / `@ts-ignore` to make an error go away. Explain the error instead.
 
 ## Verify before you claim

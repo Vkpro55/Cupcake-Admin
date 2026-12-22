@@ -47,7 +47,7 @@ Rules a reviewer can check by pointing at one line or one function. Lint already
 - Map a value to a value with a lookup object (`statusLabel[status]`), not an if/else chain.
 - Build new values with `map` / `filter` / `find`. Use `for…of` only when you need `break` or side effects.
 - No abstraction until the third copy. This applies to logic and helpers; design-system components come from the design, not from repetition.
-- Comments explain why, never what. No file opens with a header block. Open work goes in `code.followups.md`, not in a comment (no `ponytail:` notes).
+- Comments explain why, never what. No file opens with a header block. Open work never goes in a comment (no `TODO` or `ponytail:` notes).
 - Building blocks (`atoms/`, `molecules/`, `organisms/`, `templates/`) carry no comments, except the class notes in `X.Styles.ts` (Styling). Each prop's note goes on its props type in `X.Types.ts` as `/** … */`, because that is what JSX hover shows.
 - A contract goes on each pure function in `utils/`, each hook, and each page Part that takes props, written before its body so callers see it on hover. A Layout, a Part without props and a `.Services` file get none. It uses these headings, in this order:
 
