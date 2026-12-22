@@ -5,8 +5,8 @@
 #
 #   snapshot.sh changes  → print what changed since the last check
 #   snapshot.sh save     → update the snapshot (run only after findings are written)
-#   snapshot.sh status   → one line with how many code files changed, no diffs (UserPromptSubmit hook),
-#                          plus one line suggesting `pnpm audit` when package.json or the lockfile changed
+#   snapshot.sh status   → for the UserPromptSubmit hook: names the code files changed since the last
+#                          check, and suggests `pnpm audit` when package.json or the lockfile changed
 #
 # Why ctime, not modified time: the OS sets ctime on every write and tools cannot set it back,
 # so an edit whose tool restores the old modified time is still caught.
@@ -81,15 +81,23 @@ changes() {
   done
 }
 
-# Counts only, for the UserPromptSubmit hook: whatever it prints is sent to Claude on every prompt,
-# so it prints nothing when nothing changed. A MAYBE file only counts if its content really differs.
+# Shows one line to the user. Hook output as systemMessage JSON appears to the user; plain stdout
+# would reach only Claude, which may not relay it.
+tell_user() {
+  local text=${1//\\/\\\\}
+  text=${text//\"/\\\"}
+  printf '{"systemMessage": "%s"}\n' "$text"
+}
+
+# For the UserPromptSubmit hook: it runs on every prompt, so it prints nothing when nothing changed.
+# A MAYBE file only counts if its content really differs.
 status() {
   if [ ! -f "$LIST" ]; then
-    echo "/check has not run in this project yet (no snapshot). Suggest running /check."
+    tell_user "/check has not run in this project yet (no snapshot). Run /check to start one."
     return
   fi
 
-  local changed=0 new=0 deleted=0 deps=''
+  local names=() deps=''
   while IFS= read -r line; do
     status=${line%% *}
     f=${line#* }
@@ -105,18 +113,28 @@ status() {
         ;;
     esac
     case $status in
-      NEW) new=$((new + 1)) ;;
-      MAYBE) changed=$((changed + 1)) ;;
-      DELETED) deleted=$((deleted + 1)) ;;
+      NEW) names+=("$f (new)") ;;
+      MAYBE) names+=("$f") ;;
+      DELETED) names+=("$f (deleted)") ;;
     esac
   done < <(classify)
 
-  local total=$((changed + new + deleted))
-  if [ "$total" -gt 0 ]; then
-    echo "/check: $total code file(s) changed since the last check ($changed changed, $new new, $deleted deleted), not reviewed yet. Suggest running /check."
+  local msg=''
+  if [ "${#names[@]}" -gt 0 ]; then
+    # Five names are enough to recognise your own change; the rest become a count.
+    local shown
+    shown=$(printf '%s, ' "${names[@]:0:5}")
+    msg="Changed since the last /check: ${shown%, }"
+    if [ "${#names[@]}" -gt 5 ]; then
+      msg+=" and $((${#names[@]} - 5)) more"
+    fi
+    msg+=". Run /check?"
   fi
   if [ -n "$deps" ]; then
-    echo "Dependencies changed since the last check ($deps). Suggest: pnpm audit --audit-level=high"
+    msg+="${msg:+ }Dependencies changed ($deps): run pnpm audit --audit-level=high."
+  fi
+  if [ -n "$msg" ]; then
+    tell_user "$msg"
   fi
 }
 

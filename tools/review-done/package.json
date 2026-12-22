@@ -1,0 +1,15 @@
+{
+  "name": "review-done",
+  "displayName": "Review Done",
+  "description": "Tells Claude when every proposal diff is closed, so it can offer /check in the chat.",
+  "publisher": "local",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}
