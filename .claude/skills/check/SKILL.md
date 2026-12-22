@@ -33,7 +33,7 @@ Each check reviews only code changed since the previous check, to save tokens. F
 - **Side effects:** mutating an argument, work in a component body that runs on every render (remember `<StrictMode>` renders twice in dev).
 - **Dishonest types:** `any`, or literal types that accept only one value by accident.
 - **Contract:** a call that breaks its card's Input or Gotcha (e.g. the card says it throws and nothing catches it). Quote the card in the message so the squiggle and the hover say the same thing.
-- **Project rules:** `claude-instructions/coding-standards/coding.standards.md`, `claude-instructions/knowledge/knowledge.md`, `claude-instructions/knowledge/knowledge.bugs.md`, and CLAUDE.md (naming, shared-folder placement, no real-looking personal data).
+- **Project rules:** `claude-instructions/coding-standards/coding.standards.md`, `claude-instructions/knowledge/knowledge.md`, `claude-instructions/knowledge/knowledge.bugs.md`, `claude-instructions/architecture/architecture.structure.md` (naming, shared-folder placement), and CLAUDE.md (no real-looking personal data).
 - **Reinvented:** a non-trivial function or block (parsing, validation, dates/time, money, security, anything with real edge cases; skip one-liners) whose job is already done by code elsewhere in the repo, an installed dependency, the platform, or a well-known library. Write its job in plain words ("validate email"), then search by behaviour, not just by name: similar regexes, same inputs and outputs, `package.json` deps. Report it as an alternative finding (format below), even when the code is correct.
 
 ### Alternative findings
