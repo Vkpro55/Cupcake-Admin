@@ -1,21 +1,6 @@
-/**
- * Layer: molecules > CheckboxGroup
- * Purpose: checkboxes in two columns, pick many
- * Used by: UserTools
- * TODO: none
- */
-
 import { styles } from './CheckboxGroup.Styles'
 import type { CheckboxGroupProps } from './CheckboxGroup.Types'
 
-/**
- * Checkboxes in two columns, pick many. Controlled: stores nothing.
- * @param options - the choices, in display order (row by row); empty renders an empty grid.
- * @param value - the ticked options; values not in options are ignored on screen.
- * @param onChange - called with the new list after each tick / untick.
- * @returns the grid; never null.
- * Gotcha: the new list keeps options order, not click order, so equal picks always compare equal.
- */
 export function CheckboxGroup<T extends string>({
   options,
   value,

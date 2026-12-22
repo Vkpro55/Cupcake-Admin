@@ -2,6 +2,6 @@ import type { UserStatus } from '@/types'
 
 export interface StatusDotProps {
   status: UserStatus
-  /** true when the status label already sits next to the dot, so screen readers skip the dot. */
+  /** true: its label sits beside it, so screen readers skip it. false: announced, with a hover title. */
   isDecorative: boolean
 }

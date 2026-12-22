@@ -1,10 +1,3 @@
-/**
- * Layer: tests
- * Purpose: unit tests for UsersUrl
- * Used by: pnpm test
- * TODO: none
- */
-
 import { deepStrictEqual, strictEqual } from 'node:assert/strict'
 import { test } from 'node:test'
 import type { AgeFilter, UserFilters } from '../../types/user.types.ts'

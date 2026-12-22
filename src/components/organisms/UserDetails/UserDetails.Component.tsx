@@ -1,10 +1,3 @@
-/**
- * Layer: organisms > UserDetails
- * Purpose: the expanded details of one user
- * Used by: UserRow
- * TODO: none
- */
-
 import { cx } from '@/utils/ClassNames'
 import { USER_STATUSES } from '@/utils/UserStatus'
 import { countFormat, dateFormat } from '@/utils/Format'
@@ -37,23 +30,10 @@ function Tile({ label, value, note, isWarning }: TileProps) {
   )
 }
 
-/**
- * The expanded part of a users-table row: two count tiles, then Profile and Account fields.
- * @param user - whose details; renders whatever it gets, no checks.
- * @returns a fixed-height, scrollable region; never null.
- * Gotcha: ponytail: shows only fields User has. The design's swipe rate, photos, devices and email
- * wait for the API (the design marks this layout as a placeholder too).
- */
 export function UserDetails({ user }: UserDetailsProps) {
   const hasReports = user.reports > 0
   return (
-    <div
-      role="region"
-      aria-label={`Details for ${user.name}`}
-      // Focusable so keyboard users can scroll the box.
-      tabIndex={0}
-      className={styles.root}
-    >
+    <div role="region" aria-label={`Details for ${user.name}`} tabIndex={0} className={styles.root}>
       <div className={styles.tiles}>
         <Tile
           label="Total matches"

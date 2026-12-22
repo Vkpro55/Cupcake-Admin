@@ -31,8 +31,6 @@ export interface User {
   plan: Plan
   matches: number
   reports: number
-  // ponytail: trusted, not checked. An invalid date makes UserRow's dateFormat.format throw and
-  // crash the table. The API's zod schema must check it (a strict YYYY-MM-DD date) when it lands.
   /** Calendar date as YYYY-MM-DD, no time or zone. */
   joinedOn: string
 }

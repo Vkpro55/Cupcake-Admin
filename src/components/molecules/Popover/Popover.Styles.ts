@@ -1,9 +1,10 @@
-// Tokens only. No hex, no arbitrary values.
 import { tw } from '@/utils/ClassNames'
 import type { PopoverProps } from './Popover.Types'
 
 export const styles = tw({
-  // open:flex, not flex: a plain display class would override the browser's hidden state.
+  // popover-below: our utility (globals.css): opens 8px under its button, flips above when there's no room.
+  // open:flex: a popover is hidden until opened; open: matches only while it's open.
+  // focus-visible:shadow-popover: keeps its own shadow instead of the global orange focus ring.
   root: 'popover-below flex-col rounded-md border border-line bg-surface text-left text-fg open:flex focus-visible:shadow-popover',
   variant: {
     panel: 'w-popover gap-3 px-4 py-3.5 shadow-popover',

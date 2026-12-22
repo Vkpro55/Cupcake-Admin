@@ -7,5 +7,9 @@ export interface BadgeProps {
   tone: BadgeTone
   /** sm: a hint inside another control. md: a tag in a table cell. */
   size: 'sm' | 'md'
+  /**
+   * The label: a word or two; it doesn't wrap nicely. Its text colour comes from the parent,
+   * so colour it here.
+   */
   children: ReactNode
 }

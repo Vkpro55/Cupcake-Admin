@@ -1,4 +1,3 @@
-// Tokens only. No hex, no arbitrary values.
 import { tw } from '@/utils/ClassNames'
 import type { BadgeProps, BadgeTone } from './Badge.Types'
 

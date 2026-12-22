@@ -30,12 +30,12 @@ function parseAgeFilter(params: URLSearchParams): AgeFilter {
 }
 
 /**
- * The users filters held in a URL query, e.g. ?plan=Gold&city=Mumbai&city=Pune&ageMin=20&ageMax=30.
- * @param params - the URL's search params; untrusted text.
- * @returns a full filter set, never throws. A missing, unknown or out-of-range value means "Any"
- *   (null, [] or a null age end). Cities come back in option order, without repeats.
+ * Does: reads the users filters from a URL query,
+ *   e.g. ?plan=Gold&city=Mumbai&city=Pune&ageMin=20&ageMax=30.
+ * Input: untrusted text; a missing, unknown or out-of-range value means "Any".
+ * Output: a full filter set; never throws. Cities come back in option order, without repeats.
  * Gotcha: the URL holds no age mode. One age the Exact list offers (min = max, 19 or more) reopens
- *   as Exact; anything else as Range. An age min above max drops the whole age filter.
+ *   as Exact, anything else as Range. An age min above max drops the whole age filter.
  */
 export function parseFilters(params: URLSearchParams): UserFilters {
   const cities = params.getAll('city')
@@ -50,9 +50,9 @@ export function parseFilters(params: URLSearchParams): UserFilters {
 }
 
 /**
- * The page number held in a URL query's `page` value.
- * @param raw - the `page` value, or null when it's missing.
- * @returns a whole number, 1 or more; missing or anything else means 1. Never throws.
+ * Does: reads the page number from a URL query's `page` value.
+ * Input: null when `page` is missing. Missing, or anything but a whole number ≥ 1, means 1.
+ * Output: a whole number ≥ 1; never throws.
  * Gotcha: not capped at the last page; the caller clamps it once the total is known.
  */
 export function parsePage(raw: string | null): number {
@@ -61,11 +61,10 @@ export function parsePage(raw: string | null): number {
 }
 
 /**
- * The URL query for a filter set; parseFilters reads it back.
- * @param filters - the filters to write.
- * @returns new params in a fixed order (plan, city…, ageMin, ageMax, gender); an "Any" value is left
- *   out, so the empty filters give an empty query.
- * Gotcha: the age mode is not written, so a Range of one age (e.g. 25–25) reads back as Exact.
+ * Does: writes a filter set as a URL query; parseFilters reads it back.
+ * Output: new params in a fixed order (plan, city…, ageMin, ageMax, gender). "Any" values are
+ *   left out, so empty filters give an empty query.
+ * Gotcha: the age mode isn't written, so a Range of one age (25–25) reads back as Exact.
  */
 export function filtersToParams({ plan, city, age, gender }: UserFilters): URLSearchParams {
   const params = new URLSearchParams()

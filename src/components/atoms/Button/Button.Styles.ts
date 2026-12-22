@@ -1,14 +1,15 @@
-// Tokens only. No hex, no arbitrary values.
 import { tw } from '@/utils/ClassNames'
 import type { ButtonSize, ButtonVariant } from './Button.Types'
 
 export const styles = tw({
   root: 'rounded-sm text-sm whitespace-nowrap disabled:cursor-default disabled:opacity-50',
-  // min-w equal to the height, so an icon button with no padding comes out square.
+  // min-w-control-*: at least as wide as it is tall, so an icon-only button is square.
   size: {
     sm: 'h-control-sm min-w-control-sm',
     md: 'h-control-md min-w-control-md',
   } satisfies Record<ButtonSize, string>,
+  // enabled:hover: the hover look only while the button is enabled.
+  // border-transparent (icon): an invisible border, so the hover border doesn't shift the icon.
   variant: {
     primary: 'bg-primary px-3.5 font-semibold text-primary-fg enabled:hover:bg-primary-hover',
     secondary:

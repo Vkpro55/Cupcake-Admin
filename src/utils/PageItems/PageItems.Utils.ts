@@ -17,15 +17,15 @@ function holeBetween(before: number, page: number, fillSingleGap: boolean): Page
 }
 
 /**
- * What a pagination bar shows: pages 1–3, the last 2, and the current page with its neighbours.
- * Every hole between kept pages becomes one gap ("…").
- * @param total - number of pages. Below 2, or not a whole number, gives [] (no bar).
- * @param current - the page you're on. Out of range or NaN is clamped into 1..total.
- * @param options.fillSingleGap - when a hole is exactly one page, show that page instead of a
- *   gap (default false: 12 pages on page 6 gives 1 2 3 … 5 6 7 … 11 12).
- * @returns pages in ascending order with gaps between; never throws.
- * Gotcha: a gap's key names the page before it (`gap-after-3`), so the left gap keeps its key
- * while the current page moves; never use the index as a React key.
+ * Does: picks what a pagination bar shows: pages 1–3, the last 2, and the current page ± 1,
+ *   with one "…" for each hole between them.
+ * Input:
+ *   total: below 2 or not a whole number → [] (no bar).
+ *   current: out of range or NaN → clamped into 1..total.
+ *   fillSingleGap: a hole of exactly one page shows that page instead of "…". Default false.
+ * Output: items in page order; never throws. (12, 6) → 1 2 3 … 5 6 7 … 11 12.
+ * Gotcha: a gap's key names the page before it (`gap-after-3`), so it stays the same while
+ *   the current page moves. Key items by `page` / `key`, never by index.
  */
 export function getPageItems(
   total: number,

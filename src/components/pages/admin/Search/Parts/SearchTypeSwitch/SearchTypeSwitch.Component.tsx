@@ -1,10 +1,3 @@
-/**
- * Layer: pages > admin/Search > Parts/SearchTypeSwitch
- * Purpose: picks what master search looks in
- * Used by: Search
- * TODO: none
- */
-
 import { Badge } from '@/components/atoms'
 import { SegmentedControl } from '@/components/molecules'
 import { styles } from './SearchTypeSwitch.Styles'
@@ -25,10 +18,7 @@ const OPTIONS = SEARCH_TYPES.map((type) => ({
 }))
 
 /**
- * Picks what master search looks in; types that don't work yet carry a "Not yet" badge.
- * @param value - the picked type.
- * @param onChange - called with the clicked type, even when it is already picked.
- * @returns the switch; never null.
+ * Does: picks what master search looks in; types that don't work yet carry a "Not yet" badge.
  * Gotcha: "Not yet" types stay clickable, so the page can explain they aren't ready.
  */
 export function SearchTypeSwitch({ value, onChange }: SearchTypeSwitchProps) {

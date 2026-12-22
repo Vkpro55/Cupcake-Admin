@@ -11,7 +11,9 @@ export interface SegmentedOption<T extends string> {
 
 export interface SegmentedControlProps<T extends string> {
   options: readonly SegmentedOption<T>[]
+  /** The pressed option's value; a value not in options presses nothing. */
   value: T
+  /** Gets the clicked option's value, even when it's already pressed. */
   onChange: (value: T) => void
   'aria-label': string
   /** fit (default): as wide as its options. fill: stretches, options share the width equally. */

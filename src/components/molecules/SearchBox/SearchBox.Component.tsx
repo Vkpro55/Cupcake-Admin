@@ -1,10 +1,3 @@
-/**
- * Layer: molecules > SearchBox
- * Purpose: text input with a search icon
- * Used by: Search, UserTools
- * TODO: none
- */
-
 import { Icon } from '@/components/atoms'
 import { styles } from './SearchBox.Styles'
 import type { SearchBoxProps } from './SearchBox.Types'

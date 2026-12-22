@@ -1,10 +1,3 @@
-/**
- * Layer: pages > admin/Users > Parts/AgePicker
- * Purpose: Exact / Range switch plus the age dropdowns
- * Used by: UserTools
- * TODO: none
- */
-
 import { useId } from 'react'
 import { SegmentedControl, Select } from '@/components/molecules'
 import { AGE_TO, EXACT_FROM, RANGE_FROM } from '@/utils/UserFilters'
@@ -70,12 +63,9 @@ function AgeRangeSelects({ value, onChange }: AgePickerProps) {
 }
 
 /**
- * Exact / Range switch plus native age dropdowns. Controlled: stores nothing.
- * @param value - mode decides which dropdowns show; null min / max means "Any".
- * @param onChange - Exact picks send { min: v, max: v }; Range sends one end at a time.
- * @returns the picker; never null.
+ * Does: the Exact / Range switch plus native age dropdowns. Controlled: stores nothing.
  * Gotcha: switching mode sends an empty age (the old pick doesn't carry over). Max's list starts
- * at Min and Min's list ends at Max, so Max can't go below Min.
+ *   at Min and Min's list ends at Max, so Max can't go below Min.
  */
 export function AgePicker({ value, onChange }: AgePickerProps) {
   return (

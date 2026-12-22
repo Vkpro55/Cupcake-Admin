@@ -1,24 +1,9 @@
-/**
- * Layer: organisms > UsersTable
- * Purpose: the users table, one expanded row at a time
- * Used by: Users, UserResults
- * TODO: none
- */
-
 import { useState } from 'react'
 import { cx } from '@/utils/ClassNames'
 import { UserRow } from '../UserRow/UserRow.Component'
 import { styles } from './UsersTable.Styles'
 import type { UsersTableProps } from './UsersTable.Types'
 
-/**
- * The users list as a table, one UserRow per user. The caller fetches and filters; the table
- * only remembers which row is expanded.
- * @param users - rows to show, in order; an empty list renders the header alone.
- * @returns the table in its own box that scrolls sideways below 820px.
- * Gotcha: one row open at a time; opening another closes it. If the open user leaves the list,
- * nothing shows open. No empty, loading or error state yet; they come with the real data hook.
- */
 export function UsersTable({ users }: UsersTableProps) {
   const [openId, setOpenId] = useState<string | null>(null)
   return (

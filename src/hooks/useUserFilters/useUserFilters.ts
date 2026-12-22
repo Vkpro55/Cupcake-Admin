@@ -4,12 +4,12 @@ import type { FilterKey, UserFilters } from '@/types'
 import { useUsersUrlState } from '../useUsersUrlState'
 
 /**
- * Draft and applied filters for the users list. Applied comes from the URL; dropdowns edit the
- * draft; apply() writes the draft to the URL.
- * @returns draft, applied, setDraft(key, value), clear(key) (back to "Any"), apply(),
+ * Does: holds the draft and applied filters for the users list. Applied comes from the URL;
+ *   dropdowns edit the draft; apply() writes the draft to the URL.
+ * Output: draft, applied, setDraft(key, value), clear(key) (back to "Any"), apply(), and
  *   hasChanges (some filter's draft ≠ applied).
- * Gotcha: edits not yet applied are dropped whenever the applied filters change (Back, a pasted
- * link). Changing only the page keeps them.
+ * Gotcha: unapplied edits are dropped whenever the applied filters change (Back, a pasted link).
+ *   Changing only the page keeps them.
  */
 export function useUserFilters() {
   const { filters: applied, filtersQuery, setFilters } = useUsersUrlState()

@@ -18,7 +18,6 @@ const router = createBrowserRouter([
   },
 ])
 
-/** Reads the route table and renders the page that matches the URL. */
 export function AppRouter() {
   return <RouterProvider router={router} />
 }
