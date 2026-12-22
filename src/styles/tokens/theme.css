@@ -24,7 +24,6 @@
   --color-line: var(--cc-gray-150); /* card borders */
   --color-line-subtle: var(--cc-gray-100); /* dividers inside cards, table rows */
   --color-line-input: var(--cc-gray-200); /* inputs, secondary buttons */
-  --color-line-strong: var(--cc-gray-300); /* hover / pressed borders */
 
   /* ---------- Colors: brand ---------- */
   --color-primary: var(--cc-orange-600); /* primary button, selected accent, links */
