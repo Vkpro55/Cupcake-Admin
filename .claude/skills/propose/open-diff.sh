@@ -13,5 +13,11 @@ if [ ! -e "$target" ]; then
   : > "$target"
 fi
 
+# The review-done extension (tools/review-done) turns this list into .review/proposal.done once
+# every proposal diff is closed; wait-review.sh waits for that file. A new diff clears an old one.
+mkdir -p .review
+rm -f .review/proposal.done
+grep -qxF -- "$target" .review/proposal.list 2>/dev/null || printf '%s\n' "$target" >>.review/proposal.list
+
 # The `code` on PATH opens Cursor, so call VS Code by its full path.
 "$LOCALAPPDATA/Programs/Microsoft VS Code/bin/code" -r --diff "$proposal" "$target"

@@ -1,6 +1,9 @@
 {
   "permissions": {
-    "allow": ["Bash(bash .claude/skills/propose/open-diff.sh *)"]
+    "allow": [
+      "Bash(bash .claude/skills/propose/open-diff.sh *)",
+      "Bash(bash .claude/skills/propose/wait-review.sh)"
+    ]
   },
   "hooks": {
     "UserPromptSubmit": [
