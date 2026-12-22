@@ -1,10 +1,3 @@
-/**
- * Layer: tests
- * Purpose: unit tests for PageItems
- * Used by: pnpm test
- * TODO: none
- */
-
 import { deepStrictEqual } from 'node:assert/strict'
 import { test } from 'node:test'
 import { getPageItems } from './PageItems.Utils.ts'

@@ -1,10 +1,3 @@
-/**
- * Layer: pages > admin/Users > Parts/UserTools
- * Purpose: search, the four filter dropdowns and Show results
- * Used by: Users
- * TODO: none
- */
-
 import { Button } from '@/components/atoms'
 import { CheckboxGroup, ChoicePills, SearchBox } from '@/components/molecules'
 import {
@@ -22,12 +15,6 @@ import { FilterButton } from '../FilterButton'
 import { styles } from './UserTools.Styles'
 import type { FilterGroupProps } from './UserTools.Types'
 
-/**
- * Search, the four filter dropdowns and Show results for the users list.
- * The filters are written out one by one, not mapped: each value has its own type, and a loop
- * would lose it.
- * Gotcha: Show results only updates the applied filter state; the table doesn't read it yet.
- */
 export function UserTools() {
   const { draft, applied, setDraft, clear, apply, hasChanges } = useUserFilters()
   return (
@@ -42,7 +29,8 @@ export function UserTools() {
 }
 
 // The four filter buttons. Split from UserTools only to keep each function short; UserTools owns
-// the filter state because Show results needs it too.
+// the filter state because Show results needs it too. Written out one by one, not mapped: each
+// filter's value has its own type, and a loop would lose it.
 function FilterGroup({ draft, applied, setDraft, clear }: FilterGroupProps) {
   // What every filter button shares; only the body inside differs.
   const buttonProps = (key: FilterKey) => ({

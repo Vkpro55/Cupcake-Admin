@@ -1,8 +1,8 @@
-// Tokens only. No hex, no arbitrary values.
 import { tw } from '@/utils/ClassNames'
 import type { PanelProps } from './Panel.Types'
 
 export const styles = tw({
+  // min-w-0: lets the panel shrink inside its flex parent, so wide content scrolls instead of stretching it.
   root: 'flex min-w-0 flex-col rounded-md border border-line bg-surface',
   header: 'border-b border-line-subtle px-4.5',
   headerLayout: {

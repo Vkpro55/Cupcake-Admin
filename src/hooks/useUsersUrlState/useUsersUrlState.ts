@@ -3,15 +3,16 @@ import type { UserFilters } from '@/types'
 import { filtersToParams, parseFilters, parsePage } from '@/utils/UsersUrl'
 
 /**
- * The users page's state that lives in the URL: the applied filters and the page,
- * e.g. ?plan=Gold&city=Mumbai&city=Pune&ageMin=20&ageMax=30&page=2.
- * @returns filters: read from the URL; a missing, unknown or out-of-range value means "Any", never throws.
+ * Does: reads and writes the users page's state that lives in the URL: the applied filters and
+ *   the page, e.g. ?plan=Gold&city=Mumbai&city=Pune&ageMin=20&ageMax=30&page=2.
+ * Output:
+ *   filters: a missing, unknown or out-of-range value means "Any"; never throws.
  *   page: 1 or more; missing or not a whole number means 1. Not capped at the last page.
- *   filtersQuery: the filters alone as a query string; changes when the filters do, not the page.
- *   setFilters(filters): navigates to a URL holding them, as a new history entry, so Back undoes it.
+ *   filtersQuery: the filters alone as a query string; changes with the filters, not the page.
+ *   setFilters(filters): navigates to a URL holding them, as a new history entry (Back undoes it).
  *   setPage(page): same, keeping the filters; page 1 leaves `page` out of the URL.
  * Gotcha: setFilters writes the whole query string, so it drops `page`: new filters start on
- * page 1 in the same navigation. Merge into it once search joins the URL.
+ *   page 1 in the same navigation. Merge into it once search joins the URL.
  */
 export function useUsersUrlState() {
   const [searchParams, setSearchParams] = useSearchParams()

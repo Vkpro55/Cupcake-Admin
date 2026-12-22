@@ -1,10 +1,3 @@
-/**
- * Layer: pages > admin/Search > Parts/UserResults
- * Purpose: master search results: count, filters, the users table
- * Used by: Search
- * TODO: none
- */
-
 import { Panel } from '@/components/templates'
 import { SearchFilters } from '../SearchFilters'
 import { StatusKey, UsersTable } from '@/components/organisms'
@@ -15,11 +8,7 @@ import type { UserResultsProps } from './UserResults.Types'
 const RESULT_CAP = 100
 
 /**
- * Master search results: the count, the filters, the users table and a note when capped.
- * @param users - the matches to show; only the first RESULT_CAP are rendered.
- * @returns the results panel; never null.
- * Gotcha: ponytail: shows every user it is given (the page passes the fake users). Filtering and
- * the no-match / too-short messages come with the search logic step.
+ * Does: master search results: the count, the filters, the users table, and a note when capped.
  */
 export function UserResults({ users }: UserResultsProps) {
   const isCapped = users.length > RESULT_CAP

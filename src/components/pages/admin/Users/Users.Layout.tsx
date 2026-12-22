@@ -1,10 +1,3 @@
-/**
- * Layer: pages > admin/Users
- * Purpose: the users list: status tabs, filters, table and pages
- * Used by: AppRouter
- * TODO: rows ignore filters and tabs until the users API exists
- */
-
 import { Pagination } from '@/components/molecules'
 import { Panel } from '@/components/templates'
 import { useUsersUrlState } from '@/hooks'
@@ -17,9 +10,6 @@ const PAGE_SIZE = 10
 export function Users() {
   const { page, setPage } = useUsersUrlState()
   const users = loadUsers()
-  // ponytail: fake rows sliced here, ignoring filters and tabs. The users data hook replaces this:
-  // the backend returns one page plus the total count, and the hook clamps a stale page, keeps
-  // the old rows while loading and drops responses for a page that's no longer current.
   const totalPages = Math.ceil(users.length / PAGE_SIZE)
   const current = Math.min(page, Math.max(totalPages, 1))
 

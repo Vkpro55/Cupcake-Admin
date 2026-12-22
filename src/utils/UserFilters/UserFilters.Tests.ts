@@ -1,10 +1,3 @@
-/**
- * Layer: tests
- * Purpose: unit tests for UserFilters
- * Used by: pnpm test
- * TODO: none
- */
-
 import { strictEqual } from 'node:assert/strict'
 import { test } from 'node:test'
 import type {

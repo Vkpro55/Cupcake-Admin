@@ -1,10 +1,3 @@
-/**
- * Layer: organisms > RowActions
- * Purpose: Edit button and the actions menu allowed for the user's status
- * Used by: UserRow
- * TODO: Edit and the menu do nothing yet (code.followups.md)
- */
-
 import { Fragment, useId } from 'react'
 import { Button, Icon, type IconName } from '@/components/atoms'
 import { Popover } from '@/components/molecules'
@@ -23,26 +16,17 @@ const ACTION_UI: Record<UserAction, { label: string; icon: IconName }> = {
   delete: { label: 'Delete', icon: 'trash' },
 }
 
-/**
- * The Edit button and the ⋯ menu of what an admin may do to this user, given their status.
- * @param user - whose actions; the menu lists STATUS_ACTIONS[user.status].
- * @returns the two buttons plus the menu (a native popover); never null.
- * Gotcha: clicks here stop at this component, so they never toggle the row they sit in.
- */
 export function RowActions({ user }: RowActionsProps) {
   const id = useId()
-  // Each ⋯ button needs its own anchor name, or every menu would sit under the last one.
   const anchor = `--${id}`
 
   return (
-    // Not interactive itself: it only keeps clicks on the buttons and menu from reaching the row.
     <div
       className={styles.root}
       onClick={(event) => {
         event.stopPropagation()
       }}
     >
-      {/* ponytail: UI only. Edit and the menu items do nothing yet; wire them to the edit panel and actions API. */}
       <Button variant="secondary" size="sm" aria-label={`Edit ${user.name}`}>
         Edit
       </Button>
@@ -60,7 +44,6 @@ export function RowActions({ user }: RowActionsProps) {
   )
 }
 
-// The ⋯ menu itself: a native popover under its button, closed by Esc, an outside click or a pick.
 function ActionsMenu({ id, anchor, user }: ActionsMenuProps) {
   return (
     <Popover

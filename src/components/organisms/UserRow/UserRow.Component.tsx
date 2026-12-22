@@ -1,10 +1,3 @@
-/**
- * Layer: organisms > UserRow
- * Purpose: one user's data row, plus its details row while open
- * Used by: UsersTable
- * TODO: none
- */
-
 import { Badge, Icon, type BadgeTone } from '@/components/atoms'
 import { cx } from '@/utils/ClassNames'
 import type { Gender, Plan } from '@/types'
@@ -23,18 +16,8 @@ const PLAN_TONE: Record<Plan, BadgeTone> = {
   Gold: 'orange',
 }
 
-// The details row spans every column of the data row: 7 data cells + actions.
 const COLUMN_COUNT = 8
 
-/**
- * One user in the users table: the data row, plus a details row under it while open.
- * @param user - the row's data; renders whatever it gets, no checks.
- * @param isOpen - shows the details row; the table decides, so only one row is open at a time.
- * @param onToggle - called on a click anywhere on the row, or Enter / Space while the row has focus.
- * @returns one or two <tr>s; must sit inside a <tbody>.
- * Gotcha: the whole row is the click target, so buttons inside it must stop their clicks
- * (RowActions does). Screen readers don't announce aria-expanded on a plain table row.
- */
 export function UserRow({ user, isOpen, onToggle }: UserRowProps) {
   return (
     <>
@@ -43,7 +26,6 @@ export function UserRow({ user, isOpen, onToggle }: UserRowProps) {
         aria-expanded={isOpen}
         onClick={onToggle}
         onKeyDown={(event) => {
-          // Only the row's own keys: Enter on a button inside must not toggle the row too.
           if (event.target !== event.currentTarget) return
           if (event.key !== 'Enter' && event.key !== ' ') return
           event.preventDefault()
@@ -64,7 +46,6 @@ export function UserRow({ user, isOpen, onToggle }: UserRowProps) {
   )
 }
 
-// The data row's 8 cells, split out of UserRow only to keep each function short.
 function DataCells({ user }: DataCellsProps) {
   const hasReports = user.reports > 0
   return (

@@ -1,10 +1,3 @@
-/**
- * Layer: pages > admin/Users > Parts/FilterButton
- * Purpose: toolbar button for one filter plus its dropdown panel
- * Used by: UserTools
- * TODO: none
- */
-
 import { useId, useState } from 'react'
 import { Button, Icon } from '@/components/atoms'
 import { Popover } from '@/components/molecules'
@@ -46,17 +39,10 @@ function FilterPanel({ id, anchor, title, onClear, onOpenChange, children }: Fil
 }
 
 /**
- * Toolbar button for one filter, plus the dropdown panel it opens (title, body, Clear, Done).
- * Knows nothing about filters: the body comes in as children and handles its own clicks.
- * @param label - button text ("Plan", or "Plan: Gold" once a value is picked).
- * @param state - idle | pending (picked, not applied) | applied; only changes the button's look.
- * @param title - panel heading, also the panel's accessible name.
- * @param onClear - resets this filter; the panel stays open.
- * @param children - the body shown between title and footer.
- * @returns the button and its panel; never null.
- * Gotcha: built on the native Popover API, so the browser closes it on Esc, an outside click,
- * or when another filter opens. The panel stays in the DOM while closed (hidden), so it renders
- * on every page render; keep bodies cheap.
+ * Does: a toolbar button for one filter, plus the panel it opens (title, body, Clear, Done).
+ *   Knows nothing about filters: the body comes in as children and handles its own clicks.
+ * Gotcha: a native popover, so the browser closes it on Esc, an outside click, or when another
+ *   filter opens. The closed panel stays in the DOM and re-renders with the page; keep bodies cheap.
  */
 export function FilterButton({ label, state, title, onClear, children }: FilterButtonProps) {
   const id = useId()

@@ -34,12 +34,9 @@ function valueText(filters: UserFilters, key: FilterKey): string {
 }
 
 /**
- * Text for a filter button.
- * @param filters - the filters to describe (usually the draft).
- * @param key - which filter.
- * @returns "Plan" when the filter is empty, else "Plan: Gold", "City: Mumbai +2". Age reads
- *   "Age: 25" (min = max), "Age: 25–31", "Age: 25+" (min only), "Age: up to 30" (max only), and
- *   plain "Age" when both are null, in either mode.
+ * Does: the text on one filter's button.
+ * Output: the title alone when the filter is empty ("Plan"), else "Plan: Gold", "City: Mumbai +2",
+ *   "Age: 25" (min = max), "Age: 25–31", "Age: 25+" (min only), "Age: up to 30" (max only).
  * Gotcha: City shows only the first pick plus a count, so two different city lists can share a label.
  */
 export function filterLabel(filters: UserFilters, key: FilterKey): string {
@@ -48,13 +45,9 @@ export function filterLabel(filters: UserFilters, key: FilterKey): string {
 }
 
 /**
- * Whether one filter has the same value in two filter sets.
- * @param a - first filter set.
- * @param b - second filter set.
- * @param key - which filter to compare.
- * @returns true when equal; never throws.
- * Gotcha: age ignores `mode` (switching Exact ↔ Range alone is not a change). City compares in order,
- * which is safe because CheckboxGroup keeps picks in option order.
+ * Does: whether one filter has the same value in two filter sets.
+ * Gotcha: age ignores `mode`, so switching Exact ↔ Range alone is not a change. City compares in
+ *   order, which is safe because CheckboxGroup keeps picks in option order.
  */
 export function isSameFilter(a: UserFilters, b: UserFilters, key: FilterKey): boolean {
   switch (key) {
@@ -70,12 +63,10 @@ export function isSameFilter(a: UserFilters, b: UserFilters, key: FilterKey): bo
 }
 
 /**
- * How a filter button should look.
- * @param draft - what is picked in the dropdowns.
- * @param applied - what the table currently shows.
- * @param key - which filter.
- * @returns 'pending' when draft ≠ applied, else 'applied' when it filters something, else 'idle'.
- * Gotcha: pending wins over applied, so an applied filter that was edited again shows as pending.
+ * Does: picks how a filter button looks.
+ * Input: draft = what's picked in the dropdowns; applied = what the table shows.
+ * Output: 'pending' if draft ≠ applied, else 'applied' if it filters something, else 'idle'.
+ * Gotcha: pending wins, so an applied filter that was edited again shows as pending.
  */
 export function filterButtonState(
   draft: UserFilters,

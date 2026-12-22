@@ -1,10 +1,3 @@
-/**
- * Layer: molecules > Pagination
- * Purpose: Prev, the page numbers getPageItems picks, Next
- * Used by: Users
- * TODO: hover border differs from Button secondary (code.followups.md)
- */
-
 import { Icon } from '@/components/atoms'
 import { cx } from '@/utils/ClassNames'
 import { getPageItems } from '@/utils/PageItems'
@@ -25,7 +18,6 @@ function PageButton({
       type="button"
       aria-label={`Page ${String(page)}`}
       aria-current={isCurrent ? 'page' : undefined}
-      // The router pushes a history entry even for the same URL, so the current page is inert.
       onClick={() => {
         if (!isCurrent) onPageChange(page)
       }}
@@ -36,14 +28,6 @@ function PageButton({
   )
 }
 
-/**
- * Prev, the pages getPageItems picks, Next. Shows what it's given; the caller owns the page.
- * @param total - number of pages; below 2 renders nothing.
- * @param current - the page you're on, 1..total.
- * @param onPageChange - called with the page to go to; never with the current page.
- * @returns a right-aligned <nav>, or null when there is one page or none.
- * Gotcha: fills its container's width so the Next arrow stays put; the caller adds padding.
- */
 export function Pagination({ total, current, onPageChange }: PaginationProps) {
   const items = getPageItems(total, current)
   if (items.length === 0) return null

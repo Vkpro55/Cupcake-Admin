@@ -16,11 +16,12 @@ React + TypeScript (strict) + Tailwind v4 + Vite + React Router v8 (data mode, S
 
 ## Structure
 
-The layout copies the boilerplate (`system-design-journey/season-1/7.Frontend/1.The-Boilerplate`). On structure the boilerplate decides. Cupcake differs on purpose in four places:
+The layout copies the boilerplate (`system-design-journey/season-1/7.Frontend/1.The-Boilerplate`). On structure the boilerplate decides. Cupcake differs on purpose in five places:
 
 - Styles are Tailwind class strings in `X.Styles.ts`, not `X.Styles.module.css`. The tokens stay in CSS `@theme`.
 - No Redux: a page has no `X.Slice.ts` or `X.Saga.ts`. Filters and the page number live in the URL (knowledge.md).
 - Where a boilerplate component convention breaks a Cupcake rule, Cupcake's rule stands: no `className` prop on molecules, required props in `components/`, `<NavLink>` instead of `<a href onClick>`, `satisfies Record<…>` in Styles.
+- No header block (`Layer` / `Purpose` / `Used by` / `TODO`): a file starts with its imports. Comments and contracts follow coding.standards.md (Simplicity).
 - The structure script is adapted: see the header of `scripts/check-structure.mjs`.
 
 ```
@@ -55,30 +56,17 @@ Every component and part is a folder:
 
 ```
 <Name>/
-  <Name>.Component.tsx   header block, then the JSX and its logic; className={styles.x} only
-  <Name>.Styles.ts       // Tokens only. No hex, no arbitrary values. then export const styles = tw({ root: '...' })
+  <Name>.Component.tsx   the JSX and its logic; className={styles.x} only
+  <Name>.Styles.ts       export const styles = tw({ root: '...' }); tokens only, no hex, no arbitrary values
   <Name>.Types.ts        every props type, sub-components' too; required in components/, optional in parts and pages;
                          also a constant the component file can't export (react-refresh: a .tsx exports only components)
-  <Name>.Tests.ts        unit tests; a marker (header + export {}) until a DOM test runner is chosen
+  <Name>.Tests.ts        unit tests; a marker (export {}) until a DOM test runner is chosen
   index.ts               the component and its types
 ```
 
 A page folder has `<Name>.Layout.tsx` instead of `.Component.tsx`, plus `<Name>.Services.ts` (its data door) and `Parts/` (parts used only by this page). `Parts/` is flat: a part used only by another part of the same page sits beside it. `Parts/index.ts` starts with the comment "Parts used only by <Page>. A part needed by two pages moves to components/organisms."
 
-A file the folder needs but has no content yet is a stub: `X.Types.ts` is `export {}`, `X.Styles.ts` is `tw({ root: '' })`, `X.Services.ts` is the header plus `export {}`.
-
-The header block opens every `.Component`, `.Layout`, `.Services` and `.Tests` file:
-
-```
-/**
- * Layer: organisms > UserRow        (pages: pages > admin/Users; tests: tests)
- * Purpose: one line
- * Used by: who imports it
- * TODO: free text, or none
- */
-```
-
-The `TODO` is free text, as in the boilerplate. Real open work also gets a line in `references/known-issues/code.followups.md`, which stays the one list of open items.
+A file the folder needs but has no content yet is a stub: `X.Types.ts` is `export {}`, `X.Styles.ts` is `tw({ root: '' })`, `X.Services.ts` is `export {}`.
 
 | From                        | Import like                                              |
 | --------------------------- | -------------------------------------------------------- |

@@ -34,6 +34,7 @@ Rules a reviewer can check by pointing at one line or one function. Lint already
 - Icons come from the one icon import point, never pasted SVGs.
 - Clickable things are `<button>` or `<Link>`, never a `<div onClick>`. Every input has a label.
 - A control that can be disabled uses `enabled:hover:` (never bare `hover:`), so a disabled control shows no hover look.
+- A class you can't read at a glance (`min-h-dvh`, `min-w-0`, `not-aria-pressed:hover:`, our own `popover-below`) gets a `//` above its key in `X.Styles.ts`: the class, then what it does. Spacing and colour tokens need none.
 
 ## Naming
 
@@ -46,7 +47,20 @@ Rules a reviewer can check by pointing at one line or one function. Lint already
 - Map a value to a value with a lookup object (`statusLabel[status]`), not an if/else chain.
 - Build new values with `map` / `filter` / `find`. Use `for…of` only when you need `break` or side effects.
 - No abstraction until the third copy. This applies to logic and helpers; design-system components come from the design, not from repetition.
-- Comments explain why, never what. Two exceptions. The header block (`Layer` / `Purpose` / `Used by` / `TODO`) opens every `.Component`, `.Layout`, `.Services` and `.Tests` file; its `TODO` is free text or `none`, and real open work also gets a line in `code.followups.md`. And every exported function and hook gets a JSDoc contract, written before its body, so callers see it on hover: what it does, `@param` (including empty or invalid input), `@returns` (null? throws?) and its gotcha. Components document themselves through their props type.
+- Comments explain why, never what. No file opens with a header block. Open work goes in `code.followups.md`, not in a comment (no `ponytail:` notes).
+- Building blocks (`atoms/`, `molecules/`, `organisms/`, `templates/`) carry no comments, except the class notes in `X.Styles.ts` (Styling). Each prop's note goes on its props type in `X.Types.ts` as `/** … */`, because that is what JSX hover shows.
+- A contract goes on each pure function in `utils/`, each hook, and each page Part that takes props, written before its body so callers see it on hover. A Layout, a Part without props and a `.Services` file get none. It uses these headings, in this order:
+
+  ```ts
+  /**
+   * Does: what it does, in one line.
+   * Input: per argument, only what the type can't say: range, meaning, what bad input does.
+   * Output: what it returns, including empty or null, and whether it throws.
+   * Gotcha: what can still go wrong when the types are right.
+   */
+  ```
+
+  `Does` is always there. Leave out any other heading that would only repeat the name or the type; never write "none". A long line continues on the next, indented two spaces. A Part skips `Input`: its props notes in `X.Types.ts` cover it.
 
 ## Routing
 
@@ -58,5 +72,5 @@ Rules a reviewer can check by pointing at one line or one function. Lint already
 ## Testing
 
 - Tests live in `X.Tests.ts` next to the code they test.
-- Every pure function with a business rule gets a unit test, including the empty and invalid inputs its JSDoc names.
-- Every component and page folder has an `X.Tests.ts`; it stays a marker until a DOM test runner is chosen.
+- Every pure function with a business rule gets a unit test, including the empty and invalid inputs its contract names.
+- Every component and page folder has an `X.Tests.ts`; it stays a marker (`export {}`) until a DOM test runner is chosen.

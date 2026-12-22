@@ -9,5 +9,6 @@ export type SearchType = (typeof SEARCH_TYPES)[number]
 
 export interface SearchTypeSwitchProps {
   value: SearchType
+  /** Gets the clicked type, even when it's already picked. */
   onChange: (type: SearchType) => void
 }
