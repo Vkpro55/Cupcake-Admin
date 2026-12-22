@@ -29,7 +29,11 @@ Folders, file names, the component folder, imports and where a component goes: @
 
 - Coding standards: @claude-instructions/coding-standards/coding.standards.md. On a code-style conflict, it wins over this file.
 - Decisions and why: before proposing a change to architecture, data flow, routing or the design system, search the headings of `claude-instructions/knowledge/knowledge.md` and read only the matching section. Before offering a new entry, check `knowledge.rejected.md` next to it.
-- Runtime errors: when running the app shows an error, log it in `references/known-issues/runtime.issues.open.md`; that file says how.
+- Design system: before building or restyling a component, read the matching section of `claude-instructions/architecture/design-system/design.system.md`; a new component also goes through its §9 checklist and gets a §11 registry row.
+- Bug lessons: before fixing a bug, search the headings of `claude-instructions/knowledge/knowledge.bugs.md` for a rule that already covers it.
+- React Router: before using a router feature, check `references/react-router/react.router.v8.md` for what we use and what we skip.
+- Boilerplate diagrams: `claude-instructions/architecture/boilerplate.reference.md` says what `images/` shows; open it only when explaining the boilerplate.
+- Runtime errors: when running the app shows an error, first search `references/known-issues/runtime.issues.closed.md` for the same error fixed before, then log it in `runtime.issues.open.md` next to it; that file says how.
 - A problem you find outside the current task: name it and its file in your reply. Don't fix it in the same change.
 - Changing project files: propose first; `.claude/skills/propose/SKILL.md` says how.
 - Contract cards: when you implement code that calls a library function, check its card in `contracts/<package>.md`; `contracts/contracts.format.md` says how.
