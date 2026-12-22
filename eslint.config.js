@@ -60,7 +60,7 @@ export default defineConfig([
     },
   },
   {
-    // Import boundaries: which folder may import which. See CLAUDE.md ("Structure").
+    // Import boundaries: which folder may import which. See claude-instructions/architecture/architecture.structure.md.
     files: ['src/**/*.{ts,tsx}'],
     plugins: { boundaries, 'import-x': importX },
     settings: {
@@ -77,7 +77,7 @@ export default defineConfig([
         // A page's data door: the only page file that may read mocks (and services, later).
         { category: 'page-services', pattern: 'src/components/pages/*/*/*.Services.ts' },
       ],
-      // One element per layer (see CLAUDE.md, Structure). More specific patterns come first.
+      // One element per layer (see architecture.structure.md). More specific patterns come first.
       'boundaries/elements': [
         { type: 'routes', pattern: 'src/routes' },
         // One element per page (pages/<area>/<Page>, Parts included), then the area barrel.
