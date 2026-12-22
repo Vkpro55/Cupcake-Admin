@@ -2,7 +2,6 @@
 
 Open items in the code that are not runtime errors (those go in `runtime.issues.open.md`). One line each, with its file. Delete the line when the item is fixed.
 
-- `src/components/molecules/Pagination/Pagination.Styles.ts:7`: the hover border (`line-strong`) differs from Button's secondary variant (`fg`). Ask the user before changing either.
 - `src/components/organisms/RowActions/RowActions.Component.tsx:45`: Edit and the menu items do nothing yet. Wire them to the edit panel and the actions API.
 - `src/components/pages/admin/Search/Search.Layout.tsx`: the search query and the `SearchFilters` picks filter nothing yet.
 - `src/components/pages/admin/Users/Users.Layout.tsx`: rows ignore the filters and status tabs; `StatusTabs` doesn't read the pressed tab from the URL state.
