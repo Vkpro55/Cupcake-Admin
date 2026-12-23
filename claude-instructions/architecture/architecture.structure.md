@@ -19,15 +19,15 @@ src/
 │
 ├── styles/                       // DESIGN SYSTEM FOUNDATION: how everything looks
 │   ├── tokens/                   // Fixed design values. The ONLY place a raw hex or px lives
-│   │   ├── colors.ts             //   brand, text, border, surface, success/error colors
-│   │   ├── theme.ts              //   light and dark maps built from colors
-│   │   ├── spacing.ts            //   spacing scale, 1 = 4px
-│   │   ├── typography.ts         //   font family, size, weight, line height
-│   │   ├── radius.ts             //   corner sizes (sm, md, pill)
-│   │   ├── shadow.ts             //   elevation levels
-│   │   ├── breakpoints.ts        //   mobile, tablet, desktop widths
-│   │   ├── zIndex.ts             //   stacking order (modal above header, toast above modal)
-│   │   └── index.ts              //   one import point for all tokens
+│   │   ├── colors.css            //   brand, text, border, surface, success/error colors
+│   │   ├── theme.css             //   light and dark maps built from colors
+│   │   ├── spacing.css           //   spacing scale, 1 = 4px
+│   │   ├── typography.css        //   font family, size, weight, line height
+│   │   ├── radius.css            //   corner sizes (sm, md, pill)
+│   │   ├── shadow.css            //   elevation levels
+│   │   ├── breakpoints.css       //   mobile, tablet, desktop widths
+│   │   ├── zIndex.css            //   stacking order (modal above header, toast above modal)
+│   │   └── index.css             //   one import point for all tokens
 │   ├── globals.css               // Turns tokens into CSS variables (--color-brand, --space-4) for both themes
 │   └── mixins.ts                 // Shared snippets: media queries, focus ring
 │
@@ -237,3 +237,11 @@ Don't read `src/` folder by folder. Work out the path from the names, search fil
 | a word, not a name ("ban") | search file contents for the word; read only the files that match                                         |
 
 More than one match: ask, or say which one you picked. Never pick silently.
+
+## Read what a task touches
+
+From the files you found, read outward in three directions. Each has its own stop:
+
+- **Down**, what a file imports: stop at the import's contract (`Does` / `Input` / `Output` / `Gotcha`) once it answers your question. Open the body only when it doesn't.
+- **Up**, who uses what you change: CLAUDE.md "Verify before you claim".
+- **Sideways**, the precedent: before new code uses a component, hook or util, search its other uses (`<SegmentedControl`, `useUsersUrlState(`) and handle the same case the way they do. Example: `AgePicker` ignores a click on the already-pressed `SegmentedControl` option, so a new caller copies that guard.
