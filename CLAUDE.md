@@ -34,6 +34,8 @@ Folders, file names, the component folder, imports and where a component goes: @
 - React Router: before using a router feature, check `references/react-router/react.router.v8.md` for what we use and what we skip.
 - Boilerplate diagrams: `claude-instructions/architecture/boilerplate.reference.md` says what `images/` shows; open it only when explaining the boilerplate.
 - Runtime errors: when running the app shows an error, first search `references/known-issues/runtime.issues.closed.md` for the same error fixed before, then log it in `runtime.issues.open.md` next to it; that file says how.
+- Testing: before writing or changing a test, read `.claude/skills/test/SKILL.md`. Before a test logs in or calls a real server, read `claude-instructions/testing/testing.credentials.md`.
+- Testing these instructions: after changing `CLAUDE.md` or a skill, name the cases in `claude-instructions/testing/architecture.test.cases.md` that the user should run.
 - A problem you find outside the current task: name it and its file in your reply. Don't fix it in the same change.
 - Changing project files: propose first; `.claude/skills/propose/SKILL.md` says how.
 - Contract cards: when you implement code that calls a library function, check its card in `contracts/<package>.md`; `contracts/contracts.format.md` says how.

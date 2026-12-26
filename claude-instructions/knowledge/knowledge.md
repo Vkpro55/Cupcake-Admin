@@ -51,6 +51,17 @@ Why: each place has one job, so you always know where to look.
 Each page keeps them in the URL through its hook in `hooks/` (`useUsersUrlState`), not in `useState`. The boilerplate keeps filters in a Redux slice; Cupcake has no Redux, so the URL stays.
 Why: a reload keeps your filters, the back button works, and a copied link opens the same view. One hook means one place that reads the URL and fills in defaults, since URL values are just text anyone can edit.
 
+## Claude writes the tests, and the saved tests are the memory
+
+On "test", Claude runs every saved test, then writes new ones only for changed code and the code that uses it (`.claude/skills/test/SKILL.md`). The user decides only the rules the code can't answer, e.g. what `?page=999` shows when there are 5 pages. A failing test is reported, never edited to pass (decided 2026-12-26).
+Why:
+
+- A saved test checks the same thing every run, in seconds and with no tokens. Claude testing by hand each time costs tokens and may check different things.
+- All saved tests run, not only those near the change, because a change can break a file nobody touched (a regression).
+- Tests written only from the code can accept a bug as correct: code shows what the app does, not what it should do.
+
+The test files are the list of cases. We keep no second list in Markdown: it would go out of date, and it can't fail when the code breaks.
+
 ## Dependencies
 
 After adding a package, run `pnpm audit --audit-level=high` yourself.

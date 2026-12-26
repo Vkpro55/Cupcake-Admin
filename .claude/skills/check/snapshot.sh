@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Folder snapshot for /check.
+# Folder snapshot for /check, and a second, separate one for /test.
 #   .review/snapshot/        plain copies of the code files as at the last check: the content, for the diff
 #   .review/snapshot.ctimes  one "<ctime> <path>" line per file: the ORIGINAL's ctime when it was copied
 #
@@ -7,6 +7,8 @@
 #   snapshot.sh save     → update the snapshot (run only after findings are written)
 #   snapshot.sh status   → for the UserPromptSubmit hook: names the code files changed since the last
 #                          check, and suggests `pnpm audit` when package.json or the lockfile changed
+#   changes and save take an optional name: `snapshot.sh changes test` uses .review/snapshot-test,
+#   so a /check run never marks code as tested.
 #
 # Why ctime, not modified time: the OS sets ctime on every write and tools cannot set it back,
 # so an edit whose tool restores the old modified time is still caught.
@@ -14,8 +16,8 @@
 # Assumes nothing edits files while /check runs.
 set -euo pipefail
 
-SNAP=.review/snapshot
-LIST=.review/snapshot.ctimes
+SNAP=.review/snapshot${2:+-$2}
+LIST=$SNAP.ctimes
 CODE=('*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs')
 # Tracked only so `status` can suggest an audit when dependencies change; not reviewed as code.
 DEPS=('package.json' 'pnpm-lock.yaml')
@@ -170,7 +172,7 @@ case "${1:-}" in
   save) save ;;
   status) status ;;
   *)
-    echo "usage: snapshot.sh changes|save|status" >&2
+    echo "usage: snapshot.sh changes|save [name] | status" >&2
     exit 2
     ;;
 esac
