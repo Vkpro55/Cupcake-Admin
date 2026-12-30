@@ -2,6 +2,10 @@
 
 Why we chose what we chose. The code shows _what_ we did; this file keeps the _reason_.
 Keep entries short and in plain words: explain a term the first time, give an example, stay technically correct.
+One question, one entry. A better answer rewrites the entry and adds one line: what it replaced and why the old answer lost. Only a new question gets a new entry.
+Each entry has a decision that names its case (never "X is better than Y") and why. Add what we rejected, and what it doesn't cover, when a reader could get them wrong.
+
+Before using an entry, check that it covers the case and that its why is still true. If either fails, the entry is incomplete or outdated: say which part, reason out a better option, then ask the user. Never follow it silently, and never switch to your own idea silently.
 
 ## Where a component goes
 

@@ -28,7 +28,8 @@ Folders, file names, the component folder, imports and where a component goes: @
 ## How we work
 
 - Coding standards: @claude-instructions/coding-standards/coding.standards.md. On a code-style conflict, it wins over this file.
-- Decisions and why: before proposing a change to architecture, data flow, routing or the design system, search the headings of `claude-instructions/knowledge/knowledge.md` and read only the matching section. Before offering a new entry, check `knowledge.rejected.md` next to it.
+- Decisions and why: before proposing a change to architecture, data flow, routing or the design system, read all of `claude-instructions/knowledge/knowledge.md`. Before offering a new entry, check `knowledge.rejected.md` next to it.
+- New knowledge: when a discussion settles a decision or a bug lesson, or finds a better answer than an entry gives, offer the entry in that same reply without being asked. First read `knowledge.md`, or search the headings of `knowledge.bugs.md` for a bug lesson: a better answer to the same question updates the old entry; only a new question gets a new one.
 - Design system: before building or restyling a component, read the matching section of `claude-instructions/architecture/design-system/design.system.md`; a new component also goes through its §9 checklist and gets a §11 registry row.
 - Bug lessons: before fixing a bug, search the headings of `claude-instructions/knowledge/knowledge.bugs.md` for a rule that already covers it.
 - React Router: before using a router feature, check `references/react-router/react.router.v8.md` for what we use and what we skip.
